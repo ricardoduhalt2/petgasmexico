@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Mobile Navigation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Header Styles -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-content {
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        /* Force mobile view for testing */
+        @media (min-width: 64em) {
+            .desktop-nav {
+                display: none !important;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex !important;
+                justify-content: center;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Include full header component for testing -->
+    <header class="site-header" role="banner">
+        <!-- Marquee Component -->
+        <div class="marquee-container" role="banner" aria-label="PETGAS promotional banner">
+            <div class="marquee-content">
+                <div class="marquee-text">
+                    <span data-translate="header.welcome">BIENVENIDO A PETGAS MÉXICO</span>
+                    <span class="separator">•</span>
+                    <img src="img/logoGlow.png" alt="PETGAS Logo" class="marquee-logo">
+                    <span data-translate="header.mission">Transformando residuos plásticos en energía sostenible</span>
+                    <img src="img/bote_gasolina.png" alt="Combustible icon" class="marquee-icon">
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+            <a href="/" class="nav-logo" aria-label="PETGAS Home">
+                <img src="img/logo-header.png" alt="PETGAS">
+            </a>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#" role="menuitem" class="nav-link active" data-translate="nav.home">INICIO</a></li>
+                <li role="none"><a href="#equipos" role="menuitem" class="nav-link" data-translate="nav.equipment">EQUIPOS</a></li>
+                <li role="none"><a href="#equipos-pirolisis" role="menuitem" class="nav-link" data-translate="nav.machines">MAQUINAS</a></li>
+                <li role="none"><a href="#combustibles" role="menuitem" class="nav-link" data-translate="nav.fuels">COMBUSTIBLES</a></li>
+                <li role="none"><a href="#creditos" role="menuitem" class="nav-link" data-translate="nav.credits">CRÉDITOS</a></li>
+                <li role="none"><a href="#contacto" role="menuitem" class="nav-link" data-translate="nav.contact">CONTACTO</a></li>
+            </ul>
+            <div class="language-selector" role="group" aria-label="Language selection">
+                <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span class="lang-separator">/</span>
+                <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </span>
+        </button>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+            <div class="mobile-menu-header">
+                <h2 id="mobile-menu-title" class="sr-only">Navigation Menu</h2>
+                <button class="close-menu" aria-label="Close navigation menu">×</button>
+            </div>
+            <nav class="mobile-nav" role="navigation">
+                <a href="#" class="mobile-nav-link active" data-translate="nav.home">INICIO</a>
+                <a href="#equipos" class="mobile-nav-link" data-translate="nav.equipment">EQUIPOS</a>
+                <a href="#equipos-pirolisis" class="mobile-nav-link" data-translate="nav.machines">MAQUINAS</a>
+                <a href="#combustibles" class="mobile-nav-link" data-translate="nav.fuels">COMBUSTIBLES</a>
+                <a href="#creditos" class="mobile-nav-link" data-translate="nav.credits">CRÉDITOS</a>
+                <a href="#contacto" class="mobile-nav-link" data-translate="nav.contact">CONTACTO</a>
+            </nav>
+            <div class="mobile-language-selector">
+                <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span>/</span>
+                <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" aria-hidden="true"></div>
+    </header>
+    
+    <div class="test-content">
+        <h1>Mobile Navigation Test</h1>
+        <p>This page tests the mobile navigation component.</p>
+        <p>The mobile navigation should include:</p>
+        <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>44x44px hamburger button in top-right corner</li>
+            <li>Three horizontal lines (hamburger icon) that animate to X when clicked</li>
+            <li>Slide-out panel from right side with smooth animation</li>
+            <li>Semi-transparent overlay behind the menu</li>
+            <li>Close button (×) in top-right of menu panel</li>
+            <li>Vertical menu items with hover effects</li>
+            <li>Language selector at bottom of menu</li>
+            <li>All touch targets minimum 44px</li>
+            <li>Proper ARIA labels for accessibility</li>
+        </ul>
+        
+        <p><strong>Test Instructions:</strong></p>
+        <ol style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>Resize browser to mobile width (&lt;1024px) or use dev tools mobile view</li>
+            <li>Click the hamburger button to open the menu</li>
+            <li>Test the slide-out animation and overlay</li>
+            <li>Test menu item hover states</li>
+            <li>Test the close button (×)</li>
+            <li>Test clicking the overlay to close menu</li>
+            <li>Test keyboard navigation (Tab, Enter, Escape)</li>
+            <li>Test language selector functionality</li>
+        </ol>
+        
+        <script>
+            // Basic toggle functionality for testing slide-out panel
+            document.addEventListener('DOMContentLoaded', function() {
+                const toggleButton = document.querySelector('.mobile-menu-toggle');
+                const mobileMenu = document.querySelector('.mobile-menu');
+                const overlay = document.querySelector('.mobile-menu-overlay');
+                const closeButton = document.querySelector('.close-menu');
+                const body = document.body;
+                
+                function openMenu() {
+                    toggleButton.setAttribute('aria-expanded', 'true');
+                    mobileMenu.classList.add('open');
+                    overlay.classList.add('open');
+                    body.classList.add('mobile-menu-open');
+                    
+                    // Focus management
+                    closeButton.focus();
+                }
+                
+                function closeMenu() {
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                    mobileMenu.classList.remove('open');
+                    overlay.classList.remove('open');
+                    body.classList.remove('mobile-menu-open');
+                    
+                    // Return focus to toggle button
+                    toggleButton.focus();
+                }
+                
+                // Toggle button click
+                if (toggleButton) {
+                    toggleButton.addEventListener('click', function() {
+                        const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                        
+                        if (isExpanded) {
+                            closeMenu();
+                        } else {
+                            openMenu();
+                        }
+                        
+                        console.log('Mobile menu toggle clicked. Expanded:', !isExpanded);
+                    });
+                }
+                
+                // Close button click
+                if (closeButton) {
+                    closeButton.addEventListener('click', closeMenu);
+                }
+                
+                // Overlay click to close
+                if (overlay) {
+                    overlay.addEventListener('click', closeMenu);
+                }
+                
+                // Escape key to close
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+                        closeMenu();
+                    }
+                });
+                
+                // Test language selector in mobile menu
+                const mobileLangButtons = document.querySelectorAll('.mobile-language-selector .lang-btn');
+                
+                mobileLangButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Remove active class from all buttons
+                        mobileLangButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                            btn.setAttribute('aria-pressed', 'false');
+                        });
+                        
+                        // Add active class to clicked button
+                        this.classList.add('active');
+                        this.setAttribute('aria-pressed', 'true');
+                        
+                        console.log('Mobile language changed to:', this.dataset.lang);
+                    });
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

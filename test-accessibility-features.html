@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETGAS Header - Accessibility Test</title>
+    
+    <!-- Header CSS Files -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        #main-content {
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 2rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .test-section h2 {
+            color: #0a4b2a;
+            margin-bottom: 1rem;
+        }
+        
+        .test-item {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-left: 4px solid #1abc9c;
+        }
+        
+        .test-item h3 {
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+        
+        .test-item p {
+            margin: 0;
+            color: #666;
+        }
+        
+        .keyboard-shortcuts {
+            background: #e8f5e8;
+            padding: 1rem;
+            border-radius: 4px;
+            margin: 1rem 0;
+        }
+        
+        .keyboard-shortcuts h3 {
+            margin-top: 0;
+            color: #0a4b2a;
+        }
+        
+        .shortcut {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+        }
+        
+        .shortcut kbd {
+            background: #333;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <!-- Include Header Component -->
+    <div id="header-container"></div>
+    
+    <!-- Main Content -->
+    <main id="main-content" role="main">
+        <div class="test-section">
+            <h2>Accessibility Features Test</h2>
+            <p>This page tests the accessibility features implemented in the PETGAS header. Use the keyboard shortcuts and screen reader to test functionality.</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>Keyboard Navigation Tests</h2>
+            
+            <div class="test-item">
+                <h3>Desktop Navigation</h3>
+                <p>Use Tab to navigate through menu items. Use Arrow keys (Left/Right) to move between navigation links. Press Enter to activate links.</p>
+            </div>
+            
+            <div class="test-item">
+                <h3>Mobile Menu</h3>
+                <p>On mobile screens, use Tab to reach the hamburger menu button. Press Enter or Space to open. Use Tab to navigate menu items. Press Escape to close.</p>
+            </div>
+            
+            <div class="test-item">
+                <h3>Language Selector</h3>
+                <p>Tab to language buttons. Use Arrow keys (Left/Right) to switch between ES/EN. Press Enter or Space to select.</p>
+            </div>
+            
+            <div class="test-item">
+                <h3>Marquee Banner</h3>
+                <p>Tab to focus the marquee banner. Press Enter or Space to pause/resume animation. Animation respects prefers-reduced-motion.</p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Screen Reader Tests</h2>
+            
+            <div class="test-item">
+                <h3>ARIA Labels and Roles</h3>
+                <p>All interactive elements have proper ARIA labels. Navigation has role="navigation". Buttons have aria-pressed states.</p>
+            </div>
+            
+            <div class="test-item">
+                <h3>Live Regions</h3>
+                <p>Language changes and menu state changes are announced via aria-live regions.</p>
+            </div>
+            
+            <div class="test-item">
+                <h3>Image Alt Text</h3>
+                <p>All images have descriptive alt text including logos and icons.</p>
+            </div>
+            
+            <div class="test-item">
+                <h3>Skip to Content</h3>
+                <p>Press Tab from the top of the page to reveal the "Skip to content" link.</p>
+            </div>
+        </div>
+        
+        <div class="keyboard-shortcuts">
+            <h3>Keyboard Shortcuts</h3>
+            <div class="shortcut">
+                <span>Skip to main content</span>
+                <kbd>Tab</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Navigate menu items (desktop)</span>
+                <kbd>Arrow Keys</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Navigate menu items (mobile)</span>
+                <kbd>Arrow Up/Down</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Open/Close mobile menu</span>
+                <kbd>Alt + M</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Focus language selector</span>
+                <kbd>Alt + L</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Close mobile menu</span>
+                <kbd>Escape</kbd>
+            </div>
+            <div class="shortcut">
+                <span>Activate focused element</span>
+                <kbd>Enter</kbd> or <kbd>Space</kbd>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test Instructions</h2>
+            
+            <div class="test-item">
+                <h3>Manual Testing Steps</h3>
+                <ol>
+                    <li>Use only keyboard navigation (no mouse)</li>
+                    <li>Test with screen reader (NVDA, JAWS, or VoiceOver)</li>
+                    <li>Test on different screen sizes (resize browser)</li>
+                    <li>Test with high contrast mode enabled</li>
+                    <li>Test with reduced motion preference enabled</li>
+                </ol>
+            </div>
+            
+            <div class="test-item">
+                <h3>Expected Behaviors</h3>
+                <ul>
+                    <li>All interactive elements should be reachable via keyboard</li>
+                    <li>Focus indicators should be clearly visible</li>
+                    <li>Screen reader should announce all state changes</li>
+                    <li>Mobile menu should trap focus when open</li>
+                    <li>Language changes should be announced</li>
+                    <li>Marquee should pause on focus/hover</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Header JavaScript Files -->
+    <script src="js/marquee.js"></script>
+    <script src="js/language-selector.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/header-main.js"></script>
+    
+    <script>
+        // Load header component
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(html => {
+                // Extract just the header content (remove DOCTYPE)
+                const headerContent = html.replace('<!DOCTYPE html>', '');
+                document.getElementById('header-container').innerHTML = headerContent;
+                
+                // Reinitialize components after loading
+                setTimeout(() => {
+                    if (window.headerController) {
+                        console.log('Header accessibility features loaded');
+                        console.log('Header state:', window.headerController.getState());
+                    }
+                }, 100);
+            })
+            .catch(error => {
+                console.error('Error loading header:', error);
+                document.getElementById('header-container').innerHTML = '<p>Error loading header component</p>';
+            });
+        
+        // Test accessibility features
+        document.addEventListener('DOMContentLoaded', () => {
+            // Test keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if (e.altKey && e.key === 't') {
+                    e.preventDefault();
+                    console.log('Testing accessibility features...');
+                    testAccessibilityFeatures();
+                }
+            });
+        });
+        
+        function testAccessibilityFeatures() {
+            console.log('=== Accessibility Test Results ===');
+            
+            // Test ARIA attributes
+            const ariaTests = [
+                { selector: '.mobile-menu-toggle', attribute: 'aria-expanded' },
+                { selector: '.mobile-menu-toggle', attribute: 'aria-label' },
+                { selector: '.mobile-menu', attribute: 'aria-hidden' },
+                { selector: '.lang-btn.active', attribute: 'aria-pressed' },
+                { selector: '.nav-menu', attribute: 'role' },
+                { selector: '.marquee-container', attribute: 'aria-live' }
+            ];
+            
+            ariaTests.forEach(test => {
+                const element = document.querySelector(test.selector);
+                if (element && element.hasAttribute(test.attribute)) {
+                    console.log(`✓ ${test.selector} has ${test.attribute}: ${element.getAttribute(test.attribute)}`);
+                } else {
+                    console.warn(`✗ ${test.selector} missing ${test.attribute}`);
+                }
+            });
+            
+            // Test focus management
+            const focusableElements = document.querySelectorAll('a, button, [tabindex]:not([tabindex="-1"])');
+            console.log(`Found ${focusableElements.length} focusable elements`);
+            
+            // Test live regions
+            const liveRegions = document.querySelectorAll('[aria-live]');
+            console.log(`Found ${liveRegions.length} live regions`);
+            
+            console.log('=== End Accessibility Test ===');
+        }
+        
+        // Listen for accessibility events
+        document.addEventListener('languageChanged', (e) => {
+            console.log('Language change detected:', e.detail);
+        });
+        
+        document.addEventListener('headerInitialized', (e) => {
+            console.log('Header initialized with accessibility features');
+        });
+    </script>
+</body>
+</html>

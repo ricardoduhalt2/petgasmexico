@@ -1,0 +1,158 @@
+/* Header Green Background Fix - Eliminar recuadro blanco */
+
+/* Asegurar que el header principal tenga fondo verde */
+.site-header,
+#header-container,
+.header-container,
+header {
+    background: linear-gradient(135deg, 
+        rgba(10, 75, 42, 0.95) 0%, 
+        rgba(13, 122, 61, 0.9) 50%, 
+        rgba(17, 145, 75, 0.85) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: none !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Eliminar cualquier fondo blanco del contenedor de navegación */
+.desktop-nav,
+.nav-container,
+.navigation,
+nav {
+    background: transparent !important;
+}
+
+/* Asegurar que la navegación desktop tenga el fondo verde correcto */
+.desktop-nav.modern {
+    background: linear-gradient(135deg, 
+        rgba(10, 75, 42, 0.95) 0%, 
+        rgba(13, 122, 61, 0.9) 50%, 
+        rgba(17, 145, 75, 0.1) 100%) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12) !important;
+    margin: 10px 20px !important;
+}
+
+/* Eliminar fondos blancos de elementos internos */
+.nav-menu,
+.nav-list,
+.menu-list {
+    background: transparent !important;
+}
+
+/* Asegurar que los links tengan el color correcto */
+.desktop-nav.modern .nav-link {
+    color: #f0fdf4 !important;
+    background: transparent !important;
+}
+
+.desktop-nav.modern .nav-link:hover {
+    background: linear-gradient(135deg, rgba(17, 145, 75, 0.2) 0%, rgba(10, 75, 42, 0.95) 100%) !important;
+    color: #f0fdf4 !important;
+}
+
+.desktop-nav.modern .nav-link.active {
+    background: rgba(17, 145, 75, 0.2) !important;
+    color: #f0fdf4 !important;
+}
+
+/* Selector de idioma con fondo verde */
+.desktop-nav.modern .language-selector {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.desktop-nav.modern .language-selector:hover {
+    background: rgba(17, 145, 75, 0.15) !important;
+    border-color: rgba(17, 145, 75, 0.4) !important;
+}
+
+/* Botones de idioma */
+.desktop-nav.modern .lang-btn {
+    color: #bbf7d0 !important;
+    background: transparent !important;
+}
+
+.desktop-nav.modern .lang-btn:hover {
+    color: #f0fdf4 !important;
+    background: rgba(17, 145, 75, 0.2) !important;
+}
+
+.desktop-nav.modern .lang-btn.active {
+    background: rgba(17, 145, 75, 0.3) !important;
+    color: #f0fdf4 !important;
+}
+
+/* Eliminar cualquier fondo blanco residual */
+* {
+    /* Solo aplicar a elementos que podrían tener fondo blanco no deseado */
+}
+
+.desktop-nav *:not(.nav-link):not(.lang-btn) {
+    background-color: transparent !important;
+}
+
+/* Asegurar que no haya elementos con fondo blanco en el header */
+.site-header *,
+#header-container *,
+.header-container *,
+header * {
+    background-color: transparent !important;
+}
+
+/* Excepciones para elementos que SÍ deben tener fondo */
+.desktop-nav.modern,
+.desktop-nav.modern .language-selector,
+.desktop-nav.modern .nav-link:hover,
+.desktop-nav.modern .nav-link.active,
+.desktop-nav.modern .lang-btn:hover,
+.desktop-nav.modern .lang-btn.active {
+    /* Estos elementos mantienen sus fondos específicos */
+}
+
+/* Responsive - mantener el fondo verde en todos los tamaños */
+@media (max-width: 1024px) {
+    .site-header,
+    #header-container,
+    .header-container,
+    header {
+        background: linear-gradient(135deg, 
+            rgba(10, 75, 42, 0.95) 0%, 
+            rgba(13, 122, 61, 0.9) 50%, 
+            rgba(17, 145, 75, 0.85) 100%) !important;
+    }
+    
+    .desktop-nav.modern {
+        background: linear-gradient(135deg, 
+            rgba(10, 75, 42, 0.95) 0%, 
+            rgba(13, 122, 61, 0.9) 50%, 
+            rgba(17, 145, 75, 0.1) 100%) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header,
+    #header-container,
+    .header-container,
+    header {
+        background: linear-gradient(135deg, 
+            rgba(10, 75, 42, 0.95) 0%, 
+            rgba(13, 122, 61, 0.9) 50%, 
+            rgba(17, 145, 75, 0.85) 100%) !important;
+    }
+}
+
+/* Fix para modo de alto contraste */
+@media (prefers-contrast: high) {
+    .desktop-nav.modern .nav-link:hover,
+    .desktop-nav.modern .nav-link.active {
+        background: rgba(17, 145, 75, 0.8) !important;
+        color: #ffffff !important;
+    }
+}

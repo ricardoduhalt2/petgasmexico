@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETGAS - Responsive Header Test</title>
+    
+    <!-- Header CSS Files -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        /* Test page styles */
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .breakpoint-indicator {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            z-index: 9999;
+        }
+        
+        .test-section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .responsive-test {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        
+        .test-item {
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Include Header Component -->
+    <header class="site-header" role="banner">
+        <!-- Marquee Component -->
+        <div class="marquee-container" role="banner" aria-label="PETGAS promotional banner">
+            <div class="marquee-content">
+                <div class="marquee-text">
+                    <span data-translate="header.welcome">BIENVENIDO A PETGAS MÉXICO</span>
+                    <span class="separator">•</span>
+                    <img src="img/logoGlow.png" alt="PETGAS Logo" class="marquee-logo">
+                    <span data-translate="header.mission">Transformando residuos plásticos en energía sostenible</span>
+                    <img src="img/bote_gasolina.png" alt="Combustible icon" class="marquee-icon">
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+            <a href="/" class="nav-logo" aria-label="PETGAS Home">
+                <img src="img/logo-header.png" alt="PETGAS">
+            </a>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#" role="menuitem" class="nav-link active" data-translate="nav.home">INICIO</a></li>
+                <li role="none"><a href="#equipos" role="menuitem" class="nav-link" data-translate="nav.equipment">EQUIPOS</a></li>
+                <li role="none"><a href="#equipos-pirolisis" role="menuitem" class="nav-link" data-translate="nav.machines">MAQUINAS</a></li>
+                <li role="none"><a href="#combustibles" role="menuitem" class="nav-link" data-translate="nav.fuels">COMBUSTIBLES</a></li>
+                <li role="none"><a href="#creditos" role="menuitem" class="nav-link" data-translate="nav.credits">CRÉDITOS</a></li>
+                <li role="none"><a href="#contacto" role="menuitem" class="nav-link" data-translate="nav.contact">CONTACTO</a></li>
+            </ul>
+            <div class="language-selector" role="group" aria-label="Language selection">
+                <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span class="lang-separator">/</span>
+                <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </span>
+        </button>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+            <div class="mobile-menu-header">
+                <h2 id="mobile-menu-title" class="sr-only">Navigation Menu</h2>
+                <button class="close-menu" aria-label="Close navigation menu">×</button>
+            </div>
+            <nav class="mobile-nav" role="navigation">
+                <a href="#" class="mobile-nav-link active" data-translate="nav.home">INICIO</a>
+                <a href="#equipos" class="mobile-nav-link" data-translate="nav.equipment">EQUIPOS</a>
+                <a href="#equipos-pirolisis" class="mobile-nav-link" data-translate="nav.machines">MAQUINAS</a>
+                <a href="#combustibles" class="mobile-nav-link" data-translate="nav.fuels">COMBUSTIBLES</a>
+                <a href="#creditos" class="mobile-nav-link" data-translate="nav.credits">CRÉDITOS</a>
+                <a href="#contacto" class="mobile-nav-link" data-translate="nav.contact">CONTACTO</a>
+            </nav>
+            <div class="mobile-language-selector">
+                <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span>/</span>
+                <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" aria-hidden="true"></div>
+    </header>
+
+    <!-- Test Content -->
+    <div class="test-content">
+        <h1>Responsive Header Test</h1>
+        
+        <div class="test-section">
+            <h2>Breakpoint Testing</h2>
+            <p>Resize your browser window to test responsive behavior:</p>
+            <ul>
+                <li><strong>Mobile:</strong> 0px - 1023px (Mobile menu should be visible)</li>
+                <li><strong>Desktop:</strong> 1024px+ (Desktop navigation should be visible)</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>Component Visibility Test</h2>
+            <div class="responsive-test">
+                <div class="test-item">
+                    <h3>Marquee</h3>
+                    <p>Should be visible on all screen sizes</p>
+                </div>
+                <div class="test-item">
+                    <h3>Desktop Nav</h3>
+                    <p>Visible on desktop (≥1024px)</p>
+                </div>
+                <div class="test-item">
+                    <h3>Mobile Toggle</h3>
+                    <p>Visible on mobile (<1024px)</p>
+                </div>
+                <div class="test-item">
+                    <h3>Mobile Menu</h3>
+                    <p>Hidden by default, opens on toggle</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breakpoint Indicator -->
+    <div class="breakpoint-indicator" id="breakpoint-indicator">
+        Current: <span id="current-breakpoint">Loading...</span>
+    </div>
+
+    <!-- Header JavaScript -->
+    <script src="js/header-main.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    
+    <!-- Responsive Behavior Verification -->
+    <script src="verify-responsive-behavior.js"></script>
+    
+    <!-- Test Script -->
+    <script>
+        // Breakpoint indicator
+        function updateBreakpointIndicator() {
+            const width = window.innerWidth;
+            const indicator = document.getElementById('current-breakpoint');
+            
+            if (width < 480) {
+                indicator.textContent = `Small Mobile (${width}px)`;
+            } else if (width < 768) {
+                indicator.textContent = `Mobile (${width}px)`;
+            } else if (width < 1024) {
+                indicator.textContent = `Tablet (${width}px)`;
+            } else if (width < 1440) {
+                indicator.textContent = `Desktop (${width}px)`;
+            } else {
+                indicator.textContent = `Large Desktop (${width}px)`;
+            }
+        }
+        
+        // Update on load and resize
+        updateBreakpointIndicator();
+        window.addEventListener('resize', updateBreakpointIndicator);
+        
+        // Test component visibility
+        function testComponentVisibility() {
+            const desktopNav = document.querySelector('.desktop-nav');
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            const width = window.innerWidth;
+            
+            console.log('Screen width:', width);
+            console.log('Desktop nav display:', window.getComputedStyle(desktopNav).display);
+            console.log('Mobile toggle display:', window.getComputedStyle(mobileToggle).display);
+        }
+        
+        // Test on resize
+        window.addEventListener('resize', testComponentVisibility);
+        setTimeout(testComponentVisibility, 100);
+    </script>
+</body>
+</html>

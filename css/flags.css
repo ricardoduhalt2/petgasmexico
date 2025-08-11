@@ -1,0 +1,73 @@
+/* Estilos para las banderas de idioma */
+.language-flag {
+    width: 30px !important;
+    height: 20px !important;
+    min-width: 30px !important;
+    min-height: 20px !important;
+    border: 1px solid #ddd !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    margin: 0 5px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    position: relative;
+    overflow: hidden;
+    text-indent: -9999px; /* Hide text */
+}
+
+/* Bandera de México */
+.language-flag[data-lang="es"], 
+.language-flag[data-lang="mx"] {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 32"><rect width="56" height="32" fill="%23006341"/><rect width="56" height="32" x="18.667" fill="%23fff"/><rect width="56" height="32" x="37.333" fill="%23ce1126"/><g fill="%23fcd116"><path d="M22.9 8.2l1.9 2.6h-2.3l1.9-2.6z"/><path d="M24.8 10.8v3.2h-3.8v-3.2z"/><path d="M22.9 13.4l-1.9 2.6 1.9-2.6z"/></g></svg>') !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+}
+
+/* Bandera de Reino Unido */
+.language-flag[data-lang="en"], 
+.language-flag[data-lang="gb"] {
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30"><clipPath id="a"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="b"><path d="M30 15h30v15zv15H0zH0V0z"/></clipPath><g clip-path="url(%23a)"><path d="M0 0v30h60V0z" fill="%23012169"/><path d="M0 0l60 30m0-30L0 30" stroke="%23fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(%23b)" stroke="%23C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="%23fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="%23C8102E" stroke-width="6"/></g></svg>') !important;
+    background-size: 100% 100% !important;
+    background-position: center center !important;
+    opacity: 0.8;
+}
+
+/* Estilo para bandera activa */
+.language-flag.active {
+    opacity: 1 !important;
+    border-color: #4a90e2 !important;
+    box-shadow: 0 0 5px rgba(74, 144, 226, 0.8) !important;
+    transform: scale(1.1);
+    z-index: 10;
+}
+
+/* Efecto hover */
+.language-flag:hover {
+    opacity: 0.9 !important;
+    transform: scale(1.15) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* Contenedor del selector de idioma */
+.language-selector-container {
+    margin-left: 30px !important;
+    padding-right: 20px !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+}
+
+.language-selector {
+    display: flex !important;
+    gap: 10px !important;
+    align-items: center !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    padding: 5px 10px !important;
+    border-radius: 20px !important;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1) !important;
+}

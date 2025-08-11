@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Test Hero Responsive Typography - PETGAS</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Responsive Breakpoint System -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <!-- Hero Responsive Styles -->
+    <link rel="stylesheet" href="css/hero-responsive.css">
+    
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Test viewport indicator */
+        .viewport-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 9999;
+            font-family: monospace;
+        }
+        
+        /* Test controls */
+        .test-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            font-size: 14px;
+        }
+        
+        .test-controls h4 {
+            margin-bottom: 10px;
+            color: #11914b;
+        }
+        
+        .test-controls button {
+            margin: 2px;
+            padding: 5px 10px;
+            border: 1px solid #11914b;
+            background: white;
+            color: #11914b;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .test-controls button:hover {
+            background: #11914b;
+            color: white;
+        }
+        
+        .test-controls button.active {
+            background: #11914b;
+            color: white;
+        }
+        
+        /* Responsive test frames */
+        .test-frame {
+            border: 2px solid #11914b;
+            margin: 0 auto;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .test-frame.iphone-se {
+            width: 320px;
+            height: 568px;
+        }
+        
+        .test-frame.iphone-12 {
+            width: 390px;
+            height: 844px;
+        }
+        
+        .test-frame.iphone-plus {
+            width: 428px;
+            height: 926px;
+        }
+        
+        .test-frame.ipad-mini {
+            width: 768px;
+            height: 1024px;
+        }
+        
+        .test-frame.ipad {
+            width: 820px;
+            height: 1180px;
+        }
+        
+        .test-frame.desktop {
+            width: 1200px;
+            height: 800px;
+        }
+        
+        .test-frame.full {
+            width: 100%;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <!-- Viewport Indicator -->
+    <div class="viewport-indicator" id="viewportIndicator">
+        Viewport: <span id="viewportSize"></span>
+    </div>
+    
+    <!-- Test Controls -->
+    <div class="test-controls">
+        <h4>Test Viewports</h4>
+        <button onclick="setTestFrame('full')" class="active">Full</button>
+        <button onclick="setTestFrame('iphone-se')">iPhone SE</button>
+        <button onclick="setTestFrame('iphone-12')">iPhone 12</button>
+        <button onclick="setTestFrame('iphone-plus')">iPhone Plus</button>
+        <button onclick="setTestFrame('ipad-mini')">iPad Mini</button>
+        <button onclick="setTestFrame('ipad')">iPad</button>
+        <button onclick="setTestFrame('desktop')">Desktop</button>
+    </div>
+    
+    <!-- Test Frame Container -->
+    <div class="test-frame full" id="testFrame">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="logo-3d-container">
+                    <div class="logo-3d-wrapper">
+                        <img src="img/logoGlow.png" alt="PETGAS Logo" class="logo-3d-image">
+                    </div>
+                </div>
+                
+                <p class="welcome-message">BIENVENIDO A PETGAS MÉXICO</p>
+                <h1 class="energetic-heading">ENERGIZANDO EL FUTURO CON ACCIONES POSITIVAS PARA EL PLANETA</h1>
+                <div class="hero-subtitle">
+                    La tecnología de Petgas transforma plásticos no reciclables en: Gasolina, Diesel, Parafina, Queroseno y Gas.
+                </div>
+                <a href="#contacto" class="hero-button">CONOCE MÁS</a>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // Update viewport indicator
+        function updateViewportIndicator() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            document.getElementById('viewportSize').textContent = `${width}x${height}px`;
+        }
+        
+        // Set test frame
+        function setTestFrame(frameType) {
+            const frame = document.getElementById('testFrame');
+            frame.className = `test-frame ${frameType}`;
+            
+            // Update active button
+            document.querySelectorAll('.test-controls button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+        
+        // Initialize
+        updateViewportIndicator();
+        window.addEventListener('resize', updateViewportIndicator);
+        
+        // Test touch interactions
+        document.querySelector('.hero-button').addEventListener('touchstart', function() {
+            console.log('Touch started on hero button');
+        });
+        
+        document.querySelector('.hero-button').addEventListener('touchend', function() {
+            console.log('Touch ended on hero button');
+        });
+        
+        // Test button dimensions
+        function checkButtonDimensions() {
+            const button = document.querySelector('.hero-button');
+            const rect = button.getBoundingClientRect();
+            console.log('Button dimensions:', {
+                width: rect.width,
+                height: rect.height,
+                minHeight: getComputedStyle(button).minHeight
+            });
+            
+            // Check if meets touch target requirements
+            if (rect.height >= 44) {
+                console.log('✅ Button meets minimum touch target height (44px)');
+            } else {
+                console.log('❌ Button does not meet minimum touch target height (44px)');
+            }
+        }
+        
+        // Check dimensions on load and resize
+        window.addEventListener('load', checkButtonDimensions);
+        window.addEventListener('resize', checkButtonDimensions);
+        
+        // Test fluid typography
+        function testFluidTypography() {
+            const heading = document.querySelector('.energetic-heading');
+            const subtitle = document.querySelector('.hero-subtitle');
+            const welcome = document.querySelector('.welcome-message');
+            
+            console.log('Typography sizes at current viewport:', {
+                heading: getComputedStyle(heading).fontSize,
+                subtitle: getComputedStyle(subtitle).fontSize,
+                welcome: getComputedStyle(welcome).fontSize
+            });
+        }
+        
+        // Test typography on resize
+        window.addEventListener('resize', testFluidTypography);
+        window.addEventListener('load', testFluidTypography);
+    </script>
+</body>
+</html>

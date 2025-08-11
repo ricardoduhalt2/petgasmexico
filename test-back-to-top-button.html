@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Back to Top Button</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+        
+        .test-section {
+            height: 100vh;
+            padding: 50px;
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #333;
+        }
+        
+        .test-section:nth-child(odd) {
+            background: linear-gradient(135deg, #e8f5e8, #d4f4d4);
+        }
+        
+        .instructions {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .instructions h2 {
+            color: #11914b;
+            margin-top: 0;
+        }
+        
+        .instructions ul {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h2>Back to Top Button Test</h2>
+        <p>This page tests the back-to-top button functionality. Follow these steps:</p>
+        <ul>
+            <li><strong>Scroll down</strong> - The button should appear after scrolling 300px</li>
+            <li><strong>Check visibility</strong> - Button should fade in smoothly</li>
+            <li><strong>Hover effect</strong> - Button should scale up and show enhanced shadow</li>
+            <li><strong>Click functionality</strong> - Should smoothly scroll to top</li>
+            <li><strong>Keyboard accessibility</strong> - Press Tab to focus, Enter/Space to activate</li>
+            <li><strong>Responsive behavior</strong> - Check on different screen sizes</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <div>
+            <h1>Section 1 - Top of Page</h1>
+            <p>Scroll down to test the back-to-top button</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <div>
+            <h1>Section 2</h1>
+            <p>The back-to-top button should be visible now</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <div>
+            <h1>Section 3</h1>
+            <p>Test hover effects on the button</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <div>
+            <h1>Section 4</h1>
+            <p>Try clicking the button to scroll to top</p>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <div>
+            <h1>Section 5 - Bottom</h1>
+            <p>Test keyboard navigation (Tab + Enter/Space)</p>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTopBtn" class="back-to-top-btn" aria-label="Volver al inicio">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+    <script src="verify-back-to-top-functionality.js"></script>
+    <script>
+        // Initialize the back-to-top button when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Test page loaded, initializing back-to-top button...');
+            
+            if (typeof initializeBackToTopButton === 'function') {
+                initializeBackToTopButton();
+                console.log('Back-to-top button initialized successfully');
+            } else {
+                console.error('initializeBackToTopButton function not found');
+                
+                // Fallback initialization for testing
+                const backToTopBtn = document.getElementById('backToTopBtn');
+                if (backToTopBtn) {
+                    let isVisible = false;
+                    
+                    window.addEventListener('scroll', function() {
+                        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                        const shouldShow = scrollTop > 300;
+                        
+                        if (shouldShow && !isVisible) {
+                            backToTopBtn.classList.add('visible');
+                            backToTopBtn.setAttribute('aria-hidden', 'false');
+                            isVisible = true;
+                            console.log('Button shown');
+                        } else if (!shouldShow && isVisible) {
+                            backToTopBtn.classList.remove('visible');
+                            backToTopBtn.setAttribute('aria-hidden', 'true');
+                            isVisible = false;
+                            console.log('Button hidden');
+                        }
+                    });
+                    
+                    backToTopBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        console.log('Button clicked, scrolling to top');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                    
+                    // Keyboard accessibility
+                    backToTopBtn.addEventListener('keydown', function(e) {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            this.click();
+                        }
+                    });
+                    
+                    console.log('Fallback initialization completed');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

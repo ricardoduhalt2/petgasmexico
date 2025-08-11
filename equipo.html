@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="team.page_title">Equipo - PETGAS</title>
+    <meta name="description" content="Conoce al equipo directivo de PETGAS, líderes en la transformación de residuos plásticos en energía limpia y sostenible." data-translate="team.meta_description">
+    <meta property="og:title" content="Equipo - PETGAS" data-translate="team.page_title">
+    <meta property="og:description" content="Conoce al equipo directivo de PETGAS, líderes en la transformación de residuos plásticos en energía limpia y sostenible." data-translate="team.meta_description">
+    <meta property="og:url" content="https://petgas.mx/equipo.html">
+    <link rel="canonical" href="https://petgas.mx/equipo.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="img/logoGlow.png" type="image/png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos base -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/flags.css">
+    <link rel="stylesheet" href="css/enhanced-contrast-colors.css">
+    <!-- Estilos comunes para el hero -->
+    <link rel="stylesheet" href="css/hero-common.css">
+    <!-- Cargamos los estilos personalizados al final para que tengan prioridad -->
+    <link rel="stylesheet" href="css/equipo-desktop.css">
+    <link rel="stylesheet" href="css/equipo-custom.css" id="equipo-custom-css">
+    
+    <!-- Header Styles -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    <!-- Resolution handler will load appropriate styles -->
+    <script src="js/resolution-handler.js"></script>
+    <style>
+        :root {
+            --primary-color: #1DB954;
+            --secondary-color: #191414;
+            --accent-color: #1ED760;
+            --text-light: #ffffff;
+            --text-dark: #191414;
+            --shadow-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        body {
+            font-family: 'Montserrat', 'Open Sans', sans-serif;
+            background: url('img/09/fdoininvo2.jpg') no-repeat center center fixed;
+            background-size: cover;
+            background-color: #0a4b2a; /* Color de respaldo */
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Estilos para el contenedor de paralaje */
+        .parallax-container {
+            position: relative;
+            height: 80vh;
+            min-height: 500px;
+            overflow: hidden;
+            margin-top: -20px;
+            margin-bottom: 20px;
+        }
+        
+        .parallax-background {
+            position: absolute;
+            top: -15%;
+            left: 0;
+            width: 100%;
+            height: 140%;
+            background: url('img/11/fdotortugaplastico.jpg');
+            background-size: 100% auto;
+            background-position: center 40%;
+            background-attachment: fixed;
+            will-change: transform, background-position, background-size;
+            z-index: -2;
+            transform: translateZ(0);
+            animation: 
+                waterEffect 25s ease-in-out infinite alternate-reverse,
+                float 28s ease-in-out infinite,
+                waterDistortion 32s ease-in-out infinite;
+            filter: brightness(1.05) contrast(1.1);
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+        
+        .parallax-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                rgba(0, 20, 10, 0.7) 0%,
+                rgba(0, 40, 20, 0.4) 50%,
+                rgba(0, 20, 10, 0.7) 100%
+            );
+            z-index: -1;
+            pointer-events: none;
+            animation: waterShine 15s infinite alternate;
+        }
+        
+        @keyframes waterShine {
+            0% {
+                background-position: 0% 0%;
+                opacity: 0.8;
+            }
+            100% {
+                background-position: 100% 100%;
+                opacity: 0.9;
+            }
+        }
+        
+        @keyframes waterEffect {
+            0% {
+                background-size: 100% auto;
+                background-position: 50% 40%;
+            }
+            20% {
+                background-size: 102% auto;
+                background-position: 51% 41%;
+            }
+            40% {
+                background-size: 98% auto;
+                background-position: 49% 39%;
+            }
+            60% {
+                background-size: 101% auto;
+                background-position: 52% 42%;
+            }
+            80% {
+                background-size: 99% auto;
+                background-position: 48% 38%;
+            }
+            100% {
+                background-size: 100% auto;
+                background-position: 50% 40%;
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateZ(0) rotate(0.2deg);
+            }
+            25% {
+                transform: translateY(-8px) translateZ(0) rotate(-0.1deg);
+            }
+            50% {
+                transform: translateY(5px) translateZ(0) rotate(0.3deg);
+            }
+            75% {
+                transform: translateY(-5px) translateZ(0) rotate(-0.2deg);
+            }
+        }
+        
+        @keyframes waterDistortion {
+            0%, 100% {
+                transform: perspective(1000px) rotateX(0.1deg) rotateY(0.1deg);
+            }
+            25% {
+                transform: perspective(1000px) rotateX(-0.15deg) rotateY(0.2deg);
+            }
+            50% {
+                transform: perspective(1000px) rotateX(0.2deg) rotateY(-0.1deg);
+            }
+            75% {
+                transform: perspective(1000px) rotateX(-0.1deg) rotateY(-0.15deg);
+            }
+        }
+        
+        /* Estilos para la sección hero */
+        .hero {
+            position: relative;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .hero .container {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+        
+        .hero-title {
+            font-size: 2.5rem;
+            margin: 0 0 1.2rem 0;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(90deg, #fff, #7CDA24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            transition: all 0.5s ease;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.95;
+            line-height: 1.6;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            transition: all 0.5s ease 0.2s;
+        }
+        
+        /* Efecto de partículas */
+        .hero-particles {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            z-index: 1;
+            opacity: 0.3;
+        }
+        
+        /* Efecto de brillo sutil */
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            transform: rotate(30deg);
+            animation: shine 12s infinite ease-in-out;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 80px 20px 50px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+        }
+        
+        /* Estilos para las secciones de equipo */
+        .team-section {
+            padding: 60px 0;
+            background-color: transparent;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Contenedor de tarjetas */
+        .team-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        /* Ajustes para pantallas medianas */
+        @media (max-width: 1200px) {
+            .team-cards-container {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1000px;
+            }
+        }
+        
+        /* Ajustes para tablets */
+        @media (max-width: 900px) {
+            .team-cards-container {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 700px;
+            }
+        }
+        
+        /* Ajustes para móviles */
+        @media (max-width: 600px) {
+            .team-cards-container {
+                grid-template-columns: 1fr;
+                max-width: 100%;
+                padding: 0 15px;
+            }
+            
+            .card-front {
+                flex-direction: column;
+                text-align: center;
+                padding: 25px 15px;
+            }
+            
+            .card-avatar-container {
+                margin: 0 0 15px 0;
+            }
+            
+            .card-name {
+                font-size: 1.3rem;
+            }
+        }
+        
+        /* Estilos para las tarjetas 3D */
+        .card-3d {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            perspective: 1000px;
+            cursor: pointer;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            background: 
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)),
+                url('/img/11/fdotortugaplastico.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .card-3d:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 
+                0 15px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(17, 145, 75, 0.4);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .card-3d:hover .card-front {
+            animation: 
+                gradientFlow 8s ease infinite,
+                scanline 4s linear infinite,
+                pulseGlow 3s ease-in-out infinite alternate;
+            filter: brightness(1.1) contrast(1.1);
+        }
+        
+        .card-3d:hover .card-front::before {
+            animation: shine 3s infinite;
+            opacity: 0.6;
+        }
+        
+        @keyframes pulseGlow {
+            0% { 
+                box-shadow: 
+                    inset 0 0 30px rgba(255, 255, 255, 0.1),
+                    0 0 20px rgba(17, 145, 75, 0.3);
+                text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+            }
+            100% { 
+                box-shadow: 
+                    inset 0 0 60px rgba(255, 255, 255, 0.2),
+                    0 0 40px rgba(17, 145, 75, 0.5);
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+        }
+        
+        .card-3d-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            transform: rotateY(0deg);
+        }
+        
+        .card-3d:hover .card-3d-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .zoom-avatar {
+            overflow: hidden;
+        }
+        
+        .zoom-avatar .card-avatar {
+            transform: scale(1.5);
+            transform-origin: center center;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-front {
+            background: 
+                linear-gradient(135deg, 
+                    #0a4b2a 0%, 
+                    #0d5e35 25%, 
+                    #11914B 50%, 
+                    #0d5e35 75%, 
+                    #0a4b2a 100%);
+            background-size: 200% 200%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            text-align: center;
+            color: #ffffff;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            animation: 
+                gradientFlow 12s ease infinite,
+                scanline 10s linear infinite;
+            box-shadow: 
+                inset 0 0 40px rgba(255, 255, 255, 0.1),
+                0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0.2) 0%,
+                rgba(255, 255, 255, 0) 60%
+            );
+            transform: rotate(30deg);
+            animation: shine 8s infinite;
+            opacity: 0.7;
+        }
+        
+        @keyframes gradientFlow {
+            0% { 
+                background-position: 0% 50%;
+                filter: brightness(1);
+            }
+            50% { 
+                background-position: 100% 50%;
+                filter: brightness(1.1);
+            }
+            100% { 
+                background-position: 0% 50%;
+                filter: brightness(1);
+            }
+        }
+        
+        @keyframes shine {
+            0% { 
+                transform: translateX(-100%) rotate(30deg);
+                opacity: 0.5;
+            }
+            20% { 
+                transform: translateX(100%) rotate(30deg);
+                opacity: 0.8;
+            }
+            100% { 
+                transform: translateX(100%) rotate(30deg);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes scanline {
+            0% { 
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.1);
+                transform: translateY(0);
+            }
+            50% { 
+                box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
+                transform: translateY(1px);
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.1);
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes gradientPulse {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes subtleGlow {
+            0% { 
+                box-shadow: 
+                    inset 0 0 30px rgba(16, 185, 129, 0.3),
+                    0 4px 20px rgba(0, 0, 0, 0.2);
+            }
+            100% { 
+                box-shadow: 
+                    inset 0 0 50px rgba(16, 185, 129, 0.5),
+                    0 6px 30px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle at center,
+                rgba(255, 255, 255, 0.1) 0%,
+                transparent 60%
+            );
+            opacity: 0.5;
+            animation: rotate 15s linear infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .card-back {
+            background: 
+                linear-gradient(to bottom, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.85)),
+                url('/img/09/fdoininvo2.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: #ffffff;
+            transform: rotateY(180deg);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transform-style: preserve-3d;
+            border-radius: 15px;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+        }
+        
+        .card-avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-name {
+            font-size: 1.3rem;
+            margin: 20px 0 10px 0;
+            color: #ffffff;
+            line-height: 1.3;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .card-position {
+            color: #ffc107;
+            font-weight: 600;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+        
+        .card-position::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #ffc107, transparent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card-division {
+            background: var(--primary-color);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        
+        .card-back .card-name {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .card-back .card-name::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #ffc107, transparent);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card-contact {
+            margin: 10px 0;
+        }
+        
+        .card-contact a {
+            color: var(--accent-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin: 5px 0;
+        }
+        
+        .card-contact a:hover {
+            color: var(--text-light);
+            text-decoration: underline;
+        }
+        
+        .card-social {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .card-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            margin: 0 5px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .card-social a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        /* Efecto de vidrio esmerilado para las tarjetas */
+        .card-front::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            z-index: -1;
+        }
+        
+        .value-card {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        /* Comprehensive Responsive Design */
+        
+        /* Desktop Large (1920px+) */
+        @media (min-width: 1920px) {
+            .container {
+                max-width: 1600px;
+                padding: 0 60px;
+            }
+            
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.4rem;
+                max-width: 1000px;
+            }
+            
+            .team-cards-container {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 40px;
+                max-width: 1400px;
+            }
+            
+            .card-3d {
+                height: 450px;
+            }
+        }
+        
+        /* Desktop Standard (1200px-1919px) */
+        @media (min-width: 1200px) and (max-width: 1919px) {
+            .container {
+                max-width: 1400px;
+                padding: 0 40px;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .team-cards-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 35px;
+                max-width: 1200px;
+            }
+        }
+        
+        /* Desktop Small (1024px-1199px) */
+        @media (min-width: 1024px) and (max-width: 1199px) {
+            .container {
+                max-width: 1000px;
+                padding: 0 30px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .team-cards-container {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 30px;
+            }
+            
+            .card-3d {
+                height: 380px;
+            }
+        }
+        
+        /* Tablet (768px-1023px) */
+        @media (min-width: 768px) and (max-width: 1023px) {
+            .container {
+                padding: 0 25px;
+            }
+            
+            .parallax-container {
+                height: 60vh;
+                min-height: 400px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .team-cards-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+                padding: 25px;
+            }
+            
+            .card-3d {
+                height: 360px;
+            }
+            
+            .card-name {
+                font-size: 1.2rem;
+            }
+            
+            .card-position {
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Mobile Large (481px-767px) */
+        @media (min-width: 481px) and (max-width: 767px) {
+            .container {
+                padding: 0 20px;
+            }
+            
+            .parallax-container {
+                height: 50vh;
+                min-height: 350px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+                line-height: 1.2;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem;
+                line-height: 1.5;
+            }
+            
+            .team-section {
+                padding: 40px 0;
+            }
+            
+            .team-cards-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 20px;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            
+            .card-3d {
+                height: 340px;
+                max-width: 350px;
+                margin: 0 auto;
+            }
+            
+            .card-front {
+                padding: 25px 15px;
+            }
+            
+            .card-avatar-container {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 15px;
+            }
+            
+            .card-name {
+                font-size: 1.1rem;
+                margin: 15px 0 8px 0;
+            }
+            
+            .card-position {
+                font-size: 0.85rem;
+            }
+            
+            .card-division {
+                font-size: 0.7rem;
+                padding: 2px 8px;
+            }
+        }
+        
+        /* Mobile Small (320px-480px) */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .parallax-container {
+                height: 45vh;
+                min-height: 300px;
+            }
+            
+            .hero-title {
+                font-size: 1.8rem;
+                line-height: 1.2;
+                margin-bottom: 0.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.9rem;
+                line-height: 1.4;
+            }
+            
+            .team-section {
+                padding: 30px 0;
+            }
+            
+            .team-cards-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                padding: 15px;
+                max-width: 320px;
+                margin: 0 auto;
+            }
+            
+            .card-3d {
+                height: 320px;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+            
+            .card-front {
+                padding: 20px 10px;
+            }
+            
+            .card-avatar-container {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 12px;
+            }
+            
+            .card-name {
+                font-size: 1rem;
+                margin: 12px 0 6px 0;
+                line-height: 1.2;
+            }
+            
+            .card-position {
+                font-size: 0.8rem;
+                margin-bottom: 4px;
+            }
+            
+            .card-division {
+                font-size: 0.65rem;
+                padding: 2px 6px;
+            }
+            
+            .card-back {
+                padding: 20px 15px;
+            }
+            
+            .card-back .card-name {
+                font-size: 1.4rem;
+                margin-bottom: 15px;
+            }
+            
+            .card-contact a {
+                font-size: 0.85rem;
+                margin: 3px 0;
+            }
+            
+            .card-social a {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* Ultra Small Mobile (below 320px) */
+        @media (max-width: 319px) {
+            .hero-title {
+                font-size: 1.6rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.85rem;
+            }
+            
+            .card-3d {
+                height: 300px;
+                max-width: 280px;
+            }
+            
+            .card-name {
+                font-size: 0.9rem;
+            }
+            
+            .card-position {
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* Touch Device Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .card-3d:hover {
+                transform: none;
+            }
+            
+            .card-3d {
+                cursor: default;
+            }
+            
+            .card-3d-inner {
+                transition: transform 0.6s ease;
+            }
+            
+            .card-3d.touched .card-3d-inner {
+                transform: rotateY(180deg);
+            }
+        }
+        
+        /* High DPI Displays */
+        @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+            .card-avatar-container {
+                border-width: 2px;
+            }
+            
+            .hero-title {
+                text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6);
+            }
+            
+            .hero-subtitle {
+                text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+            }
+        }
+    </style>
+
+</head>
+<body data-page="equipo">
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section with Parallax -->
+    <div class="parallax-container">
+        <div class="parallax-background"></div>
+        <section class="hero" style="background: none;">
+            <div class="hero-particles" id="hero-particles"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title" data-translate="page.team.hero.title">Directivos de PETGAS</h1>
+                    <p class="hero-subtitle" data-translate="page.team.hero.subtitle">Conoce al equipo directivo que lidera nuestra misión de transformar residuos plásticos en energía limpia y sostenible.</p>
+                </div>
+            </div>
+        </section>
+
+<!-- Nuevo integrante: Lic. Carlos Oscar Parraguirre Diaz -->
+<section class="team-section" id="team-carlos-parraguirre" style="background:#fff; padding:60px 0;">
+  <div class="container" style="max-width:1200px; margin:0 auto; padding:0 20px;">
+    <div class="section-header" style="text-align:center; margin-bottom:30px;">
+      <h2 class="section-title" style="font-family:'Montserrat',sans-serif; font-weight:800; color:#0a4b2a; margin:0 0 10px;">
+        Nuestro Equipo
+      </h2>
+      <p class="section-subtitle" style="color:#4a6b57; margin:0;">
+        Sumamos liderazgo y visión tecnológica
+      </p>
+    </div>
+
+    <div class="team-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:24px; align-items:stretch;">
+      <article class="team-card" style="background:#fff; border:1px solid #e3efe7; border-radius:14px; overflow:hidden; box-shadow:0 10px 28px rgba(0,0,0,.06); display:flex; flex-direction:column;">
+        <div class="team-photo" style="position:relative; width:100%; aspect-ratio: 4/3; background:#f4f8f6; overflow:hidden;">
+          <img src="img/team/OscarParraguirre.jpeg" alt="Foto de Lic. Carlos Oscar Parraguirre Diaz" style="width:100%; height:100%; object-fit:cover; display:block;">
+          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(10,75,42,0) 40%, rgba(10,75,42,.25) 100%); pointer-events:none;"></div>
+        </div>
+        <div class="team-content" style="padding:18px 18px 16px; display:flex; flex-direction:column; gap:6px; flex:1;">
+          <h3 class="team-name" style="margin:0; color:#0a4b2a; font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.15rem;">
+            Lic. Carlos Oscar Parraguirre Diaz
+          </h3>
+          <p class="team-role" style="margin:0; color:#11914B; font-weight:700;">
+            CIO
+          </p>
+          <p class="team-role-english" style="margin:0; color:#4a6b57; font-weight:600;">
+            Chief Information Officer
+          </p>
+          <div class="team-contact" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+            <a href="mailto:copd@petgas.com.mx" style="color:#0a4b2a; text-decoration:none;">
+              <i class="fas fa-envelope" style="color:#11914B; margin-right:8px;"></i>
+              copd@petgas.com.mx
+            </a>
+            <a href="tel:+522292202548" style="color:#0a4b2a; text-decoration:none;">
+              <i class="fas fa-phone" style="color:#11914B; margin-right:8px;"></i>
+              +52 2292202548
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+    </div>
+    
+    <!-- Sección de Equipo -->
+    <section class="team-section">
+        <div class="container">
+
+            <div class="team-cards-container">
+                <!-- Directivos -->
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/daniel_rodriguez.png" alt="Daniel Rodríguez Gutiérrez" class="card-avatar" data-translate-alt="team.directivos.daniel_rodriguez.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.directivos.daniel_rodriguez.name">Daniel Rodríguez Gutiérrez</h3>
+                                <p class="card-position" data-translate="team.directivos.daniel_rodriguez.position">Director General</p>
+                                <span class="card-division" data-translate="team.directivos.daniel_rodriguez.division">Dirección General</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.directivos.daniel_rodriguez.name">Daniel Rodríguez Gutiérrez</h3>
+                            <p class="card-position" data-translate="team.directivos.daniel_rodriguez.position">Director General</p>
+                            <div class="card-contact">
+                                <a href="mailto:drg@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> drg@petgas.com.mx
+                                </a>
+                                <a href="tel:+525512345678" data-translate-title="team.contact.phone">
+                                    <i class="fas fa-phone"></i> +52 55 1234 5678
+                                </a>
+                            </div>
+                            <div class="card-social">
+                                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn" data-translate-title="team.social.linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter" data-translate-title="team.social.twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="https://facebook.com" target="_blank" class="social-link" aria-label="Facebook" data-translate-title="team.social.facebook">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container zoom-avatar">
+                                <img src="img/team/Romero.jpg" alt="José de Jesús Escoto Romero" class="card-avatar" data-translate-alt="team.directivos.jose_escoto.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.directivos.jose_escoto.name">José de Jesús Escoto Romero</h3>
+                                <p class="card-position" data-translate="team.directivos.jose_escoto.position">Director Comercial</p>
+                                <span class="card-division" data-translate="team.directivos.jose_escoto.division">Área Comercial</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.directivos.jose_escoto.name">José de Jesús Escoto Romero</h3>
+                            <p class="card-position" data-translate="team.directivos.jose_escoto.position">Director Comercial</p>
+                            <div class="card-contact">
+                                <a href="mailto:jescoto@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> jescoto@petgas.com.mx
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/jesus_escoto_faces.png" alt="Jesús Manuel Escoto Faces" class="card-avatar" data-translate-alt="team.directivos.jesus_escoto.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.directivos.jesus_escoto.name">Jesús Manuel Escoto Faces</h3>
+                                <p class="card-position" data-translate="team.directivos.jesus_escoto.position">Director de Mercadotecnia y Vinculación Global</p>
+                                <span class="card-division" data-translate="team.directivos.jesus_escoto.division">Vinculación Global</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.directivos.jesus_escoto.name">Jesús Manuel Escoto Faces</h3>
+                            <p class="card-position" data-translate="team.directivos.jesus_escoto.position">Director de Mercadotecnia y Vinculación Global</p>
+                            <div class="card-contact">
+                                <a href="mailto:jef@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> jef@petgas.com.mx
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/andoni_alvarez.png" alt="Andoni Álvarez Heiling" class="card-avatar" data-translate-alt="team.directivos.andoni_alvarez.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.directivos.andoni_alvarez.name">Andoni Álvarez Heiling</h3>
+                                <p class="card-position" data-translate="team.directivos.andoni_alvarez.position">Director Jurídico</p>
+                                <span class="card-division" data-translate="team.directivos.andoni_alvarez.division">Área Legal</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.directivos.andoni_alvarez.name">Andoni Álvarez Heiling</h3>
+                            <p class="card-position" data-translate="team.directivos.andoni_alvarez.position">Director Jurídico</p>
+                            <div class="card-contact">
+                                <a href="mailto:legal@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> legal@petgas.com.mx
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/diego_escoto.png" alt="Diego Escoto Yunes" class="card-avatar" data-translate-alt="team.directivos.diego_escoto.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.directivos.diego_escoto.name">Diego Escoto Yunes</h3>
+                                <p class="card-position" data-translate="team.directivos.diego_escoto.position">Director de Desarrollo Global</p>
+                                <span class="card-division" data-translate="team.directivos.diego_escoto.division">Vinculación Global</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.directivos.diego_escoto.name">Diego Escoto Yunes</h3>
+                            <p class="card-position" data-translate="team.directivos.diego_escoto.position">Director de Desarrollo Global</p>
+                            <div class="card-contact">
+                                <a href="mailto:descoto@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> descoto@petgas.com.mx
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/fabio_baca.png" alt="Fabio Baca Padilla" class="card-avatar" data-translate-alt="team.directivos.fabio_baca.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.directivos.fabio_baca.name">Fabio Baca Padilla</h3>
+                                <p class="card-position" data-translate="team.directivos.fabio_baca.position">Director Desarrollo Tecnológico</p>
+                                <span class="card-division" data-translate="team.directivos.fabio_baca.division">Tecnología</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.directivos.fabio_baca.name">Fabio Baca Padilla</h3>
+                            <p class="card-position" data-translate="team.directivos.fabio_baca.position">Director Desarrollo Tecnológico</p>
+                            <div class="card-contact">
+                                <a href="mailto:fbaca@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> fbaca@petgas.com.mx
+                                </a>
+                                <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub" data-translate-title="team.social.github">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nuevo integrante: CIO -->
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/OscarParraguirre.jpeg" alt="Lic. Carlos Oscar Parraguirre Diaz" class="card-avatar" style="object-fit: cover; object-position: center 35%; transform: scale(1.18);">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name">Lic. Carlos Oscar Parraguirre Diaz</h3>
+                                <p class="card-position">CIO</p>
+                                <span class="card-division">Chief Information Officer</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name">Lic. Carlos Oscar Parraguirre Diaz</h3>
+                            <p class="card-position">Chief Information Officer</p>
+                            <div class="card-contact">
+                                <a href="mailto:copd@petgas.com.mx" title="Correo">
+                                <a href="mailto:copd@petgas.com.mx" title="Correo">
+                                    <i class="fas fa-envelope"></i> copd@petgas.com.mx
+                                </a>
+                                <a href="tel:+522292202548" title="Teléfono">
+                                    <i class="fas fa-phone"></i> +52 2292202548
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/katia_liahut.png" alt="Kathia Liahut Lopez" class="card-avatar" data-translate-alt="team.investigacion.kathia_liahut.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.investigacion.kathia_liahut.name">Kathia Liahut Lopez</h3>
+                                <p class="card-position" data-translate="team.investigacion.kathia_liahut.position">Responsable Área Química</p>
+                                <span class="card-division" data-translate="team.investigacion.kathia_liahut.division">Investigación</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.investigacion.kathia_liahut.name">Kathia Liahut Lopez</h3>
+                            <p class="card-position" data-translate="team.investigacion.kathia_liahut.position">Responsable Área Química</p>
+                            <div class="card-contact">
+                                <a href="mailto:quimica@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> quimica@petgas.com.mx
+                                </a>
+                                <a href="tel:+525512345683" data-translate-title="team.contact.phone">
+                                    <i class="fas fa-phone"></i> +52 55 1234 5683
+                                </a>
+                            </div>
+                            <div class="card-social">
+                                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn" data-translate-title="team.social.linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://researchgate.net" target="_blank" class="social-link" aria-label="ResearchGate" data-translate-title="team.social.researchgate">
+                                    <i class="fab fa-researchgate"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <i class="fas fa-user-tie card-avatar" data-translate-alt="team.consejo.christopher_trapp.alt"></i>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.consejo.christopher_trapp.name">Christopher Trapp</h3>
+                                <p class="card-position" data-translate="team.consejo.christopher_trapp.position">Miembro del consejo</p>
+                                <span class="card-division" data-translate="team.consejo.christopher_trapp.division">Consejo Directivo</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.consejo.christopher_trapp.name">Christopher Trapp</h3>
+                            <p class="card-position" data-translate="team.consejo.christopher_trapp.position">Miembro del consejo</p>
+                            <div class="card-contact">
+                                <a href="mailto:christopher.trapp@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> christopher.trapp@petgas.com.mx
+                                </a>
+                                <a href="tel:+525512345686" data-translate-title="team.contact.phone">
+                                    <i class="fas fa-phone"></i> +52 55 1234 5686
+                                </a>
+                            </div>
+                            <div class="card-social">
+                                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn" data-translate-title="team.social.linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Divisiones -->
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <i class="fas fa-ship card-avatar" data-translate-alt="team.divisiones.oceans.alt"></i>
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.divisiones.oceans.name">Petgas Oceans</h3>
+                                <p class="card-position" data-translate="team.divisiones.oceans.position">División</p>
+                                <span class="card-division" data-translate="team.divisiones.oceans.leader">Roberto Cerda</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.divisiones.oceans.name">Petgas Oceans</h3>
+                            <p class="card-position" data-translate="team.divisiones.oceans.position">División</p>
+                            <p class="card-bio"><span data-translate="team.divisiones.leader">Líder</span>: <span data-translate="team.divisiones.oceans.leader_name">Roberto Cerda</span></p>
+                            <div class="card-contact">
+                                <a href="mailto:oceans@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> oceans@petgas.com.mx
+                                </a>
+                                <a href="tel:+525512345687" data-translate-title="team.contact.phone">
+                                    <i class="fas fa-phone"></i> +52 55 1234 5687
+                                </a>
+                            </div>
+                            <div class="card-social">
+                                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn" data-translate-title="team.social.linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter" data-translate-title="team.social.twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/sandra_ponce.png" alt="Sandra M. Ponce de Leon" class="card-avatar" data-translate-alt="team.divisiones.international_partnerships.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.divisiones.international_partnerships.name">Executiva International Partnerships</h3>
+                                <p class="card-position" data-translate="team.divisiones.international_partnerships.position">División</p>
+                                <span class="card-division" data-translate="team.divisiones.international_partnerships.leader">Sandra M. Ponce de Leon</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.divisiones.international_partnerships.name">Executiva International Partnerships</h3>
+                            <p class="card-position" data-translate="team.divisiones.international_partnerships.position">División</p>
+                            <p class="card-bio"><span data-translate="team.divisiones.leader">Líder</span>: <span data-translate="team.divisiones.international_partnerships.leader_name">Sandra M. Ponce de Leon</span></p>
+                            <div class="card-contact">
+                                <a href="mailto:spd@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> spd@petgas.com.mx
+                                </a>
+                                <a href="tel:+525512345688" data-translate-title="team.contact.phone">
+                                    <i class="fas fa-phone"></i> +52 55 1234 5688
+                                </a>
+                            </div>
+                            <div class="card-social">
+                                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn" data-translate-title="team.social.linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter" data-translate-title="team.social.twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-3d">
+                    <div class="card-3d-inner">
+                        <div class="card-front">
+                            <div class="card-avatar-container">
+                                <img src="img/team/Estefania.jpg" alt="Estefania Ferrera Salgado" class="card-avatar" data-translate-alt="team.divisiones.web3.alt">
+                            </div>
+                            <div class="card-info">
+                                <h3 class="card-name" data-translate="team.divisiones.web3.name">Web3</h3>
+                                <p class="card-position" data-translate="team.divisiones.web3.position">División</p>
+                                <span class="card-division" data-translate="team.divisiones.web3.leader">Estefania Ferrera Salgado</span>
+                            </div>
+                        </div>
+                        <div class="card-back">
+                            <h3 class="card-name" data-translate="team.divisiones.web3.name">Web3</h3>
+                            <p class="card-position" data-translate="team.divisiones.web3.position">División</p>
+                            <p class="card-bio"><span data-translate="team.divisiones.leader">Líder</span>: <span data-translate="team.divisiones.web3.leader_name">Estefania Ferrera Salgado</span></p>
+                            <div class="card-contact">
+                                <a href="mailto:efs@petgas.com.mx" data-translate-title="team.contact.email">
+                                    <i class="fas fa-envelope"></i> efs@petgas.com.mx
+                                </a>
+                                <a href="tel:+525512345689" data-translate-title="team.contact.phone">
+                                    <i class="fas fa-phone"></i> +52 55 1234 5689
+                                </a>
+                            </div>
+                            <div class="card-social">
+                                <a href="https://linkedin.com" target="_blank" class="social-link" aria-label="LinkedIn" data-translate-title="team.social.linkedin">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://github.com" target="_blank" class="social-link" aria-label="GitHub" data-translate-title="team.social.github">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                                <a href="https://twitter.com" target="_blank" class="social-link" aria-label="Twitter" data-translate-title="team.social.twitter">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    
+    <!-- Sección de Valores -->
+    <section class="values-section" style="padding: 20px 0; background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('img/03/fondo-web_2.jpg') center/cover no-repeat; width: 100%;">
+        <div style="max-width: 1000px; margin: 0 auto; padding: 0 10px;">
+            <!-- Título de Valores -->
+            <div class="section-title" style="margin-bottom: 15px; text-align: center; max-width: 100%;">
+                <h2 style="color: #FFD700; text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3); margin: 0 0 5px 0; font-size: 1.5rem; position: relative; display: inline-block;">
+                    Nuestros Valores
+                    <span style="position: absolute; bottom: -3px; left: 0; width: 100%; height: 1px; background: #FFD700;"></span>
+                </h2>
+                <p style="color: #ffffff; text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2); font-size: 0.9rem; line-height: 1.3; max-width: 600px; margin: 5px auto 0; padding: 0;">
+                    En PETGAS nos regimos por principios fundamentales que guían cada una de nuestras acciones y decisiones.
+                </p>
+            </div>
+            
+            <div class="values-grid" style="max-width: 1000px; margin: 15px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding: 0 5px;">
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 6px;">
+                    <div class="value-icon" style="color: #4CAF50; font-size: 1.5rem; margin-bottom: 5px; text-align: center;">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 style="color: #FFD700; margin: 0 0 5px 0; font-size: 1rem; text-align: center;">Sostenibilidad</h3>
+                    <p style="color: #f0f0f0; margin: 0; line-height: 1.3; font-size: 0.8rem; text-align: center;">Comprometidos con el medio ambiente y el desarrollo sostenible en cada uno de nuestros procesos.</p>
+                </div>
+                
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 6px;">
+                    <div class="value-icon" style="color: #FFC107; font-size: 1.5rem; margin-bottom: 5px; text-align: center;">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 style="color: #FFD700; margin: 0 0 5px 0; font-size: 1rem; text-align: center;">Innovación</h3>
+                    <p style="color: #f0f0f0; margin: 0; line-height: 1.3; font-size: 0.8rem; text-align: center;">Buscamos constantemente nuevas formas de mejorar y optimizar nuestros procesos y tecnologías.</p>
+                </div>
+                
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 6px;">
+                    <div class="value-icon" style="color: #2196F3; font-size: 1.5rem; margin-bottom: 5px; text-align: center;">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 style="color: #FFD700; margin: 0 0 5px 0; font-size: 1rem; text-align: center;">Trabajo en Equipo</h3>
+                    <p style="color: #f0f0f0; margin: 0; line-height: 1.3; font-size: 0.8rem; text-align: center;">Valoramos la colaboración y el trabajo conjunto para alcanzar nuestros objetivos comunes.</p>
+                </div>
+                
+                <div class="value-card" style="background: rgba(255, 255, 255, 0.05); padding: 12px; border-radius: 6px;">
+                    <div class="value-icon" style="color: #F44336; font-size: 1.5rem; margin-bottom: 5px; text-align: center;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 style="color: #FFD700; margin: 0 0 5px 0; font-size: 1rem; text-align: center;">Calidad</h3>
+                    <p style="color: #f0f0f0; margin: 0; line-height: 1.3; font-size: 0.8rem; text-align: center;">Nos esforzamos por ofrecer productos y servicios de la más alta calidad a nuestros clientes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer se cargará aquí -->
+    <div id="footer-placeholder"></div>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Script de header eliminado ya que se carga dinámicamente -->
+    <script>
+        // Efecto de paralaje
+        document.addEventListener('DOMContentLoaded', function() {
+            const parallaxBg = document.querySelector('.parallax-background');
+            let scrollPosition = 0;
+            
+            function updateParallax() {
+                scrollPosition = window.scrollY;
+                if (parallaxBg) {
+                    const yPos = -(scrollPosition * 0.3); // Ajusta la velocidad del efecto aquí
+                    parallaxBg.style.transform = `translate3d(0, ${yPos}px, 0) scale(1.1)`;
+                }
+                requestAnimationFrame(updateParallax);
+            }
+            
+            // Iniciar la animación de paralaje
+            updateParallax();
+            
+            // Configuración de burbujas flotantes
+            particlesJS('hero-particles', {
+                "particles": {
+                    "number": {
+                        "value": 20,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#ffffff"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        },
+                        "polygon": {
+                            "nb_sides": 5
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 15,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 2,
+                            "size_min": 5,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": false
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 1,
+                        "direction": "top",
+                        "random": true,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": true,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "bubble"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "bubble": {
+                            "distance": 250,
+                            "size": 0,
+                            "duration": 2,
+                            "opacity": 0,
+                            "speed": 3
+                        },
+                        "push": {
+                            "particles_nb": 3
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+
+
+            
+            // Inicializar animaciones
+            initAnimations();
+            
+            // Configurar el año actual en el footer
+            const currentYearElement = document.getElementById('current-year');
+            if (currentYearElement) {
+                currentYearElement.textContent = new Date().getFullYear();
+            }
+        });
+        
+
+        
+        // Función para inicializar animaciones
+        function initAnimations() {
+            // Inicializar AOS
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    once: true,
+                    easing: 'ease-out-cubic'
+                });
+            }
+            
+            // Configurar animaciones para las tarjetas del equipo
+            const teamCards = document.querySelectorAll('.card-3d');
+            
+            // Configurar estilos iniciales para la animación de entrada
+            teamCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px) rotateY(10deg) scale(0.95)';
+                card.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                card.style.transitionDelay = `${0.1 * index}s`;
+            });
+            
+            // Función para animar las tarjetas cuando son visibles
+            function animateOnScroll() {
+                teamCards.forEach((card, index) => {
+                    const cardTop = card.getBoundingClientRect().top;
+                    const cardBottom = card.getBoundingClientRect().bottom;
+                    const isVisible = (cardTop >= 0) && (cardBottom <= window.innerHeight);
+                    
+                    if (isVisible) {
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0) rotateY(0deg) scale(1)';
+                        }, 100 * index);
+                    }
+                });
+            }
+            
+            // Función para inicializar las animaciones
+            function initScrollAnimations() {
+                // Ejecutar al cargar con un pequeño retraso
+                setTimeout(() => {
+                    animateOnScroll();
+                    // Agregar el event listener para el scroll
+                    window.addEventListener('scroll', animateOnScroll);
+                }, 300);
+            }
+            
+            // Inicializar las animaciones cuando el DOM esté completamente cargado
+            if (document.readyState === 'loading') {
+                // El documento aún se está cargando, esperar al evento DOMContentLoaded
+                document.addEventListener('DOMContentLoaded', initScrollAnimations);
+            } else {
+                // DOM ya está listo, inicializar de inmediato
+                initScrollAnimations();
+            }
+        }
+    </script>
+
+    <!-- Cargar primero las traducciones -->
+    <script src="js/translations.js"></script>
+    
+    <!-- Cargar main.js antes que load-components.js -->
+    <script src="js/main.js"></script>
+    
+    <!-- Cargar load-components.js después de main.js -->
+    <script src="js/load-components.js"></script>
+    
+    <!-- Footer loader -->
+    <script src="js/footer-loader.js"></script>
+    
+    <!-- Mobile detection -->
+    <script src="js/mobile-detection.js"></script>
+    
+    <script>
+        console.log('Iniciando carga de scripts...');
+        
+        // Verificar si las traducciones están disponibles
+        if (!window.translations) {
+            console.error('Error: window.translations no está definido después de cargar translations.js');
+            window.translations = { es: {}, en: {} }; // Objeto vacío como respaldo
+        } else {
+            console.log('Traducciones disponibles para idiomas:', Object.keys(window.translations));
+        }
+        
+        // Marcar las traducciones como cargadas
+        window.translationsLoaded = Promise.resolve();
+    </script>
+    
+    <!-- Cargar main.js después de que los componentes estén listos -->
+    <script>
+        // Verificar si main.js ya fue cargado
+        if (!window.mainJSCargado) {
+            // Esperar a que el DOM esté completamente cargado, los componentes se carguen y las traducciones estén listas
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('DOM completamente cargado, esperando traducciones...');
+                
+                // Esperar a que las traducciones se carguen (o falle el intento)
+                window.translationsLoaded.then(() => {
+                    console.log('Traducciones listas, cargando main.js...');
+                    
+                    // Esperar un breve momento para asegurar que los componentes estén cargados
+                    setTimeout(() => {
+                        // Cargar main.js dinámicamente solo si no se ha cargado ya
+                        if (window.mainJSCargado) {
+                            console.log('main.js ya fue cargado previamente');
+                            return;
+                        }
+                        
+                        const script = document.createElement('script');
+                        script.src = 'js/main.js?t=' + new Date().getTime(); // Evitar caché
+                        
+                        script.onload = function() {
+                            console.log('main.js cargado exitosamente');
+                            
+                            // Función para verificar e inicializar los botones de idioma
+                            const initializeLanguageWithRetry = (attempt = 0, maxAttempts = 5) => {
+                                console.log(`[${new Date().toISOString()}] Verificando inicialización (${attempt + 1}/${maxAttempts})...`);
+                                
+                                // Verificar si la función initializeLanguage está disponible
+                                if (typeof window.initializeLanguage === 'function') {
+                                    console.log('Inicializando idioma...');
+                                    
+                                    try {
+                                        // Ejecutar la inicialización
+                                        window.initializeLanguage();
+                                        
+                                        // Verificar si los botones de idioma están presentes
+                                        const languageFlags = document.querySelectorAll('.language-flag');
+                                        console.log(`Se encontraron ${languageFlags.length} botones de idioma`);
+                                        
+                                        if (languageFlags.length > 0) {
+                                            // Verificar que al menos un botón esté activo
+                                            const activeFlags = document.querySelectorAll('.language-flag.active');
+                                            if (activeFlags.length === 0 && languageFlags.length > 0) {
+                                                console.warn('Ningún botón de idioma activo. Activando el primero por defecto.');
+                                                languageFlags[0].classList.add('active');
+                                                languageFlags[0].setAttribute('aria-pressed', 'true');
+                                            }
+                                            return true; // Éxito
+                                        } else if (attempt < maxAttempts - 1) {
+                                            console.warn('No se encontraron botones de idioma. Reintentando...');
+                                            setTimeout(() => initializeLanguageWithRetry(attempt + 1, maxAttempts), 300);
+                                            return false;
+                                        } else {
+                                            console.error('No se encontraron botones de idioma después de varios intentos');
+                                            return false;
+                                        }
+                                    } catch (error) {
+                                        console.error('Error durante la inicialización del idioma:', error);
+                                        if (attempt < maxAttempts - 1) {
+                                            setTimeout(() => initializeLanguageWithRetry(attempt + 1, maxAttempts), 300);
+                                        }
+                                        return false;
+                                    }
+                                } else if (attempt < maxAttempts - 1) {
+                                    console.warn('initializeLanguage no disponible. Reintentando...');
+                                    setTimeout(() => initializeLanguageWithRetry(attempt + 1, maxAttempts), 300);
+                                    return false;
+                                } else {
+                                    console.error('Error: No se pudo inicializar el idioma después de varios intentos');
+                                    return false;
+                                }
+                            };
+                            
+                            // Iniciar el proceso de inicialización
+                            setTimeout(() => initializeLanguageWithRetry(), 100);
+                        };
+                        
+                        script.onerror = function(error) {
+                            console.error('Error al cargar main.js:', error);
+                            // Intentar cargar de nuevo después de un retraso
+                            console.log('Reintentando cargar main.js...');
+                            setTimeout(() => {
+                                const retryScript = document.createElement('script');
+                                retryScript.src = 'js/main.js';
+                                document.body.appendChild(retryScript);
+                            }, 1000);
+                        };
+                        
+                        document.body.appendChild(script);
+                    }, 200); // Pausa para asegurar que los componentes estén completamente cargados
+                }).catch(error => {
+                    console.error('Error al cargar las traducciones:', error);
+                    // Intentar cargar main.js de todos modos
+                    console.log('Intentando cargar main.js a pesar del error de traducciones...');
+                    const script = document.createElement('script');
+                    script.src = 'js/main.js';
+                    document.body.appendChild(script);
+                });
+            });
+        }
+    </script>
+    <style>
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+    </style>
+    
+    <!-- Load Components and Header JavaScript -->
+    <script src="js/load-components.js"></script>
+    <script src="js/header-main.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    
+    <script>
+        // Initialize components when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadComponents === 'function') {
+                loadComponents();
+            }
+        });
+    </script>
+</body>
+</html>

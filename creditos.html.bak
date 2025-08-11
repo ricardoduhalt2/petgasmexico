@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créditos Plásticos - PETGAS México</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="img/logoGlow.png" type="image/png">
+    
+    <!-- Estilos base -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/header-styles.css">
+    <link rel="stylesheet" href="css/header-fix.css">
+    <!-- Cargamos los estilos personalizados al final para que tengan prioridad -->
+    <link rel="stylesheet" href="css/creditos-desktop.css">
+    <link rel="stylesheet" href="css/creditos-custom.css" id="creditos-custom-css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* Estilos generales */
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            background: url('/img/04/fdoverdeiconos.jpg') no-repeat center center fixed;
+            background-size: cover;
+            padding-top: 80px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            color: #1a5f2f;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a5f2f, #2ecc71);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, #0a4b2a 0%, #0d7a3f 50%, #0a4b2a 100%);
+            background-size: 200% 200%;
+            padding: 160px 0 100px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            animation: gradientBG 15s ease infinite;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.1) 0%, transparent 25%);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body data-page="creditos">
+    <!-- Header se cargará aquí -->
+    <div id="header-placeholder"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Créditos Plásticos</h1>
+            <p class="hero-subtitle">
+                Hemos construido una infraestructura de tecnología y personas para capturar los desechos plásticos.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Título Soluciones Impactantes -->
+    <section class="section" style="background-color: #f8f9fa; padding: 60px 0 20px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="background: white; display: inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); color: #1a5f2f;">
+                        Soluciones Impactantes
+                    </h2>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Tarjetas -->
+    <section class="section" style="background-color: #f8f9fa; padding: 0 0 60px 0; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div class="row justify-content-center">
+                <div class="col-12">
+                    <div class="row justify-content-center" style="width: 100%; max-width: 1000px; margin: 0 auto;">
+                        <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px; max-width: 500px;">
+                    <div class="solution-card" data-aos="fade-up" data-aos-delay="100" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: center;">
+                        <div class="solution-icon" style="width: 80px; height: 80px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; color: #1a5f2f; font-size: 2rem;">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Impacto Social</h3>
+                        <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                            Logramos esto haciendo que la recolección y el reciclaje de plástico sean rentables para algunas de las personas más marginadas y empobrecidas del mundo.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6" style="padding: 0 15px; margin-bottom: 30px; max-width: 500px;">
+                    <div class="solution-card" data-aos="fade-up" data-aos-delay="200" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; text-align: center;">
+                        <div class="solution-icon" style="width: 80px; height: 80px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 25px; color: #1a5f2f; font-size: 2rem;">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Tecnología Confiable</h3>
+                        <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                            Hemos desarrollado una solución tecnológica para generar confianza y transparencia, para poner fin a la corrupción y las tácticas turbias detrás de escena.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Título Tecnología Blockchain -->
+    <section class="section" style="background: linear-gradient(135deg, #1a5f2f 0%, #2e8b57 100%); color: white; padding: 60px 0 20px; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="background: rgba(255, 255, 255, 0.1); color: white; display: inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                        Tecnología Blockchain Transparente
+                    </h2>
+                    <p style="color: white; font-size: 1.2rem; max-width: 1000px; margin: 0 auto 20px; opacity: 0.9; line-height: 1.6;">
+                        Desde la recolección del plástico en origen, pasando por el proceso de clasificación hasta su eventual reciclaje y reintegración a la cadena de suministro, cada paso del proceso se rastrea mediante la tecnología blockchain.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contenido Tecnología Blockchain -->
+    <section class="section" style="background: linear-gradient(135deg, #1a5f2f 0%, #2e8b57 100%); color: white; padding: 0 0 60px; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            
+            <!-- Sección de tarjetas -->
+            <div class="section-content" style="margin-top: 2rem;">
+                <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
+                    <!-- Tarjeta 1 -->
+                    <div class="card" data-aos="fade-up" data-aos-delay="100" style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; text-align: center; height: 100%; display: flex; flex-direction: column;">
+                            <div class="card-icon" style="font-size: 3rem; color: #FFD700; margin-bottom: 1.5rem;">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 600;">Seguridad Inquebrantable</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; flex-grow: 1;">
+                                La tecnología blockchain garantiza que los datos sean inmutables y transparentes en todo momento.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta 2 -->
+                    <div class="card" data-aos="fade-up" data-aos-delay="150" style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; text-align: center; height: 100%; display: flex; flex-direction: column;">
+                            <div class="card-icon" style="font-size: 3rem; color: #FFD700; margin-bottom: 1.5rem;">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 600;">Cadena de Confianza</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; flex-grow: 1;">
+                                Cada transacción se registra de forma permanente y es verificada por la red, eliminando la necesidad de intermediarios.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta 3 -->
+                    <div class="card" data-aos="fade-up" data-aos-delay="200" style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; text-align: center; height: 100%; display: flex; flex-direction: column;">
+                            <div class="card-icon" style="font-size: 3rem; color: #FFD700; margin-bottom: 1.5rem;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 600;">Datos Inalterables</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; flex-grow: 1;">
+                                La información una vez registrada no puede ser modificada, asegurando la integridad de todo el proceso.
+                            </p>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Título Tipos de Plástico -->
+    <section class="section" style="background: #f8f9fa; color: #333; padding: 60px 0 20px; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="background: white; color: #1a5f2f; display: inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px;">
+                        Tipos de Plástico que Aceptamos
+                    </h2>
+                    <p style="color: #555; font-size: 1.2rem; max-width: 1000px; margin: 0 auto 20px; line-height: 1.6;">
+                        Aceptamos los siguientes tipos de plástico para su reciclaje y conversión en créditos plásticos:
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contenido Tipos de Plástico -->
+    <section class="section" style="background: #f8f9fa; padding: 0 0 60px; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+
+            <div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -15px;">
+                <!-- PET -->
+                <div class="col-lg-4 col-md-6" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                    <div class="plastic-card" data-aos="fade-up" data-aos-delay="100" style="height: 100%; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <div class="plastic-header" style="background: linear-gradient(135deg, #1a5f2f, #2e8b57); padding: 20px; color: white; text-align: center;">
+                            <h3 style="margin: 0; font-size: 1.8rem; font-weight: 700;">PET</h3>
+                            <p style="margin: 5px 0 0; opacity: 0.9; font-size: 1rem;">Polietileno Tereftalato</p>
+                        </div>
+                        <div class="plastic-body" style="padding: 25px; height: calc(100% - 90px); display: flex; flex-direction: column;">
+                            <div class="plastic-icon" style="width: 80px; height: 80px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                                <i class="fas fa-wine-bottle"></i>
+                            </div>
+                            <p style="color: #555; line-height: 1.7; margin-bottom: 20px; flex-grow: 1; font-size: 1.05rem;">
+                                Usado en botellas de bebidas, envases de alimentos y productos de cuidado personal. Altamente reciclable y uno de los plásticos más comunes.
+                            </p>
+                            <ul style="list-style: none; padding: 0; margin: 0 0 20px; color: #555;">
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Botellas de agua y refrescos</span>
+                                </li>
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Envases de alimentos</span>
+                                </li>
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Envases de productos de limpieza</span>
+                                </li>
+                            </ul>
+                            <div class="plastic-value" style="background: #f0f8f0; padding: 12px 15px; border-radius: 8px; text-align: center; font-weight: 700; color: #1a5f2f; margin-top: auto; font-size: 1.1rem;">
+                                <i class="fas fa-coins" style="margin-right: 8px;"></i>
+                                Valor por kg: <strong>5 créditos</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HDPE -->
+                <div class="col-lg-4 col-md-6" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                    <div class="plastic-card" data-aos="fade-up" data-aos-delay="200" style="height: 100%; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <div class="plastic-header" style="background: linear-gradient(135deg, #1a5f2f, #2e8b57); padding: 20px; color: white; text-align: center;">
+                            <h3 style="margin: 0; font-size: 1.8rem; font-weight: 700;">HDPE</h3>
+                            <p style="margin: 5px 0 0; opacity: 0.9; font-size: 1rem;">Polietileno de Alta Densidad</p>
+                        </div>
+                        <div class="plastic-body" style="padding: 25px; height: calc(100% - 90px); display: flex; flex-direction: column;">
+                            <div class="plastic-icon" style="width: 80px; height: 80px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                                <i class="fas fa-jug-detergent"></i>
+                            </div>
+                            <p style="color: #555; line-height: 1.7; margin-bottom: 20px; flex-grow: 1; font-size: 1.05rem;">
+                                Plástico resistente y duradero utilizado en envases de leche, botellas de detergente, juguetes y muebles de exterior. Fácil de reciclar y reutilizar.
+                            </p>
+                            <ul style="list-style: none; padding: 0; margin: 0 0 20px; color: #555;">
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Botellas de leche y jugos</span>
+                                </li>
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Envases de productos de limpieza</span>
+                                </li>
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Juguetes y muebles de plástico</span>
+                                </li>
+                            </ul>
+                            <div class="plastic-value" style="background: #f0f8f0; padding: 12px 15px; border-radius: 8px; text-align: center; font-weight: 700; color: #1a5f2f; margin-top: auto; font-size: 1.1rem;">
+                                <i class="fas fa-coins" style="margin-right: 8px;"></i>
+                                Valor por kg: <strong>4 créditos</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LDPE -->
+                <div class="col-lg-4 col-md-6" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                    <div class="plastic-card" data-aos="fade-up" data-aos-delay="300" style="height: 100%; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <div class="plastic-header" style="background: linear-gradient(135deg, #1a5f2f, #2e8b57); padding: 20px; color: white; text-align: center;">
+                            <h3 style="margin: 0; font-size: 1.8rem; font-weight: 700;">LDPE</h3>
+                            <p style="margin: 5px 0 0; opacity: 0.9; font-size: 1rem;">Polietileno de Baja Densidad</p>
+                        </div>
+                        <div class="plastic-body" style="padding: 25px; height: calc(100% - 90px); display: flex; flex-direction: column;">
+                            <div class="plastic-icon" style="width: 80px; height: 80px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <p style="color: #555; line-height: 1.7; margin-bottom: 20px; flex-grow: 1; font-size: 1.05rem;">
+                                Plástico flexible utilizado en bolsas de compras, envolturas de alimentos y botellas exprimibles. Aunque más difícil de reciclar, lo aceptamos en nuestra cadena de valor.
+                            </p>
+                            <ul style="list-style: none; padding: 0; margin: 0 0 20px; color: #555;">
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Bolsas de supermercado</span>
+                                </li>
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Envolturas de alimentos</span>
+                                </li>
+                                <li style="padding: 5px 0; display: flex; align-items: flex-start;">
+                                    <i class="fas fa-check" style="color: #1a5f2f; margin-right: 10px; margin-top: 5px; font-size: 0.9rem;"></i>
+                                    <span style="font-size: 0.95rem;">Bolsas de pan y congelados</span>
+                                </li>
+                            </ul>
+                            <div class="plastic-value" style="background: #f0f8f0; padding: 12px 15px; border-radius: 8px; text-align: center; font-weight: 700; color: #1a5f2f; margin-top: auto; font-size: 1.1rem;">
+                                <i class="fas fa-coins" style="margin-right: 8px;"></i>
+                                Valor por kg: <strong>3 créditos</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- Nota Importante - Movida después del cierre de la fila de tarjetas -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert alert-info" role="alert" style="margin-top: 50px; background: #f0f8f0; padding: 25px; border-radius: 10px; border-right: 5px solid #1a5f2f; color: #1a5f2f; max-width: 100%;">
+                        <h4 style="margin-top: 0; margin-bottom: 15px; display: flex; align-items: center; font-size: 1.3rem; font-weight: 700;">
+                            <i class="fas fa-info-circle" style="margin-right: 12px; font-size: 1.5rem;"></i>
+                            Importante
+                        </h4>
+                        <p style="margin: 0; line-height: 1.7; font-size: 1.05rem;">
+                            Por favor, asegúrate de limpiar y secar los envases antes de entregarlos. Los materiales sucios o contaminados podrían no ser aceptados. Los créditos se asignan por peso, por lo que te recomendamos acumular una cantidad significativa antes de realizar el canje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección de Trazabilidad -->
+    <section class="section" style="background: #f8f9fa; padding: 80px 0; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="background: white; color: #1a5f2f; display: inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 40px;">
+                        Trazabilidad Total
+                    </h2>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="tracing-card" style="background: white; border-radius: 15px; padding: 50px 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.08);">
+                        <div class="tracing-icon" style="width: 100px; height: 100px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 30px;">
+                            <i class="fas fa-fingerprint" style="color: #1a5f2f; font-size: 3rem;"></i>
+                        </div>
+                        <h3 style="color: #1a5f2f; margin-bottom: 20px; font-size: 1.8rem; font-weight: 700;">Seguimiento en Tiempo Real</h3>
+                        <p style="color: #555; line-height: 1.8; font-size: 1.1rem; max-width: 800px; margin: 0 auto 30px;">
+                            Cada crédito plástico está registrado en nuestra plataforma blockchain, garantizando transparencia total y rastreabilidad en cada paso del proceso de reciclaje. Desde la recolección hasta su conversión final, puedes seguir el viaje de tu contribución ambiental.
+                        </p>
+                        <div class="features" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 40px;">
+                            <div class="feature" style="padding: 20px; border-radius: 10px; background: #f8f9fa; transition: all 0.3s ease;">
+                                <i class="fas fa-search" style="color: #1a5f2f; font-size: 1.5rem; margin-bottom: 15px; display: block;"></i>
+                                <h4 style="color: #333; margin-bottom: 10px; font-size: 1.2rem;">Verificación en Tiempo Real</h4>
+                                <p style="color: #666; font-size: 0.95rem; margin: 0;">Consulta el estado de tus créditos en cualquier momento.</p>
+                            </div>
+                            <div class="feature" style="padding: 20px; border-radius: 10px; background: #f8f9fa; transition: all 0.3s ease;">
+                                <i class="fas fa-shield-alt" style="color: #1a5f2f; font-size: 1.5rem; margin-bottom: 15px; display: block;"></i>
+                                <h4 style="color: #333; margin-bottom: 10px; font-size: 1.2rem;">Seguridad Garantizada</h4>
+                                <p style="color: #666; font-size: 0.95rem; margin: 0;">Tus transacciones están protegidas con tecnología blockchain.</p>
+                            </div>
+                            <div class="feature" style="padding: 20px; border-radius: 10px; background: #f8f9fa; transition: all 0.3s ease;">
+                                <i class="fas fa-chart-line" style="color: #1a5f2f; font-size: 1.5rem; margin-bottom: 15px; display: block;"></i>
+                                <h4 style="color: #333; margin-bottom: 10px; font-size: 1.2rem;">Impacto Medible</h4>
+                                <p style="color: #666; font-size: 0.95rem; margin: 0;">Visualiza el impacto ambiental de tu contribución.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Socios -->
+    <section class="section" style="background-color: #1a5f2f; color: white; padding: 80px 0; position: relative; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 2; max-width: 1200px;">
+            <!-- Títulos en la parte superior -->
+            <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+                <h2 class="section-title" style="color: white; margin-bottom: 15px; font-size: 2.5rem; font-weight: 700;">Nuestros Socios</h2>
+                <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.9); max-width: 800px; margin: 0 auto; font-size: 1.2rem; line-height: 1.6;">
+                    Colaboramos con organizaciones comprometidas con la sostenibilidad y el cuidado del medio ambiente.
+                </p>
+            </div>
+
+            <!-- Contenedor de tarjetas de socios -->
+            <div class="partners-container" style="width: 100%; margin: 0 auto; max-width: 1200px;">
+                <div class="row justify-content-center" style="margin: 0 -15px;">
+                    <!-- Socio 1 -->
+                    <div class="col-md-6 col-lg-3 mb-4" style="padding: 0 15px;">
+                        <div class="partner-card" data-aos="fade-up" data-aos-delay="100" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 30px; height: 100%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                            <a href="https://www.empower.eco/" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; text-align: center;">
+                                <img src="img/green-horizontal-logo-eco.png" alt="Empower Eco" style="max-width: 100%; max-height: 80px; width: auto; height: auto; filter: brightness(0) invert(1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Socio 2 -->
+                    <div class="col-md-6 col-lg-3 mb-4" style="padding: 0 15px;">
+                        <div class="partner-card" data-aos="fade-up" data-aos-delay="150" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 30px; height: 100%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                            <a href="#" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; text-align: center;">
+                                <img src="img/partners/partner-2.png" alt="Eco Partner" style="max-width: 100%; max-height: 80px; width: auto; height: auto; filter: brightness(0) invert(1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Socio 3 -->
+                    <div class="col-md-6 col-lg-3 mb-4" style="padding: 0 15px;">
+                        <div class="partner-card" data-aos="fade-up" data-aos-delay="200" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 30px; height: 100%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                            <a href="#" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; text-align: center;">
+                                <img src="img/partners/green-world.png" alt="Green World" style="max-width: 100%; max-height: 80px; width: auto; height: auto; filter: brightness(0) invert(1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Socio 4 -->
+                    <div class="col-md-6 col-lg-3 mb-4" style="padding: 0 15px;">
+                        <div class="partner-card" data-aos="fade-up" data-aos-delay="250" style="background: rgba(255, 255, 255, 0.1); border-radius: 12px; padding: 30px; height: 100%; display: flex; align-items: center; justify-content: center; transition: all 0.3s ease;">
+                            <a href="#" target="_blank" rel="noopener noreferrer" style="display: block; width: 100%; text-align: center;">
+                                <img src="img/partners/recycle-now.png" alt="Recycle Now" style="max-width: 100%; max-height: 80px; width: auto; height: auto; filter: brightness(0) invert(1); transition: transform 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Texto de CTA -->
+            <div class="text-center" style="margin-top: 70px; text-align: center;">
+                <p style="margin-bottom: 25px; color: #fff; font-size: 1.2rem; line-height: 1.6;">
+                    ¿Eres una empresa interesada en unirte a nuestra red de socios?
+                </p>
+                <a href="contacto.html" class="btn btn-primary" style="background: #fff; color: #1a5f2f; border: none; padding: 14px 35px; border-radius: 50px; font-weight: 700; text-decoration: none; display: inline-block; transition: all 0.3s ease; box-shadow: 0 5px 20px rgba(0,0,0,0.1); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.5px;">
+                    Contáctanos
+                </a>
+            </div>
+        </div>
+        
+        <!-- Elementos decorativos -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05; z-index: 1; pointer-events: none;">
+            <div style="position: absolute; top: 10%; left: 10%; width: 100px; height: 100px; border: 2px solid #FFD700; border-radius: 50%;"></div>
+            <div style="position: absolute; top: 70%; right: 15%; width: 150px; height: 150px; border: 2px solid #FFD700; border-radius: 50%;"></div>
+            <div style="position: absolute; top: 40%; right: 20%; width: 50px; height: 50px; border: 2px solid #FFD700; border-radius: 50%;"></div>
+        </div>
+    </section>
+    
+    <!-- Footer se cargará aquí -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/load-components.js"></script>
+    <script src="js/footer-loader.js"></script>
+    <script src="js/main.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar componentes cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+            
+            console.log('Página de créditos cargada');
+        });
+    </script>
+</body>
+</html>

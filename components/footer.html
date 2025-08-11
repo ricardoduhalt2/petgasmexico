@@ -1,0 +1,91 @@
+<footer class="site-footer" style="position: relative; overflow: hidden; padding: 40px 0 0; background: #0a1a0f;">
+    <div class="container" style="position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+        <!-- Contenido principal -->
+        <div style="display: grid; grid-template-columns: 1fr auto; gap: 40px; padding: 40px 0 30px; align-items: start;">
+            <!-- Columna izquierda: Logo y descripción -->
+            <div style="max-width: 400px;">
+                <a href="index.php" style="display: block; margin-bottom: 15px;">
+                    <img src="img/01/2024nvologo6.png" alt="PETGAS" style="height: 50px; width: auto;">
+                </a>
+                <p style="color: #a0aec0; font-size: 0.9rem; line-height: 1.5; margin: 10px 0 0;">
+                    Transformando residuos en energía limpia y sostenible para un futuro mejor.
+                </p>
+            </div>
+
+            <!-- Columna derecha: Redes sociales -->
+            <div>
+                    <h4 style="color: #fff; font-size: 0.9rem; font-weight: 600; margin: 0 0 15px; text-transform: uppercase; letter-spacing: 0.05em;">
+                        Conéctate
+                    </h4>
+                    <div style="display: flex; gap: 12px;">
+                        <a href="https://twitter.com/petgasmx" aria-label="Twitter" target="_blank" rel="noopener noreferrer" 
+                           style="width: 32px; height: 32px; border-radius: 6px; background: rgba(255,255,255,0.05); 
+                                  color: #a0aec0; display: flex; align-items: center; justify-content: center; 
+                                  text-decoration: none; transition: all 0.2s ease; font-size: 0.9rem;">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://instagram.com/petgasmx/" aria-label="Instagram" target="_blank" rel="noopener noreferrer"
+                           style="width: 32px; height: 32px; border-radius: 6px; background: rgba(255,255,255,0.05); 
+                                  color: #a0aec0; display: flex; align-items: center; justify-content: center; 
+                                  text-decoration: none; transition: all 0.2s ease; font-size: 0.9rem;">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@PETGASMX" aria-label="YouTube" target="_blank" rel="noopener noreferrer"
+                           style="width: 32px; height: 32px; border-radius: 6px; background: rgba(255,255,255,0.05); 
+                                  color: #a0aec0; display: flex; align-items: center; justify-content: center; 
+                                  text-decoration: none; transition: all 0.2s ease; font-size: 0.9rem;">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra inferior -->
+        <div style="border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0; margin-top: 20px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                <p style="color: #718096; font-size: 0.8rem; margin: 0;">
+                    &copy; <span id="current-year">2025</span> PETGAS. Todos los derechos reservados.
+                </p>
+                <div style="display: flex; gap: 15px;">
+                    <a href="contacto.html" style="color: #7cda24; text-decoration: none; font-size: 0.8rem; transition: opacity 0.2s ease;">
+                        Contacto
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Efectos hover */
+        .site-footer a:hover {
+            color: #7cda24 !important;
+            opacity: 0.9;
+        }
+        
+        .site-footer .footer-social a:hover {
+            background: rgba(124, 218, 36, 0.1) !important;
+            color: #7cda24 !important;
+            transform: translateY(-2px);
+        }
+    </style>
+    
+    <script>
+        // Actualizar año actual
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // Efecto hover en enlaces
+        document.querySelectorAll('.footer-social a, .footer-legal a').forEach(link => {
+            link.addEventListener('mouseenter', function() {
+                this.style.background = 'rgba(124, 218, 36, 0.8)';
+                this.style.color = '#fff';
+                this.style.transform = 'translateY(-2px)';
+            });
+            link.addEventListener('mouseleave', function() {
+                this.style.background = 'rgba(255,255,255,0.1)';
+                this.style.color = '#fff';
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</footer>

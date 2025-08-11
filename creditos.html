@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Créditos Plásticos - PETGAS México</title>
+    <meta name="description" content="Conoce nuestro programa de Créditos Plásticos y contribuye al medio ambiente reciclando plásticos." data-translate="credits.hero.subtitle">
+    <meta property="og:title" content="Créditos Plásticos - PETGAS México">
+    <meta property="og:description" content="Conoce nuestro programa de Créditos Plásticos y contribuye al medio ambiente reciclando plásticos." data-translate="credits.hero.subtitle">
+    <meta property="og:url" content="https://petgas.mx/creditos.html">
+    <link rel="canonical" href="https://petgas.mx/creditos.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="img/logoGlow.png" type="image/png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/flags.css">
+    <link rel="stylesheet" href="css/enhanced-contrast-colors.css">
+    <link rel="stylesheet" href="css/hero-common.css">
+    <link rel="stylesheet" href="css/common-styles.css">
+    
+    <!-- Header Styles -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    <style>
+      /* Fondo verde global consistente con el header; aplicado a toda la página */
+      html, body { height: 100%; }
+      body {
+        background: linear-gradient(135deg, #0a4b2a 0%, #11914B 50%, #0a4b2a 100%) !important;
+        background-attachment: fixed !important;
+        color: #222;
+      }
+      /* Asegurar que la capa principal no tape el fondo con blanco */
+      .solutions-section,
+      .section {
+        background: transparent !important;
+      }
+      /* Color de texto base sobre fondo oscuro */
+      .section-title, .section-title h2, .hero-title, .hero-subtitle, .section-subtitle {
+        color: #fff !important;
+      }
+      .section-subtitle { opacity: 0.95; }
+      /* Tarjetas con fondo translúcido para legibilidad */
+      .credit-step, .card {
+        background: rgba(255,255,255,0.08) !important;
+        border: 1px solid rgba(255,255,255,0.18) !important;
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        color: #fff;
+      }
+    </style>
+    
+    <!-- Scripts -->
+    <script src="js/resolution-handler.js"></script>
+    
+    <!-- El header y la marquesina usan los estilos globales; se elimina CSS duplicado para evitar conflictos -->
+    <style>
+        /* Ajustes específicos de la página sin duplicar header */
+        /* Hero refinado mantiene visual sin padding excesivo que choque con header fijo */
+        .creditos-hero {
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Estilos de página: eliminar duplicaciones del header y marquee; mantener solo estilos propios -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        /* Quitar separación para que el menú tope con la marquesina */
+        .header-spacer { height: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 80px 0; position: relative; }
+        .section-header { text-align: center; margin-bottom: 50px; }
+        .section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8rem;
+            color: #1a5f2f;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #1a5f2f, #2ecc71);
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #555;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        .hero-title {
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .hero-subtitle {
+            color: #fff;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        @media (max-width: 768px) {
+            .section-title { font-size: 2.2rem; }
+            .hero-title { font-size: 2.5rem; }
+            .hero-subtitle { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body data-page="creditos" style="margin:0;">
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero creditos-hero" style="background: linear-gradient(135deg, rgba(10, 75, 42, 0.9) 0%, rgba(26, 145, 75, 0.9) 100%), url('img/03/fondo-web_2.jpg') center/cover no-repeat; background-blend-mode: overlay; color: white;">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" data-translate="page.creditos.hero.title">Créditos Plásticos</h1>
+                <p class="hero-subtitle" data-translate="page.creditos.hero.subtitle">
+                    Hemos construido una infraestructura de tecnología y personas para capturar los desechos plásticos.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Título de Soluciones Impactantes -->
+    <section class="solutions-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" data-translate="page.creditos.soluciones.title">
+                        Soluciones Impactantes
+                    </h2>
+                    <p class="section-subtitle" data-translate="page.creditos.soluciones.subtitle">
+                        Combinamos tecnología de vanguardia con impacto social para crear soluciones sostenibles
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido de Soluciones Impactantes -->
+    <section class="section" style="background: #f8f9fa; padding: 0 0 100px 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 30px;">
+            <!-- Pasos -->
+            <div class="row justify-content-center" style="margin-top: 40px;">
+                <div class="col-12">
+                    <div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -15px; justify-content: center;">
+                        <!-- Solución 1 -->
+                        <div class="col-md-6" style="flex: 0 0 50%; max-width: 50%; padding: 0 15px; margin-bottom: 30px;">
+                            <div class="credit-step" data-aos="fade-up" data-aos-delay="100" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Impacto Social</h3>
+                                <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                                    Hacemos que la recolección y el reciclaje de plástico sean rentables para comunidades marginadas, generando oportunidades económicas y mejorando la calidad de vida.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Solución 2 -->
+                        <div class="col-md-6" style="flex: 0 0 50%; max-width: 50%; padding: 0 15px; margin-bottom: 30px;">
+                            <div class="credit-step" data-aos="fade-up" data-aos-delay="200" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">
+                                    <i class="fas fa-fingerprint"></i>
+                                </div>
+                                <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Tecnología Confiable</h3>
+                                <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                                    Nuestra solución tecnológica garantiza transparencia y confianza, eliminando la corrupción y asegurando que cada paso del proceso sea rastreable y verificable.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Título Tecnología Blockchain -->
+    <section class="section" style="background: linear-gradient(135deg, #1a5f2f 0%, #2e8b57 100%); color: white; padding: 60px 0 20px; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            <div class="row justify-content-center">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="background: rgba(255, 255, 255, 0.1); color: white; display: inline-block; padding: 20px 40px; border-radius: 50px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 30px;">
+                        Tecnología Blockchain Transparente
+                    </h2>
+                    <p style="color: white; font-size: 1.2rem; max-width: 1000px; margin: 0 auto 20px; opacity: 0.9; line-height: 1.6;">
+                        Desde la recolección del plástico en origen, pasando por el proceso de clasificación hasta su eventual reciclaje y reintegración a la cadena de suministro, cada paso del proceso se rastrea mediante la tecnología blockchain.
+                    </p>
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 25px 30px; border-radius: 10px; margin: 30px auto; border: 1px solid rgba(255, 255, 255, 0.2); max-width: 900px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                        <div style="font-size: 2.5rem; color: #FFD700; flex-shrink: 0;">
+                            <i class="fas fa-link"></i>
+                        </div>
+                        <p style="margin: 0; font-size: 1.2rem; font-weight: 500; max-width: 800px;">
+                            El uso de blockchain significa que ni nosotros ni ningún otro eslabón dentro de la cadena podemos alterar los datos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contenido Tecnología Blockchain -->
+    <section class="section" style="background: linear-gradient(135deg, #1a5f2f 0%, #2e8b57 100%); color: white; padding: 0 0 60px; width: 100%;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 15px;">
+            
+            <!-- Sección de tarjetas -->
+            <div class="section-content" style="margin-top: 2rem;">
+                <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 1rem;">
+                    <!-- Tarjeta 1 -->
+                    <div class="card" data-aos="fade-up" data-aos-delay="100" style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; text-align: center; height: 100%; display: flex; flex-direction: column;">
+                            <div class="card-icon" style="font-size: 3rem; color: #FFD700; margin-bottom: 1.5rem;">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 600;">Datos Inalterables</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; flex-grow: 1;">
+                                La información una vez registrada no puede ser modificada, asegurando la integridad de todo el proceso.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta 2 -->
+                    <div class="card" data-aos="fade-up" data-aos-delay="150" style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; text-align: center; height: 100%; display: flex; flex-direction: column;">
+                            <div class="card-icon" style="font-size: 3rem; color: #FFD700; margin-bottom: 1.5rem;">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 600;">Cadena de Confianza</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; flex-grow: 1;">
+                                Cada transacción se registra de forma permanente y es verificada por la red, eliminando la necesidad de intermediarios.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Tarjeta 3 -->
+                    <div class="card" data-aos="fade-up" data-aos-delay="200" style="background: rgba(255, 255, 255, 0.1); border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; text-align: center; height: 100%; display: flex; flex-direction: column;">
+                            <div class="card-icon" style="font-size: 3rem; color: #FFD700; margin-bottom: 1.5rem;">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 600;">Datos Inalterables</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; flex-grow: 1;">
+                                La información una vez registrada no puede ser modificada, asegurando la integridad de todo el proceso.
+                            </p>
+                        </div>
+                    </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Título de Cómo Funcionan los Créditos -->
+    <section class="section" style="background: #fff; padding: 60px 0 0 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 30px;">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="color: #1a5f2f; font-size: 2.5rem; font-weight: 700; margin-bottom: 15px;">
+                        ¿Cómo funcionan los créditos plásticos?
+                    </h2>
+                    <p style="color: #555; font-size: 1.3rem; max-width: 800px; margin: 0 auto; line-height: 1.6; font-weight: 400;">
+                        Transformando residuos en oportunidades sostenibles
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido de Cómo Funcionan los Créditos -->
+    <section class="section" style="background: #fff; padding: 0 0 100px 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 30px;">
+            <!-- Pasos -->
+            <div class="row justify-content-center" style="margin-top: 40px;">
+                <div class="col-12">
+                    <div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -15px; justify-content: center;">
+                        <!-- Paso 1 -->
+                        <div class="col-md-4" style="flex: 0 0 30%; max-width: 30%; padding: 0 15px; margin-bottom: 30px;">
+                    <div class="credit-step" data-aos="fade-up" data-aos-delay="100" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">1</div>
+                        <div class="step-icon" style="width: 80px; height: 80px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                            <i class="fas fa-recycle"></i>
+                        </div>
+                        <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Concepto Básico</h3>
+                        <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                            Un crédito de plástico es una muestra de valor por el acto de limpiar los desechos plásticos del medio ambiente.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Paso 2 -->
+                <div class="col-md-4" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                    <div class="credit-step" data-aos="fade-up" data-aos-delay="200" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">2</div>
+                        <div class="step-icon" style="width: 80px; height: 80px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Financiamiento</h3>
+                        <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                            Cada crédito financia directamente las actividades de limpieza y procesamiento de desechos plásticos, apoyando a las comunidades locales.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Paso 3 -->
+                <div class="col-md-4" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                    <div class="credit-step" data-aos="fade-up" data-aos-delay="300" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">3</div>
+                        <div class="step-icon" style="width: 80px; height: 80px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                            <i class="fas fa-fingerprint"></i>
+                        </div>
+                        <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Trazabilidad Total</h3>
+                        <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                            Cada crédito está registrado en blockchain, garantizando transparencia y rastreabilidad en todo el proceso de reciclaje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Nota Importante - Movida después del cierre de la fila de tarjetas -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert alert-info" role="alert" style="margin-top: 50px; background: #f0f8f0; padding: 25px; border-radius: 10px; border-right: 5px solid #1a5f2f; color: #1a5f2f; max-width: 100%;">
+                        <h4 style="margin-top: 0; margin-bottom: 15px; display: flex; align-items: center; font-size: 1.3rem; font-weight: 700;">
+                            <i class="fas fa-info-circle" style="margin-right: 12px; font-size: 1.5rem;"></i>
+                            Importante
+                        </h4>
+                        <p style="margin: 0; line-height: 1.7; font-size: 1.05rem;">
+                            Por favor, asegúrate de limpiar y secar los envases antes de entregarlos. Los materiales sucios o contaminados podrían no ser aceptados. Los créditos se asignan por peso, por lo que te recomendamos acumular una cantidad significativa antes de realizar el canje.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Sección de Título de Trazabilidad -->
+    <section class="section" style="background: #f8f9fa; padding: 60px 0 0 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 30px;">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h2 class="section-title" style="color: #1a5f2f; font-size: 2.5rem; font-weight: 700; margin-bottom: 15px;">
+                        Trazabilidad Total
+                    </h2>
+                    <p style="color: #555; font-size: 1.3rem; max-width: 800px; margin: 0 auto; line-height: 1.6; font-weight: 400;">
+                        Seguimiento en tiempo real de tu contribución ambiental
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Contenido de Trazabilidad -->
+    <section class="section" style="background: #f8f9fa; padding: 0 0 100px 0;">
+        <div class="container" style="max-width: 1200px; margin: 0 auto; padding: 0 30px;">
+            <!-- Pasos -->
+            <div class="row justify-content-center" style="margin-top: 40px;">
+                <div class="col-12">
+                    <div class="row" style="display: flex; flex-wrap: wrap; margin: 0 -15px; justify-content: center;">
+                        <!-- Paso 1 -->
+                        <div class="col-md-4" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                            <div class="credit-step" data-aos="fade-up" data-aos-delay="100" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">1</div>
+                                <div class="step-icon" style="width: 80px; height: 80px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Verificación en Tiempo Real</h3>
+                                <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                                    Consulta el estado de tus créditos en cualquier momento desde nuestra plataforma segura.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="col-md-4" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                            <div class="credit-step" data-aos="fade-up" data-aos-delay="200" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">2</div>
+                                <div class="step-icon" style="width: 80px; height: 80px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Seguridad Garantizada</h3>
+                                <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                                    Tus transacciones están protegidas con tecnología blockchain de última generación.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="col-md-4" style="flex: 0 0 33.333333%; max-width: 33.333333%; padding: 0 15px; margin-bottom: 30px;">
+                            <div class="credit-step" data-aos="fade-up" data-aos-delay="300" style="background: white; border-radius: 10px; padding: 40px 30px; height: 100%; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                                <div class="step-number" style="width: 50px; height: 50px; background: #1a5f2f; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 1.5rem; margin: 0 auto 20px;">3</div>
+                                <div class="step-icon" style="width: 80px; height: 80px; background: #f0f8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: #1a5f2f; font-size: 2rem;">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 style="color: #1a5f2f; text-align: center; margin-bottom: 15px; font-size: 1.5rem; font-weight: 700;">Impacto Medible</h3>
+                                <p style="line-height: 1.7; color: #555; text-align: center; margin: 0; font-size: 1.05rem;">
+                                    Visualiza y sigue el impacto ambiental de tu contribución en tiempo real.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Socios -->
+    <section class="section" style="background-color: #1a5f2f; color: white; padding: 40px 0; position: relative; overflow: hidden;">
+        <div class="container" style="position: relative; z-index: 2; max-width: 1200px; text-align: center;">
+            <!-- Logo de Empower Eco -->
+            <div class="partner-logo">
+                <a href="https://www.empower.eco/" target="_blank" rel="noopener noreferrer" style="display: inline-block; transition: all 0.3s ease;">
+                    <img src="img/green-horizontal-logo-eco.png" alt="Empower Eco" style="max-width: 200px; height: auto; max-height: 80px; filter: brightness(0) invert(1); opacity: 0.9; transition: all 0.3s ease;">
+                </a>
+            </div>
+        </div>
+        
+        <!-- Elementos decorativos -->
+        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.05; z-index: 1; pointer-events: none;">
+            <div style="position: absolute; top: 10%; left: 10%; width: 100px; height: 100px; border: 2px solid #FFD700; border-radius: 50%;"></div>
+            <div style="position: absolute; bottom: 15%; right: 12%; width: 150px; height: 150px; border: 2px solid #FFD700; border-radius: 50%;"></div>
+            <div style="position: absolute; top: 50%; left: 15%; transform: translateY(-50%); width: 60px; height: 60px; border: 2px solid #FFD700; border-radius: 50%;"></div>
+        </div>
+    </section>
+    
+    <!-- Footer dinámico -->
+    <div id="footer-placeholder"></div>
+    <script src="js/footer-loader.js"></script>
+
+    <!-- Scripts -->
+    <script src="js/translations.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/load-components.js"></script>
+    
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializar componentes cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar AOS
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true,
+                mirror: false
+            });
+            
+            console.log('Página de créditos cargada');
+        });
+    </script>
+    
+    <!-- Load Components and Header JavaScript -->
+    <script src="js/load-components.js"></script>
+    <script src="js/header-main.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    
+    <script>
+        // Initialize components when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadComponents === 'function') {
+                loadComponents();
+            }
+        });
+    </script>
+</body>
+</html>

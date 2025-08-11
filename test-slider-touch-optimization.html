@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Slider Touch Optimization Test - PETGAS</title>
+    
+    <!-- Responsive Breakpoint System -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <!-- Optimized Slider Styles -->
+    <link rel="stylesheet" href="css/slider-optimized.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-info {
+            background: #e8f5e8;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            border-left: 4px solid #11914b;
+        }
+        
+        .test-info h2 {
+            color: #11914b;
+            margin: 0 0 10px 0;
+        }
+        
+        .test-info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .test-info li {
+            margin: 5px 0;
+            color: #2d5a3d;
+        }
+        
+        .device-info {
+            background: #f0f9f0;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-info">
+            <h2>🎯 Slider Touch Optimization Test</h2>
+            <p><strong>Task 3.1 & 3.2 Implementation:</strong> Touch gesture support and responsive behavior optimization</p>
+            
+            <h3>✅ Features Implemented:</h3>
+            <ul>
+                <li><strong>Touch Gestures:</strong> Native swipe detection (left/right)</li>
+                <li><strong>Haptic Feedback:</strong> Subtle vibration on compatible devices</li>
+                <li><strong>Intelligent Auto-play:</strong> Pauses on interaction, resumes after 3s inactivity</li>
+                <li><strong>Responsive Heights:</strong> 300px iPhone → 350px iPhone+ → 450px iPad → 600px Desktop</li>
+                <li><strong>Touch-Friendly Controls:</strong> 44px mobile, 60px desktop minimum</li>
+                <li><strong>60fps Performance:</strong> GPU-accelerated animations with transform3d</li>
+                <li><strong>Lazy Loading:</strong> Images and background content loaded on demand</li>
+                <li><strong>Desktop Compatibility:</strong> Mouse, keyboard, and wheel navigation maintained</li>
+            </ul>
+            
+            <h3>🧪 Test Instructions:</h3>
+            <ul>
+                <li><strong>Mobile:</strong> Swipe left/right on slider, tap controls, test auto-play pause/resume</li>
+                <li><strong>Desktop:</strong> Use arrow keys, mouse wheel, hover effects, keyboard navigation</li>
+                <li><strong>Accessibility:</strong> Tab navigation, screen reader compatibility</li>
+                <li><strong>Performance:</strong> Check smooth 60fps animations, no lag during transitions</li>
+            </ul>
+        </div>
+        
+        <div class="device-info" id="deviceInfo">
+            <strong>Device Detection:</strong> Loading...
+        </div>
+
+        <!-- Slider de estadísticas - Full-Screen Layout -->
+        <section class="modern-slider full-width-section">
+            <div class="section-container">
+                <div class="slider-wrapper">
+                    <div class="slider-container">
+                        <div class="slider-track">
+                        <!-- Slide 1 -->
+                        <div class="slide stat-slide active slide-1">
+                            <div class="slide-content-stats">
+                                <h2 class="stat-title-stats">92% DE TODO EL PLÁSTICO CREADO</h2>
+                                <p class="stat-desc-stats">SIGUE AHÍ CONVIRTIÉNDOSE EN MICROPLÁSTICOS</p>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="slide stat-slide slide-2">
+                            <div class="slide-content-stats">
+                                <h2 class="stat-title-stats">EXISTEN 21,000 PIEZAS DE PLÁSTICO</h2>
+                                <p class="stat-desc-stats">EN EL MAR POR CADA PERSONA EN EL PLANETA</p>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="slide stat-slide slide-3">
+                            <div class="slide-content-stats">
+                                <h2 class="stat-title-stats">MENOS DE UN 10% DE TODO EL PLÁSTICO</h2>
+                                <p class="stat-desc-stats">PRODUCIDO HA SIDO ALGUNA VEZ RECICLADO</p>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="slide stat-slide slide-4">
+                            <div class="slide-content-stats">
+                                <h2 class="stat-title-stats">EXISTEN MICROPLASTICOS MAS PEQUEÑOS A 5 MILIMETROS</h2>
+                                <p class="stat-desc-stats">LOS CUALES SON INGERIDOS POR LOS PECES QUE LUEGO COMEMOS</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Controles del Slider -->
+                <button class="slider-control prev" aria-label="Anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-control next" aria-label="Siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <!-- Indicadores de paginación -->
+                <div class="slider-pagination">
+                    <a href="#" class="pagination-dot active" data-slide="0" aria-label="Ir al slide 1"></a>
+                    <a href="#" class="pagination-dot" data-slide="1" aria-label="Ir al slide 2"></a>
+                    <a href="#" class="pagination-dot" data-slide="2" aria-label="Ir al slide 3"></a>
+                    <a href="#" class="pagination-dot" data-slide="3" aria-label="Ir al slide 4"></a>
+                </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="test-info" style="margin-top: 30px;">
+            <h3>📊 Performance Metrics</h3>
+            <div id="performanceMetrics" style="font-family: monospace; font-size: 14px;">
+                Loading performance data...
+            </div>
+        </div>
+    </div>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Slider JavaScript -->
+    <script src="js/slider.js"></script>
+    
+    <script>
+        // Device detection and info display
+        function displayDeviceInfo() {
+            const deviceInfo = document.getElementById('deviceInfo');
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            const hasHapticFeedback = 'vibrate' in navigator;
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+            const isAndroid = /Android/.test(navigator.userAgent);
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+            const devicePixelRatio = window.devicePixelRatio || 1;
+            
+            let deviceType = 'Desktop';
+            if (screenWidth < 768) deviceType = 'Mobile';
+            else if (screenWidth < 1024) deviceType = 'Tablet';
+            
+            deviceInfo.innerHTML = `
+                <strong>Device Detection:</strong><br>
+                • Type: ${deviceType} (${screenWidth}x${screenHeight})<br>
+                • Touch Support: ${isTouchDevice ? '✅ Yes' : '❌ No'}<br>
+                • Haptic Feedback: ${hasHapticFeedback ? '✅ Available' : '❌ Not Available'}<br>
+                • Platform: ${isIOS ? 'iOS' : isAndroid ? 'Android' : 'Other'}<br>
+                • Pixel Ratio: ${devicePixelRatio}x<br>
+                • User Agent: ${navigator.userAgent.substring(0, 80)}...
+            `;
+        }
+        
+        // Performance monitoring
+        function monitorPerformance() {
+            const metricsDiv = document.getElementById('performanceMetrics');
+            
+            // Monitor frame rate
+            let frameCount = 0;
+            let lastTime = performance.now();
+            
+            function countFrames() {
+                frameCount++;
+                const currentTime = performance.now();
+                
+                if (currentTime - lastTime >= 1000) {
+                    const fps = Math.round(frameCount * 1000 / (currentTime - lastTime));
+                    
+                    // Get memory info if available
+                    const memoryInfo = performance.memory ? {
+                        used: Math.round(performance.memory.usedJSHeapSize / 1048576),
+                        total: Math.round(performance.memory.totalJSHeapSize / 1048576),
+                        limit: Math.round(performance.memory.jsHeapSizeLimit / 1048576)
+                    } : null;
+                    
+                    metricsDiv.innerHTML = `
+                        <strong>Performance Metrics:</strong><br>
+                        • Frame Rate: ${fps} FPS ${fps >= 55 ? '✅' : fps >= 30 ? '⚠️' : '❌'}<br>
+                        • Page Load: ${Math.round(performance.now())} ms<br>
+                        ${memoryInfo ? `• Memory Usage: ${memoryInfo.used}MB / ${memoryInfo.total}MB<br>` : ''}
+                        • Slider Status: ${window.modernSlider ? '✅ Initialized' : '❌ Not Ready'}<br>
+                        • Touch Events: ${window.modernSlider?.isTouchDevice ? '✅ Active' : '❌ Inactive'}
+                    `;
+                    
+                    frameCount = 0;
+                    lastTime = currentTime;
+                }
+                
+                requestAnimationFrame(countFrames);
+            }
+            
+            requestAnimationFrame(countFrames);
+        }
+        
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            displayDeviceInfo();
+            monitorPerformance();
+            
+            // Update device info on resize
+            window.addEventListener('resize', displayDeviceInfo);
+            
+            // Log slider events for testing
+            setTimeout(() => {
+                if (window.modernSlider) {
+                    console.log('✅ Slider initialized successfully');
+                    console.log('📱 Touch device:', window.modernSlider.isTouchDevice);
+                    console.log('📳 Haptic feedback:', window.modernSlider.hasHapticFeedback);
+                    console.log('🎯 Slides count:', window.modernSlider.slides.length);
+                } else {
+                    console.error('❌ Slider not initialized');
+                }
+            }, 500);
+        });
+    </script>
+</body>
+</html>

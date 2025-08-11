@@ -1,0 +1,108 @@
+/* Estilos personalizados para la página de Combustibles */
+
+/* Asegurar que los estilos tengan mayor especificidad */
+body .site-container .section-header {
+    text-align: center !important;
+    margin: 0 auto 3rem !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    display: block !important;
+}
+
+body .site-container .section-title {
+    color: #0a4b2a !important;
+    font-size: 2.2rem !important;
+    margin: 20px 0 !important;
+    position: relative !important;
+    display: block !important;
+    padding-bottom: 1rem !important;
+    text-align: center !important;
+    width: 100% !important;
+}
+
+body .site-container .section-title:after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 80px !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, #0d7a3d, #5cb01c) !important;
+    border-radius: 2px !important;
+}
+
+/* Asegurar que las secciones tengan el espaciado correcto */
+body .site-container .process-section,
+body .site-container .fuels-section,
+body .site-container .chart-section {
+    padding: 4rem 0 !important;
+    width: 100% !important;
+}
+
+/* Asegurar que el contenedor principal tenga el ancho correcto */
+body .site-container .container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+/* Asegurar que las tarjetas tengan el estilo correcto */
+body .site-container .process-cards,
+body .site-container .fuels-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr) !important; /* 3 columnas fijas */
+    gap: 30px !important;
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* Estilos responsivos */
+@media (max-width: 1024px) {
+    body .site-container .process-cards,
+    body .site-container .fuels-grid {
+        grid-template-columns: repeat(2, 1fr) !important; /* 2 columnas en tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    body .site-container .process-cards,
+    body .site-container .fuels-grid {
+        grid-template-columns: 1fr !important; /* 1 columna en móviles */
+        max-width: 500px !important;
+    }
+}
+
+/* Asegurar que las tarjetas individuales tengan el estilo correcto */
+body .site-container .process-card,
+body .site-container .fuel-card {
+    background: white !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    border: 1px solid #e0f0e6 !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Asegurar que el contenido de las tarjetas ocupe todo el espacio */
+body .site-container .process-card .card-content,
+body .site-container .fuel-card .fuel-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+/* Asegurar que el texto ocupe el espacio disponible */
+body .site-container .process-card p,
+body .site-container .fuel-card p {
+    flex-grow: 1;
+}

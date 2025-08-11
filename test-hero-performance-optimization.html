@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Test Hero Performance Optimization - PETGAS</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Responsive Breakpoint System -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <!-- Hero Responsive Styles -->
+    <link rel="stylesheet" href="css/hero-responsive.css">
+    
+    <!-- Hero Image Optimizer -->
+    <script src="js/hero-image-optimizer.js" defer></script>
+    
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        /* Performance monitoring panel */
+        .performance-panel {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-family: monospace;
+            z-index: 9999;
+            max-width: 300px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .performance-panel h4 {
+            color: #11914b;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .metric {
+            margin: 5px 0;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .metric-name {
+            color: #ccc;
+        }
+        
+        .metric-value {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .metric-value.warning {
+            color: #FF9800;
+        }
+        
+        .metric-value.error {
+            color: #F44336;
+        }
+        
+        /* Test controls */
+        .test-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 9999;
+            font-size: 14px;
+        }
+        
+        .test-controls h4 {
+            margin-bottom: 10px;
+            color: #11914b;
+        }
+        
+        .test-controls button {
+            margin: 2px;
+            padding: 8px 12px;
+            border: 1px solid #11914b;
+            background: white;
+            color: #11914b;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .test-controls button:hover {
+            background: #11914b;
+            color: white;
+        }
+        
+        /* Network simulation */
+        .network-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            z-index: 9999;
+            font-family: monospace;
+        }
+        
+        .network-indicator.fast {
+            background: rgba(76, 175, 80, 0.9);
+        }
+        
+        .network-indicator.slow {
+            background: rgba(244, 67, 54, 0.9);
+        }
+        
+        /* Loading states visualization */
+        .hero.bg-loading {
+            position: relative;
+        }
+        
+        .hero.bg-loading::after {
+            border: 2px solid #11914b;
+        }
+        
+        /* Content below hero for scroll testing */
+        .content-section {
+            padding: 60px 20px;
+            background: #f5f5f5;
+            text-align: center;
+        }
+        
+        .content-section h2 {
+            color: #11914b;
+            margin-bottom: 20px;
+        }
+        
+        .content-section p {
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <!-- Performance Monitoring Panel -->
+    <div class="performance-panel" id="performancePanel">
+        <h4>Performance Metrics</h4>
+        <div id="metricsContainer">
+            <div class="metric">
+                <span class="metric-name">Status:</span>
+                <span class="metric-value" id="loadStatus">Initializing...</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Network Indicator -->
+    <div class="network-indicator" id="networkIndicator">
+        Network: <span id="networkType">Unknown</span>
+    </div>
+    
+    <!-- Test Controls -->
+    <div class="test-controls">
+        <h4>Performance Tests</h4>
+        <button onclick="reloadHeroImage()">Reload Image</button>
+        <button onclick="simulateSlowConnection()">Simulate Slow</button>
+        <button onclick="simulateFastConnection()">Simulate Fast</button>
+        <button onclick="measureCoreWebVitals()">Measure CWV</button>
+        <button onclick="exportMetrics()">Export Metrics</button>
+        <button onclick="clearMetrics()">Clear Metrics</button>
+    </div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="heroSection">
+        <div class="hero-content">
+            <div class="logo-3d-container">
+                <div class="logo-3d-wrapper">
+                    <img src="img/logoGlow.png" alt="PETGAS Logo" class="logo-3d-image">
+                </div>
+            </div>
+            
+            <p class="welcome-message">BIENVENIDO A PETGAS MÉXICO</p>
+            <h1 class="energetic-heading">ENERGIZANDO EL FUTURO CON ACCIONES POSITIVAS PARA EL PLANETA</h1>
+            <div class="hero-subtitle">
+                La tecnología de Petgas transforma plásticos no reciclables en: Gasolina, Diesel, Parafina, Queroseno y Gas.
+            </div>
+            <a href="#content" class="hero-button">CONOCE MÁS</a>
+        </div>
+    </section>
+    
+    <!-- Content Section for Scroll Testing -->
+    <section class="content-section" id="content">
+        <h2>Performance Testing Results</h2>
+        <p>
+            This section helps test scroll behavior and lazy loading performance. 
+            The hero image should load efficiently and provide smooth scrolling experience.
+            Check the performance panel for detailed metrics.
+        </p>
+    </section>
+    
+    <script>
+        // Performance monitoring
+        let performanceMetrics = {};
+        let startTime = performance.now();
+        
+        // Initialize performance monitoring
+        function initPerformanceMonitoring() {
+            updateLoadStatus('Monitoring started');
+            
+            // Monitor page load
+            window.addEventListener('load', () => {
+                const loadTime = performance.now() - startTime;
+                updateMetric('Page Load Time', `${loadTime.toFixed(2)}ms`, loadTime > 2000 ? 'error' : loadTime > 1000 ? 'warning' : '');
+                updateLoadStatus('Page loaded');
+            });
+            
+            // Monitor hero image loading
+            const hero = document.getElementById('heroSection');
+            if (hero) {
+                const observer = new MutationObserver((mutations) => {
+                    mutations.forEach((mutation) => {
+                        if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
+                            const classList = hero.classList;
+                            if (classList.contains('bg-loaded')) {
+                                updateLoadStatus('Hero image loaded');
+                                updateMetric('Hero Image Status', 'Loaded', '');
+                            } else if (classList.contains('bg-loading')) {
+                                updateLoadStatus('Hero image loading...');
+                                updateMetric('Hero Image Status', 'Loading', 'warning');
+                            } else if (classList.contains('bg-error')) {
+                                updateLoadStatus('Hero image failed');
+                                updateMetric('Hero Image Status', 'Error', 'error');
+                            }
+                        }
+                    });
+                });
+                
+                observer.observe(hero, { attributes: true });
+            }
+            
+            // Monitor network information
+            if ('connection' in navigator) {
+                const connection = navigator.connection;
+                updateNetworkInfo(connection);
+                
+                connection.addEventListener('change', () => {
+                    updateNetworkInfo(connection);
+                });
+            }
+            
+            // Monitor Core Web Vitals
+            monitorCoreWebVitals();
+        }
+        
+        function updateLoadStatus(status) {
+            const statusElement = document.getElementById('loadStatus');
+            if (statusElement) {
+                statusElement.textContent = status;
+            }
+        }
+        
+        function updateMetric(name, value, type = '') {
+            performanceMetrics[name] = { value, type, timestamp: Date.now() };
+            
+            const container = document.getElementById('metricsContainer');
+            let metricElement = document.getElementById(`metric-${name.replace(/\s+/g, '-').toLowerCase()}`);
+            
+            if (!metricElement) {
+                metricElement = document.createElement('div');
+                metricElement.className = 'metric';
+                metricElement.id = `metric-${name.replace(/\s+/g, '-').toLowerCase()}`;
+                container.appendChild(metricElement);
+            }
+            
+            metricElement.innerHTML = `
+                <span class="metric-name">${name}:</span>
+                <span class="metric-value ${type}">${value}</span>
+            `;
+        }
+        
+        function updateNetworkInfo(connection) {
+            const indicator = document.getElementById('networkIndicator');
+            const typeElement = document.getElementById('networkType');
+            
+            if (connection) {
+                const effectiveType = connection.effectiveType;
+                typeElement.textContent = effectiveType;
+                
+                // Update indicator style
+                indicator.className = 'network-indicator';
+                if (effectiveType === 'slow-2g' || effectiveType === '2g') {
+                    indicator.classList.add('slow');
+                } else if (effectiveType === '4g') {
+                    indicator.classList.add('fast');
+                }
+                
+                updateMetric('Network Type', effectiveType, 
+                    (effectiveType === 'slow-2g' || effectiveType === '2g') ? 'error' : '');
+                updateMetric('Downlink', `${connection.downlink} Mbps`, '');
+                updateMetric('RTT', `${connection.rtt}ms`, connection.rtt > 200 ? 'warning' : '');
+            }
+        }
+        
+        function monitorCoreWebVitals() {
+            // Largest Contentful Paint
+            if ('PerformanceObserver' in window) {
+                try {
+                    const lcpObserver = new PerformanceObserver((list) => {
+                        const entries = list.getEntries();
+                        const lastEntry = entries[entries.length - 1];
+                        const lcp = lastEntry.startTime;
+                        updateMetric('LCP', `${lcp.toFixed(2)}ms`, lcp > 2500 ? 'error' : lcp > 1500 ? 'warning' : '');
+                    });
+                    lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
+                } catch (e) {
+                    console.warn('LCP monitoring not supported');
+                }
+                
+                // First Input Delay
+                try {
+                    const fidObserver = new PerformanceObserver((list) => {
+                        const entries = list.getEntries();
+                        entries.forEach((entry) => {
+                            const fid = entry.processingStart - entry.startTime;
+                            updateMetric('FID', `${fid.toFixed(2)}ms`, fid > 100 ? 'error' : fid > 50 ? 'warning' : '');
+                        });
+                    });
+                    fidObserver.observe({ entryTypes: ['first-input'] });
+                } catch (e) {
+                    console.warn('FID monitoring not supported');
+                }
+                
+                // Cumulative Layout Shift
+                try {
+                    let clsValue = 0;
+                    const clsObserver = new PerformanceObserver((list) => {
+                        for (const entry of list.getEntries()) {
+                            if (!entry.hadRecentInput) {
+                                clsValue += entry.value;
+                            }
+                        }
+                        updateMetric('CLS', clsValue.toFixed(4), clsValue > 0.1 ? 'error' : clsValue > 0.05 ? 'warning' : '');
+                    });
+                    clsObserver.observe({ entryTypes: ['layout-shift'] });
+                } catch (e) {
+                    console.warn('CLS monitoring not supported');
+                }
+            }
+        }
+        
+        // Test functions
+        function reloadHeroImage() {
+            if (window.heroOptimizer) {
+                updateLoadStatus('Reloading hero image...');
+                window.heroOptimizer.reloadImage();
+            } else {
+                updateLoadStatus('Hero optimizer not available');
+            }
+        }
+        
+        function simulateSlowConnection() {
+            const hero = document.getElementById('heroSection');
+            hero.classList.add('slow-connection');
+            updateMetric('Connection Simulation', 'Slow', 'warning');
+            updateLoadStatus('Simulating slow connection');
+        }
+        
+        function simulateFastConnection() {
+            const hero = document.getElementById('heroSection');
+            hero.classList.remove('slow-connection');
+            updateMetric('Connection Simulation', 'Fast', '');
+            updateLoadStatus('Simulating fast connection');
+        }
+        
+        function measureCoreWebVitals() {
+            updateLoadStatus('Measuring Core Web Vitals...');
+            
+            // Force a new measurement
+            setTimeout(() => {
+                const navigation = performance.getEntriesByType('navigation')[0];
+                if (navigation) {
+                    updateMetric('DOM Content Loaded', `${navigation.domContentLoadedEventEnd.toFixed(2)}ms`, '');
+                    updateMetric('Load Complete', `${navigation.loadEventEnd.toFixed(2)}ms`, '');
+                }
+                
+                // Get paint metrics
+                const paintEntries = performance.getEntriesByType('paint');
+                paintEntries.forEach(entry => {
+                    updateMetric(entry.name.toUpperCase(), `${entry.startTime.toFixed(2)}ms`, '');
+                });
+                
+                updateLoadStatus('Core Web Vitals measured');
+            }, 100);
+        }
+        
+        function exportMetrics() {
+            const data = {
+                metrics: performanceMetrics,
+                timestamp: new Date().toISOString(),
+                userAgent: navigator.userAgent,
+                viewport: {
+                    width: window.innerWidth,
+                    height: window.innerHeight
+                }
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `hero-performance-metrics-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            updateLoadStatus('Metrics exported');
+        }
+        
+        function clearMetrics() {
+            performanceMetrics = {};
+            const container = document.getElementById('metricsContainer');
+            container.innerHTML = `
+                <div class="metric">
+                    <span class="metric-name">Status:</span>
+                    <span class="metric-value" id="loadStatus">Metrics cleared</span>
+                </div>
+            `;
+        }
+        
+        // Test touch interactions
+        function testTouchInteractions() {
+            const button = document.querySelector('.hero-button');
+            if (button) {
+                button.addEventListener('touchstart', () => {
+                    updateMetric('Touch Response', 'Started', '');
+                });
+                
+                button.addEventListener('touchend', () => {
+                    updateMetric('Touch Response', 'Ended', '');
+                });
+                
+                // Test button dimensions
+                const rect = button.getBoundingClientRect();
+                updateMetric('Button Height', `${rect.height.toFixed(1)}px`, 
+                    rect.height < 44 ? 'error' : '');
+                updateMetric('Button Width', `${rect.width.toFixed(1)}px`, '');
+            }
+        }
+        
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', () => {
+            initPerformanceMonitoring();
+            testTouchInteractions();
+            
+            // Test scroll performance
+            let scrollTimeout;
+            window.addEventListener('scroll', () => {
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(() => {
+                    updateMetric('Scroll Performance', 'Smooth', '');
+                }, 100);
+            });
+        });
+        
+        // Monitor for hero optimizer availability
+        let optimizerCheckCount = 0;
+        const checkOptimizer = setInterval(() => {
+            if (window.heroOptimizer) {
+                updateMetric('Hero Optimizer', 'Available', '');
+                clearInterval(checkOptimizer);
+            } else {
+                optimizerCheckCount++;
+                if (optimizerCheckCount > 50) { // 5 seconds
+                    updateMetric('Hero Optimizer', 'Not Available', 'error');
+                    clearInterval(checkOptimizer);
+                }
+            }
+        }, 100);
+    </script>
+</body>
+</html>

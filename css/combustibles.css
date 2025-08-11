@@ -1,0 +1,275 @@
+/* Estilos para la página de Combustibles */
+
+/* Hero Section */
+.combustible-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/combustible-hero.jpg') no-repeat center center/cover;
+    color: #fff;
+    text-align: center;
+    padding: 120px 0 80px;
+    margin-top: 80px;
+}
+
+.combustible-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.combustible-hero p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Tipos de Combustible */
+.fuel-types {
+    padding: 80px 0;
+    background-color: #f9f9f9;
+}
+
+.fuel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.fuel-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.fuel-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.fuel-icon {
+    background: #2c3e50;
+    color: #fff;
+    font-size: 2.5rem;
+    padding: 30px 0;
+    text-align: center;
+}
+
+.fuel-card h3 {
+    text-align: center;
+    padding: 20px 20px 10px;
+    color: #2c3e50;
+    font-size: 1.5rem;
+}
+
+.fuel-card p {
+    padding: 0 20px 20px;
+    text-align: center;
+    color: #666;
+    line-height: 1.6;
+}
+
+.fuel-specs {
+    padding: 0 20px 30px;
+    list-style: none;
+}
+
+.fuel-specs li {
+    margin-bottom: 10px;
+    padding-left: 30px;
+    position: relative;
+    color: #444;
+}
+
+.fuel-specs li i {
+    color: #27ae60;
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Beneficios */
+.benefits-section {
+    padding: 80px 0;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.benefit-card {
+    text-align: center;
+    padding: 30px 20px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.benefit-card:hover {
+    transform: translateY(-5px);
+}
+
+.benefit-card i {
+    font-size: 2.5rem;
+    color: #27ae60;
+    margin-bottom: 20px;
+}
+
+.benefit-card h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.benefit-card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Proceso de Producción */
+.production-process {
+    padding: 80px 0;
+    background-color: #f9f9f9;
+}
+
+.process-steps {
+    position: relative;
+    max-width: 1000px;
+    margin: 50px auto 0;
+}
+
+.process-step {
+    position: relative;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 30px;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.process-step:nth-child(even) {
+    transform: translateX(50px);
+}
+
+.process-step:last-child {
+    margin-bottom: 0;
+}
+
+.step-number {
+    position: absolute;
+    top: -15px;
+    left: 30px;
+    width: 50px;
+    height: 50px;
+    background: #27ae60;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+}
+
+.process-step h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.process-step p {
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* CTA Section */
+.cta-section {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+    color: #fff;
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.cta-section p {
+    font-size: 1.2rem;
+    max-width: 800px;
+    margin: 0 auto 30px;
+    opacity: 0.9;
+}
+
+.cta-section .btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background: #27ae60;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.cta-section .btn:hover {
+    background: #219653;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .combustible-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .fuel-grid, .benefits-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .combustible-hero {
+        padding: 100px 0 60px;
+    }
+    
+    .combustible-hero h1 {
+        font-size: 2.2rem;
+    }
+    
+    .process-step {
+        margin-left: 30px;
+    }
+    
+    .process-step:nth-child(even) {
+        margin-left: 30px;
+        transform: translateX(0);
+    }
+}
+
+@media (max-width: 576px) {
+    .combustible-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .cta-section h2 {
+        font-size: 2rem;
+    }
+    
+    .fuel-grid, .benefits-grid {
+        grid-template-columns: 1fr;
+    }
+}

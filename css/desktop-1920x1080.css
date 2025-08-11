@@ -1,0 +1,142 @@
+/* Estilos para resolución 1920x1080 */
+
+/* Ajustes generales para pantallas grandes */
+body {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Contenedor principal */
+.container {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.main-header {
+    padding: 15px 0;
+    height: 80px;
+}
+
+/* Menú de navegación */
+.main-nav .menu {
+    gap: 15px;
+}
+
+.nav-link {
+    font-size: 0.9rem;
+    padding: 8px 15px;
+}
+
+/* Logo */
+.logo img {
+    height: 45px !important;
+}
+
+/* Hero Section */
+.hero {
+    padding: 120px 0 80px;
+    min-height: calc(100vh - 80px);
+    display: flex;
+    align-items: center;
+}
+
+/* Ajustes adicionales para el header fijo */
+body {
+    padding-top: 80px;
+}
+
+/* Ajustar el margen superior del contenido principal */
+.main-content {
+    margin-top: 0;
+}
+
+/* Secciones */
+.section {
+    padding: 100px 0;
+}
+
+/* Títulos */
+h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1.5rem;
+}
+
+h3 {
+    font-size: 1.8rem;
+    margin-bottom: 1.2rem;
+}
+
+/* Tarjetas y elementos de cuadrícula */
+.grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Imágenes */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Footer */
+footer {
+    padding: 60px 0 30px;
+}
+
+/* Ajustes específicos para el selector de idioma */
+.nav-item.language-selector-container {
+    margin-left: 15px;
+}
+
+/* Ajustes para formularios */
+input, textarea, select {
+    padding: 12px 15px;
+    font-size: 1rem;
+}
+
+/* Botones */
+.btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+}
+
+/* Ajustes de márgenes para secciones específicas */
+.about-section, 
+.services-section, 
+.team-section, 
+.contact-section {
+    margin: 30px 0;
+}
+
+/* Ajustes para el menú móvil */
+@media (max-width: 1199px) {
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .main-nav .menu {
+        display: none;
+    }
+    
+    .main-nav.active .menu {
+        display: flex;
+    }
+}
+
+/* Ajustes para el menú de navegación en pantallas grandes */
+@media (min-width: 1200px) {
+    .mobile-menu-toggle {
+        display: none;
+    }
+    
+    .main-nav .menu {
+        display: flex;
+    }
+}

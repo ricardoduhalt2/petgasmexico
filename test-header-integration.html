@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Header Integration</title>
+    
+    <!-- Header Styles -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        .test-content {
+            padding: 20px;
+            margin-top: 20px;
+            background: #f5f5f5;
+            min-height: 500px;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Component -->
+    <div id="header-container"></div>
+    
+    <div class="test-content">
+        <h1>Header Integration Test</h1>
+        
+        <div class="test-section">
+            <h2>Component Loading Status</h2>
+            <div id="loading-status" class="status loading">Loading header component...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Navigation Links Test</h2>
+            <div id="nav-status" class="status loading">Testing navigation links...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Mobile Menu Test</h2>
+            <div id="mobile-status" class="status loading">Testing mobile menu functionality...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Language Selector Test</h2>
+            <div id="lang-status" class="status loading">Testing language selector...</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Marquee Test</h2>
+            <div id="marquee-status" class="status loading">Testing marquee animation...</div>
+        </div>
+    </div>
+    
+    <!-- Load Components and Header JavaScript -->
+    <script src="js/load-components.js"></script>
+    <script src="js/header-main.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    
+    <script>
+        // Test functions
+        function updateStatus(elementId, success, message) {
+            const element = document.getElementById(elementId);
+            element.className = `status ${success ? 'success' : 'error'}`;
+            element.textContent = message;
+        }
+        
+        function testHeaderComponents() {
+            setTimeout(() => {
+                // Test header loading
+                const headerContainer = document.getElementById('header-container');
+                const hasHeader = headerContainer && headerContainer.innerHTML.trim() !== '';
+                updateStatus('loading-status', hasHeader, 
+                    hasHeader ? 'Header component loaded successfully!' : 'Header component failed to load');
+                
+                // Test navigation links
+                const navLinks = document.querySelectorAll('.nav-link');
+                updateStatus('nav-status', navLinks.length > 0, 
+                    navLinks.length > 0 ? `Found ${navLinks.length} navigation links` : 'No navigation links found');
+                
+                // Test mobile menu
+                const mobileToggle = document.querySelector('.mobile-menu-toggle');
+                const mobileMenu = document.querySelector('.mobile-menu');
+                const hasMobileMenu = mobileToggle && mobileMenu;
+                updateStatus('mobile-status', hasMobileMenu, 
+                    hasMobileMenu ? 'Mobile menu elements found' : 'Mobile menu elements missing');
+                
+                // Test language selector
+                const langButtons = document.querySelectorAll('.lang-btn');
+                updateStatus('lang-status', langButtons.length > 0, 
+                    langButtons.length > 0 ? `Found ${langButtons.length} language buttons` : 'No language buttons found');
+                
+                // Test marquee
+                const marquee = document.querySelector('.marquee-container');
+                updateStatus('marquee-status', marquee !== null, 
+                    marquee ? 'Marquee component found' : 'Marquee component missing');
+                
+            }, 2000); // Wait 2 seconds for components to load
+        }
+        
+        // Initialize components when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadComponents === 'function') {
+                loadComponents().then(() => {
+                    testHeaderComponents();
+                }).catch(() => {
+                    testHeaderComponents();
+                });
+            } else {
+                testHeaderComponents();
+            }
+        });
+    </script>
+</body>
+</html>

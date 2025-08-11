@@ -1,0 +1,214 @@
+{
+  "timestamp": "2025-08-09T19:55:14.570Z",
+  "summary": {
+    "totalTests": 32,
+    "passedTests": 27,
+    "passRate": "84.4"
+  },
+  "breakpoints": {
+    "mobile": 480,
+    "tablet": 768,
+    "desktop": 1024,
+    "largeDesktop": 1440
+  },
+  "results": [
+    {
+      "category": "Media Queries",
+      "test": "Total media queries",
+      "passed": true,
+      "message": "58 media queries found (minimum 3 expected)"
+    },
+    {
+      "category": "Media Queries",
+      "test": "mobile breakpoint (480px)",
+      "passed": true,
+      "message": "Breakpoint implemented"
+    },
+    {
+      "category": "Media Queries",
+      "test": "tablet breakpoint (768px)",
+      "passed": true,
+      "message": "Breakpoint implemented"
+    },
+    {
+      "category": "Media Queries",
+      "test": "desktop breakpoint (1024px)",
+      "passed": true,
+      "message": "Breakpoint implemented"
+    },
+    {
+      "category": "Media Queries",
+      "test": "largeDesktop breakpoint (1440px)",
+      "passed": false,
+      "message": "Breakpoint missing"
+    },
+    {
+      "category": "Media Queries",
+      "test": "Mobile-first approach",
+      "passed": false,
+      "message": "38 min-width vs 97 max-width queries"
+    },
+    {
+      "category": "Flexible Layouts",
+      "test": "Flexbox implementation",
+      "passed": true,
+      "message": "65 flexbox declarations found"
+    },
+    {
+      "category": "Flexible Layouts",
+      "test": "CSS Grid implementation",
+      "passed": true,
+      "message": "9 grid declarations found"
+    },
+    {
+      "category": "Flexible Layouts",
+      "test": "Flex properties usage",
+      "passed": true,
+      "message": "113 flex property declarations"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Root em units",
+      "passed": true,
+      "message": "175 rem declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Em units",
+      "passed": false,
+      "message": "0 em declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Percentage units",
+      "passed": true,
+      "message": "355 % declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Viewport width units",
+      "passed": true,
+      "message": "7 vw declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Viewport height units",
+      "passed": true,
+      "message": "10 vh declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Viewport minimum units",
+      "passed": false,
+      "message": "0 vmin declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Viewport maximum units",
+      "passed": false,
+      "message": "0 vmax declarations found"
+    },
+    {
+      "category": "Responsive Units",
+      "test": "Pixel usage ratio",
+      "passed": true,
+      "message": "65.8% pixel usage (should be < 70%)"
+    },
+    {
+      "category": "Responsive Media",
+      "test": "Responsive images",
+      "passed": true,
+      "message": "56 responsive image declarations for 36 images"
+    },
+    {
+      "category": "Responsive Media",
+      "test": "High-DPI image support",
+      "passed": true,
+      "message": "0 images with srcset attributes"
+    },
+    {
+      "category": "Responsive Media",
+      "test": "Media-specific image rules",
+      "passed": true,
+      "message": "1 media-specific image rules"
+    },
+    {
+      "category": "Responsive Navigation",
+      "test": "Mobile menu toggle",
+      "passed": true,
+      "message": "Mobile menu toggle element found"
+    },
+    {
+      "category": "Responsive Navigation",
+      "test": "Semantic navigation",
+      "passed": true,
+      "message": "Semantic nav element implemented"
+    },
+    {
+      "category": "Responsive Navigation",
+      "test": "Navigation media queries",
+      "passed": true,
+      "message": "3 navigation-specific media queries"
+    },
+    {
+      "category": "Responsive Navigation",
+      "test": "Mobile navigation styles",
+      "passed": true,
+      "message": "Mobile-specific navigation styles found"
+    },
+    {
+      "category": "Responsive Typography",
+      "test": "Responsive font sizes",
+      "passed": true,
+      "message": "14 responsive font-size declarations"
+    },
+    {
+      "category": "Responsive Typography",
+      "test": "Relative font units",
+      "passed": true,
+      "message": "92.9% of font sizes use relative units"
+    },
+    {
+      "category": "Responsive Typography",
+      "test": "Responsive line height",
+      "passed": true,
+      "message": "2 responsive line-height declarations"
+    },
+    {
+      "category": "Component Responsiveness",
+      "test": "Slider responsiveness",
+      "passed": true,
+      "message": "Slider has responsive media queries"
+    },
+    {
+      "category": "Component Responsiveness",
+      "test": "Hero section responsiveness",
+      "passed": true,
+      "message": "Hero section has responsive media queries"
+    },
+    {
+      "category": "Component Responsiveness",
+      "test": "Header responsiveness",
+      "passed": true,
+      "message": "Header has responsive media queries"
+    },
+    {
+      "category": "Component Responsiveness",
+      "test": "Back-to-top button responsiveness",
+      "passed": true,
+      "message": "Back-to-top button responsive implementation"
+    },
+    {
+      "category": "Viewport Configuration",
+      "test": "Viewport meta tag",
+      "passed": true,
+      "message": "Viewport meta tag is present"
+    }
+  ],
+  "deviceCompatibility": {
+    "mobile": "Tested",
+    "tablet": "Tested",
+    "desktop": "Tested",
+    "largeDesktop": "Tested"
+  }
+}

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Menu Resize Test</title>
+    
+    <!-- Header CSS Files -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+        }
+        
+        .test-button {
+            display: block;
+            margin: 10px 0;
+            padding: 10px 15px;
+            background: #0a4b2a;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .test-button:hover {
+            background: #1abc9c;
+        }
+        
+        .status {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .status.pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .content {
+            padding: 150px 20px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Component -->
+    <header class="site-header" role="banner">
+        <!-- Marquee Component -->
+        <div class="marquee-container" role="banner" aria-label="PETGAS promotional banner">
+            <div class="marquee-content">
+                <div class="marquee-text">
+                    <span>BIENVENIDO A PETGAS MÉXICO</span>
+                    <span class="separator">•</span>
+                    <img src="img/logoGlow.png" alt="PETGAS Logo" class="marquee-logo">
+                    <span>Transformando residuos plásticos en energía sostenible</span>
+                    <img src="img/bote_gasolina.png" alt="Combustible icon" class="marquee-icon">
+                </div>
+            </div>
+        </div>
+
+        <!-- Desktop Navigation -->
+        <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+            <a href="/" class="nav-logo" aria-label="PETGAS Home">
+                <img src="img/logo-header.png" alt="PETGAS">
+            </a>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#" role="menuitem" class="nav-link active">INICIO</a></li>
+                <li role="none"><a href="#equipos" role="menuitem" class="nav-link">EQUIPOS</a></li>
+                <li role="none"><a href="#combustibles" role="menuitem" class="nav-link">COMBUSTIBLES</a></li>
+                <li role="none"><a href="#creditos" role="menuitem" class="nav-link">CRÉDITOS</a></li>
+                <li role="none"><a href="#contacto" role="menuitem" class="nav-link">CONTACTO</a></li>
+            </ul>
+            <div class="language-selector" role="group" aria-label="Language selection">
+                <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span class="lang-separator">/</span>
+                <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+            <span class="menu-icon" aria-hidden="true">
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+                <span class="menu-line"></span>
+            </span>
+        </button>
+
+        <!-- Mobile Navigation Menu -->
+        <div class="mobile-menu" role="dialog" aria-modal="true" aria-labelledby="mobile-menu-title">
+            <div class="mobile-menu-header">
+                <h2 id="mobile-menu-title" class="sr-only">Navigation Menu</h2>
+                <button class="close-menu" aria-label="Close navigation menu">×</button>
+            </div>
+            <nav class="mobile-nav" role="navigation">
+                <a href="#" class="mobile-nav-link active">INICIO</a>
+                <a href="#equipos" class="mobile-nav-link">EQUIPOS</a>
+                <a href="#combustibles" class="mobile-nav-link">COMBUSTIBLES</a>
+                <a href="#creditos" class="mobile-nav-link">CRÉDITOS</a>
+                <a href="#contacto" class="mobile-nav-link">CONTACTO</a>
+            </nav>
+            <div class="mobile-language-selector">
+                <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+                <span>/</span>
+                <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="mobile-menu-overlay" aria-hidden="true"></div>
+    </header>
+
+    <div class="content">
+        <h1>Mobile Menu Resize Test</h1>
+        <p>This test verifies that the mobile menu closes properly when the window is resized from mobile to desktop size.</p>
+        
+        <h2>Test Instructions:</h2>
+        <ol>
+            <li>Resize your browser window to mobile size (< 1024px)</li>
+            <li>Click the hamburger menu to open the mobile menu</li>
+            <li>Use the test controls below to simulate resizing to desktop</li>
+            <li>Verify that the mobile menu closes automatically</li>
+        </ol>
+    </div>
+
+    <!-- Test Controls -->
+    <div class="test-controls">
+        <h3>Test Controls</h3>
+        <button class="test-button" onclick="simulateMobileSize()">Simulate Mobile (800px)</button>
+        <button class="test-button" onclick="simulateDesktopSize()">Simulate Desktop (1200px)</button>
+        <button class="test-button" onclick="openMobileMenu()">Open Mobile Menu</button>
+        <button class="test-button" onclick="runAutomatedTest()">Run Automated Test</button>
+        
+        <div id="test-status"></div>
+    </div>
+
+    <!-- Header JavaScript -->
+    <script src="js/header-main.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    
+    <script>
+        function simulateMobileSize() {
+            Object.defineProperty(window, 'innerWidth', {
+                writable: true,
+                configurable: true,
+                value: 800
+            });
+            window.dispatchEvent(new Event('resize'));
+            updateStatus('Simulated mobile size (800px)', 'pass');
+        }
+        
+        function simulateDesktopSize() {
+            Object.defineProperty(window, 'innerWidth', {
+                writable: true,
+                configurable: true,
+                value: 1200
+            });
+            window.dispatchEvent(new Event('resize'));
+            updateStatus('Simulated desktop size (1200px)', 'pass');
+        }
+        
+        function openMobileMenu() {
+            const mobileMenuController = window.mobileMenuController;
+            if (mobileMenuController) {
+                mobileMenuController.openMenu();
+                updateStatus('Mobile menu opened', 'pass');
+            } else {
+                updateStatus('Mobile menu controller not found', 'fail');
+            }
+        }
+        
+        async function runAutomatedTest() {
+            updateStatus('Running automated test...', 'pass');
+            
+            try {
+                // Step 1: Set mobile size
+                simulateMobileSize();
+                await wait(300);
+                
+                // Step 2: Open mobile menu
+                openMobileMenu();
+                await wait(500);
+                
+                // Step 3: Check if menu is open
+                const isMenuOpen = document.querySelector('.mobile-menu.open') !== null;
+                if (!isMenuOpen) {
+                    updateStatus('❌ Test failed: Mobile menu did not open', 'fail');
+                    return;
+                }
+                
+                // Step 4: Resize to desktop
+                simulateDesktopSize();
+                await wait(500);
+                
+                // Step 5: Check if menu is closed
+                const isMenuClosed = document.querySelector('.mobile-menu.open') === null;
+                const isBodyScrollRestored = !document.body.classList.contains('mobile-menu-open');
+                
+                if (isMenuClosed && isBodyScrollRestored) {
+                    updateStatus('✅ Test passed: Mobile menu closed on resize to desktop', 'pass');
+                } else {
+                    updateStatus('❌ Test failed: Mobile menu did not close on resize', 'fail');
+                }
+                
+            } catch (error) {
+                updateStatus(`❌ Test error: ${error.message}`, 'fail');
+            }
+        }
+        
+        function updateStatus(message, type) {
+            const statusDiv = document.getElementById('test-status');
+            statusDiv.innerHTML = `<div class="status ${type}">${message}</div>`;
+        }
+        
+        function wait(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        
+        // Initial status
+        updateStatus('Ready to test. Current width: ' + window.innerWidth + 'px', 'pass');
+    </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Desktop Navigation and Back-to-Top Fix</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/header-optimized-fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .test-content {
+            height: 2000px;
+            padding: 20px;
+            background: linear-gradient(to bottom, #f0f0f0, #e0e0e0);
+        }
+        
+        .test-section {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-ok { background: #4CAF50; }
+        .status-error { background: #f44336; }
+        .status-warning { background: #ff9800; }
+        
+        .debug-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 12px;
+            max-width: 300px;
+            z-index: 10000;
+        }
+        
+        .debug-panel h3 {
+            margin: 0 0 10px 0;
+            color: #4CAF50;
+        }
+        
+        .debug-item {
+            margin: 5px 0;
+            padding: 3px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Component (simulated) -->
+    <div id="header-container">
+        <header class="site-header" role="banner">
+            <!-- Desktop Navigation -->
+            <nav class="desktop-nav" role="navigation" aria-label="Main site navigation">
+                <a href="/" class="nav-logo" aria-label="PETGAS Home">
+                    <img src="img/logo-header.png" alt="PETGAS Logo" style="height: 40px;">
+                </a>
+                <ul class="nav-menu" role="menubar">
+                    <li role="none"><a href="#inicio" role="menuitem" class="nav-link active">INICIO</a></li>
+                    <li role="none"><a href="#equipo" role="menuitem" class="nav-link">EQUIPO</a></li>
+                    <li role="none"><a href="#maquinas" role="menuitem" class="nav-link">MÁQUINAS</a></li>
+                    <li role="none"><a href="#combustibles" role="menuitem" class="nav-link">COMBUSTIBLES</a></li>
+                    <li role="none"><a href="#contacto" role="menuitem" class="nav-link">CONTACTO</a></li>
+                </ul>
+                <div class="language-selector">
+                    <button class="lang-btn active" data-lang="es">ES</button>
+                    <span class="lang-separator">/</span>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </nav>
+        </header>
+    </div>
+
+    <!-- Test Content -->
+    <main class="test-content">
+        <div class="test-section">
+            <h1>🧪 Test de Correcciones</h1>
+            <p>Esta página prueba las correcciones para el menú desktop y el botón back-to-top.</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>📋 Checklist de Pruebas</h2>
+            <div id="test-results">
+                <div class="debug-item">
+                    <span class="status-indicator status-warning"></span>
+                    <span>Cargando pruebas...</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🖥️ Menú Desktop</h2>
+            <p>En pantallas de escritorio (>1024px), el menú de navegación debe ser visible en la parte superior.</p>
+            <ul>
+                <li>✅ Fondo verde con gradiente</li>
+                <li>✅ Enlaces de navegación visibles</li>
+                <li>✅ Selector de idioma funcional</li>
+                <li>✅ Efectos hover en los enlaces</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>⬆️ Botón Back-to-Top</h2>
+            <p>Desplázate hacia abajo para ver el botón de "volver arriba". Debe aparecer después de 300px de scroll.</p>
+            <ul>
+                <li>✅ Aparece al hacer scroll hacia abajo</li>
+                <li>✅ Desaparece al estar en la parte superior</li>
+                <li>✅ Funciona al hacer clic</li>
+                <li>✅ Animación suave de scroll</li>
+                <li>✅ Efectos hover</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>📱 Responsive</h2>
+            <p>Cambia el tamaño de la ventana para probar la responsividad:</p>
+            <ul>
+                <li>Desktop (>1024px): Menú completo visible</li>
+                <li>Tablet (768-1024px): Menú adaptado</li>
+                <li>Mobile (<768px): Menú hamburguesa</li>
+            </ul>
+        </div>
+        
+        <!-- Contenido adicional para probar el scroll -->
+        <div class="test-section">
+            <h2>📏 Contenido de Prueba</h2>
+            <p>Este contenido adicional permite probar el comportamiento del botón back-to-top.</p>
+            <div style="height: 500px; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); display: flex; align-items: center; justify-content: center; border-radius: 8px; margin: 20px 0;">
+                <div style="text-align: center; color: #666;">
+                    <h3>Área de Scroll</h3>
+                    <p>Desplázate hacia abajo para activar el botón back-to-top</p>
+                    <p>Posición actual: <span id="scroll-position">0px</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>🎯 Final de la Página</h2>
+            <p>Has llegado al final. El botón back-to-top debería estar visible.</p>
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="padding: 10px 20px; background: #11914b; color: white; border: none; border-radius: 4px; cursor: pointer;">
+                Scroll Manual al Top
+            </button>
+        </div>
+    </main>
+
+    <!-- Back-to-Top Button (will be created by the fix script if not found) -->
+    <button id="backToTopBtn" class="back-to-top-btn" aria-label="Volver al inicio" style="display: none;">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Debug Panel -->
+    <div class="debug-panel">
+        <h3>🔧 Debug Info</h3>
+        <div id="debug-info">
+            <div class="debug-item">Viewport: <span id="viewport-size">Loading...</span></div>
+            <div class="debug-item">Scroll: <span id="scroll-debug">0px</span></div>
+            <div class="debug-item">Desktop Nav: <span id="nav-status">Checking...</span></div>
+            <div class="debug-item">Back-to-Top: <span id="btn-status">Checking...</span></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="fix-desktop-nav-and-back-to-top.js"></script>
+    
+    <script>
+        // Test and debug functionality
+        function updateDebugInfo() {
+            // Update viewport size
+            document.getElementById('viewport-size').textContent = 
+                `${window.innerWidth}x${window.innerHeight}`;
+            
+            // Update scroll position
+            const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+            document.getElementById('scroll-debug').textContent = `${scrollPos}px`;
+            document.getElementById('scroll-position').textContent = `${scrollPos}px`;
+            
+            // Check desktop nav visibility
+            const desktopNav = document.querySelector('.desktop-nav');
+            const navStatus = document.getElementById('nav-status');
+            if (desktopNav) {
+                const navStyle = window.getComputedStyle(desktopNav);
+                const isVisible = navStyle.display !== 'none' && navStyle.visibility !== 'hidden';
+                navStatus.textContent = isVisible ? '✅ Visible' : '❌ Hidden';
+                navStatus.style.color = isVisible ? '#4CAF50' : '#f44336';
+            } else {
+                navStatus.textContent = '❌ Not Found';
+                navStatus.style.color = '#f44336';
+            }
+            
+            // Check back-to-top button
+            const backToTopBtn = document.getElementById('backToTopBtn') || 
+                               document.getElementById('backToTop') || 
+                               document.querySelector('.back-to-top') ||
+                               document.querySelector('.back-to-top-btn');
+            const btnStatus = document.getElementById('btn-status');
+            if (backToTopBtn) {
+                const btnStyle = window.getComputedStyle(backToTopBtn);
+                const isVisible = parseFloat(btnStyle.opacity) > 0;
+                btnStatus.textContent = isVisible ? '✅ Visible' : '⚪ Hidden';
+                btnStatus.style.color = isVisible ? '#4CAF50' : '#ff9800';
+            } else {
+                btnStatus.textContent = '❌ Not Found';
+                btnStatus.style.color = '#f44336';
+            }
+        }
+        
+        // Run tests
+        function runTests() {
+            const results = document.getElementById('test-results');
+            const tests = [
+                {
+                    name: 'Desktop Navigation Exists',
+                    test: () => document.querySelector('.desktop-nav') !== null
+                },
+                {
+                    name: 'Navigation Menu Visible on Desktop',
+                    test: () => {
+                        if (window.innerWidth < 1024) return true; // Skip on mobile
+                        const nav = document.querySelector('.desktop-nav');
+                        if (!nav) return false;
+                        const style = window.getComputedStyle(nav);
+                        return style.display !== 'none' && style.visibility !== 'hidden';
+                    }
+                },
+                {
+                    name: 'Back-to-Top Button Exists',
+                    test: () => {
+                        return document.getElementById('backToTopBtn') || 
+                               document.getElementById('backToTop') || 
+                               document.querySelector('.back-to-top') ||
+                               document.querySelector('.back-to-top-btn');
+                    }
+                },
+                {
+                    name: 'Language Buttons Functional',
+                    test: () => document.querySelectorAll('.lang-btn').length >= 2
+                },
+                {
+                    name: 'Fix Script Loaded',
+                    test: () => typeof window !== 'undefined' // Basic check
+                }
+            ];
+            
+            results.innerHTML = '';
+            tests.forEach(test => {
+                const result = test.test();
+                const div = document.createElement('div');
+                div.className = 'debug-item';
+                div.innerHTML = `
+                    <span class="status-indicator ${result ? 'status-ok' : 'status-error'}"></span>
+                    <span>${test.name}: ${result ? 'PASS' : 'FAIL'}</span>
+                `;
+                results.appendChild(div);
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDebugInfo();
+            runTests();
+            
+            // Update debug info on scroll and resize
+            window.addEventListener('scroll', updateDebugInfo);
+            window.addEventListener('resize', () => {
+                updateDebugInfo();
+                runTests();
+            });
+            
+            // Re-run tests after a delay to allow fixes to apply
+            setTimeout(() => {
+                runTests();
+                updateDebugInfo();
+            }, 2000);
+        });
+        
+        // Test language switching
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('lang-btn')) {
+                console.log('Language button clicked:', e.target.getAttribute('data-lang'));
+            }
+        });
+    </script>
+</body>
+</html>

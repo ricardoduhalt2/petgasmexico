@@ -1,0 +1,430 @@
+/**
+ * Responsive Card Layout System
+ * PETGAS - Mobile Responsive Optimization
+ * 
+ * This file implements a comprehensive responsive card system with:
+ * - Adaptive grid layout (1 column mobile, 2 iPad portrait, 3 iPad landscape, 4 desktop)
+ * - Touch-optimized interactions with appropriate feedback
+ * - Lazy loading support for images and content
+ * - Desktop hover effects and mobile touch feedback
+ * - Optimized spacing and typography for all screen sizes
+ */
+
+/* ===== RESPONSIVE CARD GRID SYSTEM ===== */
+
+.plastics-grid {
+    display: grid;
+    gap: var(--spacing-md);
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+    max-width: var(--container-max-width);
+    padding: 0 var(--container-padding);
+    
+    /* Mobile: Single column */
+    grid-template-columns: 1fr;
+}
+
+/* iPhone 12+ and up: Still single column but with better spacing */
+@media screen and (min-width: var(--breakpoint-sm)) {
+    .plastics-grid {
+        gap: var(--spacing-lg);
+    }
+}
+
+/* iPad Mini and up: Two columns in portrait */
+@media screen and (min-width: var(--breakpoint-lg)) {
+    .plastics-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+    }
+}
+
+/* iPad landscape and up: Three columns */
+@media screen and (min-width: var(--breakpoint-xl)) and (orientation: landscape) {
+    .plastics-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-xl);
+    }
+}
+
+/* Desktop: Four columns */
+@media screen and (min-width: var(--breakpoint-3xl)) {
+    .plastics-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: var(--spacing-xl);
+    }
+}
+
+/* ===== RESPONSIVE CARD COMPONENT ===== */
+
+.plastic-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+    transform: translateY(0);
+    
+    /* Touch optimization */
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    
+    /* Lazy loading support */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Lazy loading states */
+.plastic-card.lazy-loading {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.plastic-card.lazy-loaded {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* Card hover background overlay */
+.card-hover-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(17, 145, 75, 0.08) 0%, 
+        rgba(17, 145, 75, 0.04) 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+
+/* ===== TOUCH INTERACTIONS ===== */
+
+/* Mobile touch feedback */
+.plastic-card:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.plastic-card:active .card-hover-bg {
+    opacity: 1;
+}
+
+/* Desktop hover effects (only on devices that support hover) */
+@media (hover: hover) and (pointer: fine) {
+    .plastic-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .plastic-card:hover .card-hover-bg {
+        opacity: 1;
+    }
+    
+    .plastic-card:hover .plastic-image-symbol-container {
+        transform: translate(-50%, -50%) scale(1.05);
+        box-shadow: 0 0 35px rgba(17, 200, 100, 1), 
+                    0 0 60px rgba(17, 200, 100, 0.8);
+    }
+    
+    .plastic-card:hover .plastic-image {
+        transform: scale(1.02);
+    }
+}
+
+/* ===== CARD IMAGE SECTION ===== */
+
+.plastic-image-container {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    
+    /* Responsive heights */
+    height: 200px;
+}
+
+/* Larger screens get taller image containers */
+@media screen and (min-width: var(--breakpoint-lg)) {
+    .plastic-image-container {
+        height: 220px;
+    }
+}
+
+@media screen and (min-width: var(--breakpoint-3xl)) {
+    .plastic-image-container {
+        height: 240px;
+    }
+}
+
+.plastic-image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(17, 145, 75, 0.08);
+    z-index: 1;
+    transition: background var(--transition-smooth);
+}
+
+.plastic-image-symbol-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 25px rgba(17, 200, 100, 0.6), 
+                0 0 50px rgba(17, 200, 100, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    
+    /* Responsive sizing */
+    width: 100px;
+    height: 100px;
+    padding: 15px;
+}
+
+@media screen and (min-width: var(--breakpoint-lg)) {
+    .plastic-image-symbol-container {
+        width: 120px;
+        height: 120px;
+        padding: 20px;
+    }
+}
+
+@media screen and (min-width: var(--breakpoint-3xl)) {
+    .plastic-image-symbol-container {
+        width: 140px;
+        height: 140px;
+        padding: 25px;
+    }
+}
+
+.plastic-image-symbol {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(100, 255, 150, 0.8)) brightness(1.1);
+    transition: filter var(--transition-smooth);
+}
+
+.plastic-image-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    color: white;
+    margin: 0;
+    padding: 20px 15px 15px;
+    z-index: 2;
+    line-height: 1.3;
+    font-weight: 600;
+    
+    /* Responsive font sizing */
+    font-size: var(--font-size-fluid-base);
+}
+
+.plastic-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform var(--transition-smooth);
+    
+    /* Lazy loading support */
+    opacity: 0;
+    transition: opacity 0.6s ease, transform var(--transition-smooth);
+}
+
+.plastic-image.loaded {
+    opacity: 1;
+}
+
+/* ===== CARD CONTENT SECTION ===== */
+
+.plastic-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    
+    /* Responsive padding */
+    padding: var(--spacing-lg);
+}
+
+@media screen and (min-width: var(--breakpoint-lg)) {
+    .plastic-content {
+        padding: var(--spacing-xl);
+    }
+}
+
+.plastic-desc {
+    color: #4a6b57;
+    line-height: 1.6;
+    flex-grow: 1;
+    margin-bottom: var(--spacing-lg);
+    
+    /* Responsive typography */
+    font-size: var(--font-size-fluid-sm);
+}
+
+/* ===== CARD CODE INDICATOR ===== */
+
+.plastic-code-container {
+    background: #f0f9f0;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    align-self: flex-start;
+    margin-top: auto;
+    transition: var(--transition-smooth);
+    
+    /* Responsive padding */
+    padding: var(--spacing-sm) var(--spacing-md);
+}
+
+@media screen and (min-width: var(--breakpoint-lg)) {
+    .plastic-code-container {
+        padding: var(--spacing-sm) var(--spacing-lg);
+    }
+}
+
+.plastic-code-number {
+    display: inline-flex;
+    background: #11914b;
+    color: white;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: var(--transition-smooth);
+    
+    /* Responsive sizing */
+    width: 20px;
+    height: 20px;
+    font-size: 0.75rem;
+}
+
+@media screen and (min-width: var(--breakpoint-lg)) {
+    .plastic-code-number {
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
+    }
+}
+
+.plastic-code-text {
+    color: #11914b;
+    font-weight: 600;
+    font-size: var(--font-size-fluid-sm);
+}
+
+/* ===== ACCESSIBILITY ENHANCEMENTS ===== */
+
+/* Focus states for keyboard navigation */
+.plastic-card:focus-visible {
+    outline: 2px solid #11914b;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .plastic-card {
+        border: 2px solid #000;
+    }
+    
+    .plastic-code-container {
+        border: 1px solid #000;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .plastic-card,
+    .plastic-image,
+    .plastic-image-symbol-container,
+    .card-hover-bg {
+        transition: none;
+    }
+    
+    .plastic-card:hover {
+        transform: none;
+    }
+}
+
+/* ===== LOADING STATES ===== */
+
+.plastic-card.loading {
+    pointer-events: none;
+}
+
+.plastic-card.loading .plastic-image-container {
+    background: linear-gradient(90deg, 
+        #f0f0f0 25%, 
+        #e0e0e0 50%, 
+        #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading-shimmer 1.5s infinite;
+}
+
+@keyframes loading-shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ===== INTERSECTION OBSERVER SUPPORT ===== */
+
+.plastic-card[data-lazy="true"] {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.plastic-card[data-lazy="true"].in-view {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* Staggered animation for multiple cards */
+.plastic-card[data-lazy="true"].in-view:nth-child(1) { transition-delay: 0.1s; }
+.plastic-card[data-lazy="true"].in-view:nth-child(2) { transition-delay: 0.2s; }
+.plastic-card[data-lazy="true"].in-view:nth-child(3) { transition-delay: 0.3s; }
+.plastic-card[data-lazy="true"].in-view:nth-child(4) { transition-delay: 0.4s; }
+.plastic-card[data-lazy="true"].in-view:nth-child(5) { transition-delay: 0.5s; }
+.plastic-card[data-lazy="true"].in-view:nth-child(6) { transition-delay: 0.6s; }
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+    .plastic-card {
+        break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+    
+    .plastic-image-symbol-container {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}

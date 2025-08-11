@@ -1,0 +1,249 @@
+/* Estilos para la página de Crisis Climática */
+
+/* Hero Section */
+.climate-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/11/islaplastic3.jpg') no-repeat center center/cover;
+    color: white;
+    text-align: center;
+    padding: 180px 20px 100px;
+    position: relative;
+    height: 60vh;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.climate-hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.climate-hero p {
+    font-size: 1.5rem;
+    max-width: 800px;
+    margin: 0 auto;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Main Content */
+.climate-content {
+    padding: 80px 0;
+    background-color: #f9f9f9;
+}
+
+.climate-intro {
+    max-width: 1000px;
+    margin: 0 auto 60px;
+    text-align: center;
+}
+
+.climate-intro h2 {
+    color: #11914b;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.climate-intro p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+}
+
+/* Consequence Items */
+.consequences {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.consequence-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 60px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.consequence-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.consequence-item.reverse {
+    flex-direction: row-reverse;
+}
+
+.consequence-item img {
+    width: 50%;
+    height: 400px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.consequence-item:hover img {
+    transform: scale(1.03);
+}
+
+.consequence-text {
+    width: 50%;
+    padding: 40px;
+}
+
+.consequence-text h3 {
+    color: #11914b;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.consequence-text h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #7cda24;
+}
+
+.consequence-text p {
+    color: #555;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Plastic Energy Section */
+.plastic-energy {
+    max-width: 1000px;
+    margin: 100px auto 0;
+    text-align: center;
+}
+
+.plastic-energy h2 {
+    color: #11914b;
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+}
+
+.plastic-energy > p {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    color: #333;
+}
+
+.energy-process {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    text-align: left;
+    margin-top: 50px;
+}
+
+.energy-text {
+    flex: 1;
+}
+
+.energy-text p {
+    margin-bottom: 20px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.energy-text p strong {
+    color: #11914b;
+}
+
+.energy-image {
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.energy-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.energy-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .consequence-item,
+    .consequence-item.reverse {
+        flex-direction: column;
+    }
+    
+    .consequence-item img,
+    .consequence-text {
+        width: 100%;
+    }
+    
+    .energy-process {
+        flex-direction: column;
+    }
+    
+    .energy-text,
+    .energy-image {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .climate-hero h1 {
+        font-size: 2.5rem;
+    }
+    
+    .climate-hero p {
+        font-size: 1.2rem;
+    }
+    
+    .consequence-text {
+        padding: 25px;
+    }
+    
+    .consequence-text h3 {
+        font-size: 1.5rem;
+    }
+    
+    .plastic-energy h2 {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .climate-hero {
+        height: 50vh;
+        min-height: 300px;
+    }
+    
+    .climate-hero h1 {
+        font-size: 2rem;
+    }
+    
+    .climate-hero p {
+        font-size: 1rem;
+    }
+    
+    .consequence-text {
+        padding: 20px;
+    }
+    
+    .consequence-text h3 {
+        font-size: 1.3rem;
+    }
+    
+    .plastic-energy h2 {
+        font-size: 1.5rem;
+    }
+}

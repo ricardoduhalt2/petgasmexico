@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Desktop Navigation</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Header Styles -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-content {
+            padding: 2rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Desktop Navigation Test -->
+    <nav class="desktop-nav" role="navigation" aria-label="Main navigation">
+        <a href="/" class="nav-logo" aria-label="PETGAS Home">
+            <img src="img/logo-header.png" alt="PETGAS">
+        </a>
+        <ul class="nav-menu" role="menubar">
+            <li role="none"><a href="#" role="menuitem" class="nav-link active" data-translate="nav.home">INICIO</a></li>
+            <li role="none"><a href="#equipos" role="menuitem" class="nav-link" data-translate="nav.equipment">EQUIPOS</a></li>
+            <li role="none"><a href="#equipos-pirolisis" role="menuitem" class="nav-link" data-translate="nav.machines">MAQUINAS</a></li>
+            <li role="none"><a href="#combustibles" role="menuitem" class="nav-link" data-translate="nav.fuels">COMBUSTIBLES</a></li>
+            <li role="none"><a href="#creditos" role="menuitem" class="nav-link" data-translate="nav.credits">CRÉDITOS</a></li>
+            <li role="none"><a href="#contacto" role="menuitem" class="nav-link" data-translate="nav.contact">CONTACTO</a></li>
+        </ul>
+        <div class="language-selector" role="group" aria-label="Language selection">
+            <button class="lang-btn active" data-lang="es" aria-pressed="true">ES</button>
+            <span class="lang-separator">/</span>
+            <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+    </nav>
+    
+    <div class="test-content">
+        <h1>Desktop Navigation Test</h1>
+        <p>This page tests the desktop navigation component.</p>
+        <p>The navigation should be visible on desktop screens (>1024px) with:</p>
+        <ul style="text-align: left; max-width: 600px; margin: 0 auto;">
+            <li>PETGAS logo on the left</li>
+            <li>Navigation menu items in the center</li>
+            <li>Language selector on the right (ES/EN buttons)</li>
+            <li>Proper hover effects on menu items and language buttons</li>
+            <li>Active state on "INICIO" link and "ES" language button</li>
+            <li>Focus states for accessibility</li>
+        </ul>
+        
+        <script>
+            // Simple test for language selector functionality
+            document.addEventListener('DOMContentLoaded', function() {
+                const langButtons = document.querySelectorAll('.lang-btn');
+                
+                langButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // Remove active class from all buttons
+                        langButtons.forEach(btn => {
+                            btn.classList.remove('active');
+                            btn.setAttribute('aria-pressed', 'false');
+                        });
+                        
+                        // Add active class to clicked button
+                        this.classList.add('active');
+                        this.setAttribute('aria-pressed', 'true');
+                        
+                        console.log('Language changed to:', this.dataset.lang);
+                    });
+                });
+            });
+        </script>
+    </div>
+</body>
+</html>

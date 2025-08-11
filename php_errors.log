@@ -1,0 +1,102 @@
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 220-p3plzcpnl489472.prod.phx3.secureserver.net ESMTP Exim 4.98.2 #2 Wed, 06 Aug 2025 19:04:40 -0700 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: CLIENT -> SERVER: EHLO petgas.com.mx
+
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 250-p3plzcpnl489472.prod.phx3.secureserver.net Hello petgas.com.mx [68.178.244.53]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: CLIENT -> SERVER: AUTH LOGIN
+
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 334 VXNlcm5hbWU6
+
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: CLIENT -> SERVER: [credentials hidden]
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+
+[06-Aug-2025 20:04:40 America/Mexico_City] PHPMailer: CLIENT -> SERVER: [credentials hidden]
+[06-Aug-2025 20:04:42 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 535 Incorrect authentication data
+
+[06-Aug-2025 20:04:42 America/Mexico_City] PHPMailer: SMTP ERROR: Password command failed: 535 Incorrect authentication data
+
+[06-Aug-2025 20:04:42 America/Mexico_City] PHPMailer: SMTP Error: Could not authenticate.
+[06-Aug-2025 20:04:42 America/Mexico_City] PHPMailer: CLIENT -> SERVER: QUIT
+
+[06-Aug-2025 20:04:42 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 221 p3plzcpnl489472.prod.phx3.secureserver.net closing connection
+
+[06-Aug-2025 20:04:42 America/Mexico_City] PHPMailer: SMTP Error: Could not authenticate.
+[06-Aug-2025 20:04:42 America/Mexico_City] Error PHPMailer: SMTP Error: Could not authenticate. | SMTP Error: Could not authenticate.
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 220-p3plzcpnl489472.prod.phx3.secureserver.net ESMTP Exim 4.98.2 #2 Wed, 06 Aug 2025 19:04:55 -0700 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: CLIENT -> SERVER: EHLO petgas.com.mx
+
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 250-p3plzcpnl489472.prod.phx3.secureserver.net Hello petgas.com.mx [68.178.244.53]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: CLIENT -> SERVER: AUTH LOGIN
+
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 334 VXNlcm5hbWU6
+
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: CLIENT -> SERVER: [credentials hidden]
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+
+[06-Aug-2025 20:04:55 America/Mexico_City] PHPMailer: CLIENT -> SERVER: [credentials hidden]
+[06-Aug-2025 20:04:57 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 535 Incorrect authentication data
+
+[06-Aug-2025 20:04:57 America/Mexico_City] PHPMailer: SMTP ERROR: Password command failed: 535 Incorrect authentication data
+
+[06-Aug-2025 20:04:57 America/Mexico_City] PHPMailer: SMTP Error: Could not authenticate.
+[06-Aug-2025 20:04:57 America/Mexico_City] PHPMailer: CLIENT -> SERVER: QUIT
+
+[06-Aug-2025 20:04:57 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 221 p3plzcpnl489472.prod.phx3.secureserver.net closing connection
+
+[06-Aug-2025 20:04:57 America/Mexico_City] PHPMailer: SMTP Error: Could not authenticate.
+[06-Aug-2025 20:04:57 America/Mexico_City] Error PHPMailer: SMTP Error: Could not authenticate. | SMTP Error: Could not authenticate.
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 220-p3plzcpnl489472.prod.phx3.secureserver.net ESMTP Exim 4.98.2 #2 Wed, 06 Aug 2025 22:43:18 -0700 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: CLIENT -> SERVER: EHLO www.petgas.com.mx
+
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 250-p3plzcpnl489472.prod.phx3.secureserver.net Hello www.petgas.com.mx [68.178.244.53]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: CLIENT -> SERVER: AUTH LOGIN
+
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 334 VXNlcm5hbWU6
+
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: CLIENT -> SERVER: [credentials hidden]
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+
+[06-Aug-2025 23:43:18 America/Mexico_City] PHPMailer: CLIENT -> SERVER: [credentials hidden]
+[06-Aug-2025 23:43:20 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 535 Incorrect authentication data
+
+[06-Aug-2025 23:43:20 America/Mexico_City] PHPMailer: SMTP ERROR: Password command failed: 535 Incorrect authentication data
+
+[06-Aug-2025 23:43:20 America/Mexico_City] PHPMailer: SMTP Error: Could not authenticate.
+[06-Aug-2025 23:43:20 America/Mexico_City] PHPMailer: CLIENT -> SERVER: QUIT
+
+[06-Aug-2025 23:43:20 America/Mexico_City] PHPMailer: SERVER -> CLIENT: 221 p3plzcpnl489472.prod.phx3.secureserver.net closing connection
+
+[06-Aug-2025 23:43:20 America/Mexico_City] PHPMailer: SMTP Error: Could not authenticate.
+[06-Aug-2025 23:43:20 America/Mexico_City] Error PHPMailer: SMTP Error: Could not authenticate. | SMTP Error: Could not authenticate.

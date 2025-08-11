@@ -1,0 +1,571 @@
+/**
+ * Hero Section - Mobile-First Responsive Optimization
+ * PETGAS - Mobile Responsive Optimization
+ * 
+ * This file implements responsive typography, spacing, and interactions
+ * for the hero section across all devices with performance optimizations.
+ */
+
+/* ===== HERO SECTION BASE STYLES ===== */
+
+.hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    
+    /* Base background with gradient overlay */
+    background: linear-gradient(135deg, 
+        rgba(10, 75, 42, 0.95) 0%, 
+        rgba(17, 145, 75, 0.9) 50%,
+        rgba(26, 188, 156, 0.85) 100%
+    );
+    
+    /* Mobile-first padding */
+    padding: var(--spacing-2xl) var(--spacing-md);
+    
+    /* Performance optimizations */
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* ===== RESPONSIVE BACKGROUND IMAGE SYSTEM ===== */
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    
+    /* Default mobile background (smaller, optimized image) */
+    background: url('../img/03/fondo-web_2.jpg') center/cover no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+    /* Performance optimizations */
+    will-change: opacity;
+    transform: translateZ(0);
+}
+
+/* Show background after image loads */
+.hero.bg-loaded::before {
+    opacity: 1;
+}
+
+/* Responsive background images for different screen sizes */
+@media screen and (min-width: 48em) {
+    .hero::before {
+        /* Tablet and up - higher quality image */
+        background-image: url('../img/03/fondo-web_2.jpg');
+    }
+}
+
+@media screen and (min-width: 75em) {
+    .hero::before {
+        /* Desktop - full quality image */
+        background-image: url('../img/03/fondo-web_2.jpg');
+    }
+}
+
+/* High DPI displays */
+@media screen and (min-resolution: 2dppx) {
+    .hero::before {
+        /* Retina displays - high quality image */
+        background-image: url('../img/03/fondo-web_2.jpg');
+    }
+}
+
+/* Subtle parallax effect for non-mobile devices */
+@media (min-width: 48em) and (hover: hover) {
+    .hero {
+        background-attachment: fixed;
+    }
+}
+
+/* Disable parallax on mobile for performance */
+@media (max-width: 47.99em), (hover: none) {
+    .hero {
+        background-attachment: scroll;
+    }
+}
+
+/* ===== HERO CONTENT CONTAINER ===== */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+    width: 100%;
+    
+    /* Animation setup */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: heroFadeIn 1s ease-out 0.3s forwards;
+}
+
+@keyframes heroFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== RESPONSIVE TYPOGRAPHY SYSTEM ===== */
+
+/* Welcome Message */
+.welcome-message {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+    
+    /* Fluid typography */
+    font-size: clamp(0.875rem, 2vw, 1.125rem);
+    
+    /* Text shadow for better readability */
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    
+    /* Animation */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 0.8s ease-out 0.1s forwards;
+}
+
+/* Main Heading - Energetic and Scalable */
+.energetic-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    
+    /* Fluid typography using clamp() for perfect scaling */
+    font-size: clamp(1.75rem, 5.5vw, 4.5rem);
+    
+    /* Enhanced text effects */
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.4),
+        0 4px 8px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.02em;
+    
+    /* Animation */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideInUp 1s ease-out 0.2s forwards;
+    
+    /* Performance optimization */
+    will-change: transform;
+}
+
+/* Hero Subtitle */
+.hero-subtitle {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.95);
+    line-height: 1.6;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+    
+    /* Fluid typography */
+    font-size: clamp(1rem, 2.8vw, 1.5rem);
+    
+    /* Text shadow for readability */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    
+    /* Animation */
+    opacity: 0;
+    transform: translateY(25px);
+    animation: slideInUp 1s ease-out 0.4s forwards;
+}
+
+/* ===== HERO BUTTON - TOUCH OPTIMIZED ===== */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    
+    /* Touch-optimized sizing */
+    min-height: var(--touch-target-min); /* 44px minimum */
+    padding: clamp(12px, 3vw, 18px) clamp(24px, 6vw, 40px);
+    
+    /* Fluid typography */
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    
+    /* Enhanced visual design */
+    background: linear-gradient(135deg, #11914b 0%, #0d7a3d 100%);
+    color: #ffffff;
+    box-shadow: 
+        0 4px 15px rgba(17, 145, 75, 0.4),
+        0 2px 4px rgba(0, 0, 0, 0.1);
+    
+    /* Smooth transitions */
+    transition: all var(--transition-smooth);
+    
+    /* Animation */
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideInUp 1s ease-out 0.6s forwards;
+    
+    /* Performance optimization */
+    will-change: transform, box-shadow;
+    
+    /* Remove tap highlight on mobile */
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Button hover effects (desktop only) */
+@media (hover: hover) {
+    .hero-button:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 
+            0 8px 25px rgba(17, 145, 75, 0.5),
+            0 4px 8px rgba(0, 0, 0, 0.15);
+        background: linear-gradient(135deg, #13a555 0%, #0f8a45 100%);
+    }
+}
+
+/* Button active/touch feedback */
+.hero-button:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 
+        0 2px 8px rgba(17, 145, 75, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.1);
+    transition: all 0.1s ease;
+}
+
+/* Button focus styles for accessibility */
+.hero-button:focus {
+    outline: none;
+    box-shadow: 
+        0 4px 15px rgba(17, 145, 75, 0.4),
+        0 0 0 3px rgba(17, 145, 75, 0.3);
+}
+
+/* ===== RESPONSIVE SPACING SYSTEM ===== */
+
+/* iPhone SE (320px+) */
+@media screen and (min-width: 20em) {
+    .hero {
+        padding: var(--spacing-xl) var(--spacing-md);
+        min-height: 90vh;
+    }
+    
+    .hero-button {
+        min-height: 44px;
+        padding: 12px 24px;
+    }
+}
+
+/* iPhone 12/13/14 (390px+) */
+@media screen and (min-width: 24.375em) {
+    .hero {
+        padding: var(--spacing-2xl) var(--spacing-lg);
+        min-height: 95vh;
+    }
+    
+    .hero-button {
+        min-height: 46px;
+        padding: 14px 28px;
+    }
+}
+
+/* iPhone 12/13/14 Plus (428px+) */
+@media screen and (min-width: 26.75em) {
+    .hero {
+        padding: var(--spacing-2xl) var(--spacing-xl);
+        min-height: 100vh;
+    }
+    
+    .hero-button {
+        min-height: 48px;
+        padding: 16px 32px;
+    }
+}
+
+/* iPad Mini and up (768px+) */
+@media screen and (min-width: 48em) {
+    .hero {
+        padding: var(--spacing-3xl) var(--spacing-2xl);
+        min-height: 100vh;
+    }
+    
+    .hero-button {
+        min-height: 50px;
+        padding: 18px 36px;
+    }
+}
+
+/* iPad and up (820px+) */
+@media screen and (min-width: 51.25em) {
+    .hero {
+        padding: var(--spacing-3xl) var(--spacing-2xl);
+    }
+    
+    .hero-button {
+        min-height: 52px;
+        padding: 20px 40px;
+    }
+}
+
+/* iPad Pro and up (1024px+) */
+@media screen and (min-width: 64em) {
+    .hero {
+        padding: var(--spacing-3xl) var(--spacing-2xl);
+    }
+    
+    .hero-button {
+        min-height: 54px;
+        padding: 22px 44px;
+    }
+}
+
+/* Desktop and up (1200px+) */
+@media screen and (min-width: 75em) {
+    .hero {
+        padding: var(--spacing-3xl) var(--spacing-2xl);
+    }
+    
+    .hero-button {
+        min-height: 56px;
+        padding: 24px 48px;
+    }
+}
+
+/* ===== LOGO 3D CONTAINER RESPONSIVE ===== */
+
+.logo-3d-container {
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    
+    /* Animation */
+    opacity: 0;
+    transform: scale(0.8) translateY(20px);
+    animation: logoAppear 1.2s ease-out forwards;
+}
+
+@keyframes logoAppear {
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.logo-3d-wrapper {
+    position: relative;
+    display: inline-block;
+    
+    /* Responsive sizing */
+    width: clamp(80px, 15vw, 150px);
+    height: clamp(80px, 15vw, 150px);
+}
+
+.logo-3d-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+/* ===== ANIMATION KEYFRAMES ===== */
+
+@keyframes slideInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ===== ACCESSIBILITY AND PERFORMANCE ===== */
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero-content,
+    .welcome-message,
+    .energetic-heading,
+    .hero-subtitle,
+    .hero-button,
+    .logo-3d-container {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+    
+    .hero-button:hover {
+        transform: none;
+    }
+    
+    .hero-button:active {
+        transform: scale(0.98);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .hero {
+        background: #000;
+    }
+    
+    .energetic-heading,
+    .hero-subtitle,
+    .welcome-message {
+        color: #fff;
+        text-shadow: none;
+    }
+    
+    .hero-button {
+        background: #fff;
+        color: #000;
+        border: 2px solid #000;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .hero {
+        background: linear-gradient(135deg, 
+            rgba(5, 35, 20, 0.98) 0%, 
+            rgba(8, 70, 35, 0.95) 50%,
+            rgba(13, 90, 75, 0.9) 100%
+        ), url('../img/03/fondo-web_2.jpg') center/cover no-repeat;
+    }
+}
+
+/* ===== LOADING STATES AND PERFORMANCE ===== */
+
+/* Loading state styles */
+.hero.bg-loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(10, 75, 42, 0.98) 0%, 
+        rgba(17, 145, 75, 0.95) 50%,
+        rgba(26, 188, 156, 0.9) 100%
+    );
+    z-index: -2;
+    
+    /* Subtle loading animation */
+    animation: heroLoading 2s ease-in-out infinite;
+}
+
+@keyframes heroLoading {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.95; }
+}
+
+/* Error state - fallback when image fails to load */
+.hero.bg-error {
+    background: linear-gradient(135deg, 
+        rgba(10, 75, 42, 1) 0%, 
+        rgba(17, 145, 75, 0.98) 50%,
+        rgba(26, 188, 156, 0.95) 100%
+    );
+}
+
+/* Slow connection optimizations */
+.hero.slow-connection {
+    /* Reduce animations for slow connections */
+    animation: none;
+}
+
+.hero.slow-connection .hero-content {
+    animation-duration: 0.5s;
+}
+
+.hero.slow-connection .welcome-message,
+.hero.slow-connection .energetic-heading,
+.hero.slow-connection .hero-subtitle,
+.hero.slow-connection .hero-button,
+.hero.slow-connection .logo-3d-container {
+    animation-duration: 0.3s;
+}
+
+/* ===== CRITICAL RESOURCE HINTS ===== */
+
+/* Preload critical images */
+.hero-image-preload {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -999;
+}
+
+/* ===== PERFORMANCE OPTIMIZATIONS ===== */
+
+/* GPU acceleration for smooth animations */
+.hero,
+.hero::before,
+.hero-content,
+.energetic-heading,
+.hero-button {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* Optimize repaints */
+.hero-button:hover,
+.hero-button:active {
+    will-change: transform, box-shadow;
+}
+
+/* Contain layout shifts */
+.hero {
+    contain: layout style paint;
+}
+
+/* ===== PRINT STYLES ===== */
+
+@media print {
+    .hero {
+        background: none;
+        color: #000;
+        min-height: auto;
+        padding: 2rem 1rem;
+    }
+    
+    .energetic-heading,
+    .hero-subtitle,
+    .welcome-message {
+        color: #000;
+        text-shadow: none;
+    }
+    
+    .hero-button {
+        display: none;
+    }
+    
+    .logo-3d-container {
+        display: none;
+    }
+}

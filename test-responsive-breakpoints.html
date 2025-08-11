@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Mobile-First Responsive Breakpoint System</title>
+    
+    <!-- Import the responsive breakpoint system -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <style>
+        /* Test-specific styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .test-header {
+            background: linear-gradient(135deg, #11914b, #0d7a3d);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .test-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: var(--font-size-fluid-3xl);
+        }
+        
+        .test-header p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: var(--font-size-fluid-base);
+        }
+        
+        .test-section {
+            padding: var(--spacing-xl);
+            border-bottom: 1px solid #eee;
+        }
+        
+        .test-section:last-child {
+            border-bottom: none;
+        }
+        
+        .test-section h2 {
+            color: #333;
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-size-fluid-xl);
+        }
+        
+        /* Device Info Display */
+        .device-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .device-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+        }
+        
+        .info-item {
+            background: white;
+            padding: var(--spacing-md);
+            border-radius: 6px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-value {
+            font-size: var(--font-size-lg);
+            color: #333;
+            margin-top: 4px;
+        }
+        
+        /* Breakpoint Visualization */
+        .breakpoint-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .breakpoint-item {
+            background: #f8f9fa;
+            padding: var(--spacing-md);
+            border-radius: 6px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .breakpoint-item.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+        
+        .breakpoint-name {
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+        }
+        
+        .breakpoint-size {
+            font-size: var(--font-size-xs);
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        
+        /* Responsive Grid Test */
+        .responsive-grid-test {
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        .test-grid {
+            display: grid;
+            gap: var(--spacing-md);
+            grid-template-columns: repeat(var(--grid-columns-mobile), 1fr);
+        }
+        
+        @media screen and (min-width: var(--breakpoint-lg)) {
+            .test-grid {
+                grid-template-columns: repeat(var(--grid-columns-tablet-portrait), 1fr);
+            }
+        }
+        
+        @media screen and (min-width: var(--breakpoint-xl)) and (orientation: landscape) {
+            .test-grid {
+                grid-template-columns: repeat(var(--grid-columns-tablet-landscape), 1fr);
+            }
+        }
+        
+        @media screen and (min-width: var(--breakpoint-3xl)) {
+            .test-grid {
+                grid-template-columns: repeat(var(--grid-columns-desktop), 1fr);
+            }
+        }
+        
+        .grid-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-lg);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        /* Touch Target Test */
+        .touch-test {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .touch-button {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .touch-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .touch-button:active {
+            transform: scale(0.95);
+        }
+        
+        .touch-min {
+            width: var(--touch-target-min);
+            height: var(--touch-target-min);
+        }
+        
+        .touch-comfortable {
+            width: var(--touch-target-comfortable);
+            height: var(--touch-target-comfortable);
+        }
+        
+        .touch-large {
+            width: var(--touch-target-large);
+            height: var(--touch-target-large);
+        }
+        
+        /* Typography Test */
+        .typography-test {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .text-sample {
+            margin-bottom: var(--spacing-md);
+            padding: var(--spacing-md);
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+        
+        .text-xs { font-size: var(--font-size-xs); }
+        .text-sm { font-size: var(--font-size-sm); }
+        .text-base { font-size: var(--font-size-base); }
+        .text-lg { font-size: var(--font-size-lg); }
+        .text-xl { font-size: var(--font-size-xl); }
+        .text-2xl { font-size: var(--font-size-2xl); }
+        .text-3xl { font-size: var(--font-size-3xl); }
+        
+        .text-fluid-sm { font-size: var(--font-size-fluid-sm); }
+        .text-fluid-base { font-size: var(--font-size-fluid-base); }
+        .text-fluid-lg { font-size: var(--font-size-fluid-lg); }
+        .text-fluid-xl { font-size: var(--font-size-fluid-xl); }
+        .text-fluid-2xl { font-size: var(--font-size-fluid-2xl); }
+        .text-fluid-3xl { font-size: var(--font-size-fluid-3xl); }
+        
+        /* Component Height Test */
+        .component-heights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .component-demo {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+        
+        .demo-header {
+            background: var(--primary-color);
+            color: white;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+        }
+        
+        .demo-slider {
+            background: linear-gradient(135deg, #0a4b2a, #1a8a5c);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+        }
+        
+        .demo-back-to-top {
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+        }
+        
+        /* Mobile-specific heights */
+        .demo-header {
+            height: var(--header-height-mobile);
+        }
+        
+        .demo-slider {
+            height: var(--slider-height-mobile);
+        }
+        
+        .demo-back-to-top {
+            width: var(--back-to-top-size-mobile);
+            height: var(--back-to-top-size-mobile);
+        }
+        
+        /* Responsive component heights */
+        @media screen and (min-width: var(--breakpoint-sm)) {
+            .demo-header {
+                height: var(--header-height-mobile-lg);
+            }
+            
+            .demo-slider {
+                height: var(--slider-height-mobile-lg);
+            }
+        }
+        
+        @media screen and (min-width: var(--breakpoint-lg)) {
+            .demo-header {
+                height: var(--header-height-tablet);
+            }
+            
+            .demo-slider {
+                height: var(--slider-height-tablet);
+            }
+            
+            .demo-back-to-top {
+                width: var(--back-to-top-size-tablet);
+                height: var(--back-to-top-size-tablet);
+            }
+        }
+        
+        @media screen and (min-width: var(--breakpoint-2xl)) {
+            .demo-header {
+                height: var(--header-height-desktop);
+            }
+            
+            .demo-slider {
+                height: var(--slider-height-desktop);
+            }
+            
+            .demo-back-to-top {
+                width: var(--back-to-top-size-desktop);
+                height: var(--back-to-top-size-desktop);
+            }
+        }
+        
+        /* Status indicators */
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .status-success { background: #28a745; }
+        .status-warning { background: #ffc107; }
+        .status-error { background: #dc3545; }
+        
+        /* Real-time updates */
+        .live-update {
+            background: #e3f2fd;
+            border: 1px solid #2196f3;
+            border-radius: 6px;
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .update-time {
+            font-size: var(--font-size-xs);
+            color: #666;
+            text-align: right;
+            margin-top: var(--spacing-sm);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>Mobile-First Responsive Breakpoint System</h1>
+            <p>Comprehensive testing for PETGAS mobile responsive optimization</p>
+        </div>
+        
+        <!-- Device Detection Section -->
+        <div class="test-section">
+            <h2>Device Detection & Current State</h2>
+            <div class="live-update">
+                <div class="device-info">
+                    <div class="device-info-grid" id="deviceInfo">
+                        <!-- Device info will be populated by JavaScript -->
+                    </div>
+                </div>
+                <div class="update-time" id="updateTime"></div>
+            </div>
+        </div>
+        
+        <!-- Breakpoint Visualization -->
+        <div class="test-section">
+            <h2>Breakpoint Visualization</h2>
+            <div class="breakpoint-visual" id="breakpointVisual">
+                <div class="breakpoint-item" data-breakpoint="xs">
+                    <div class="breakpoint-name">XS</div>
+                    <div class="breakpoint-size">320px+</div>
+                    <div class="breakpoint-size">iPhone SE</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="sm">
+                    <div class="breakpoint-name">SM</div>
+                    <div class="breakpoint-size">390px+</div>
+                    <div class="breakpoint-size">iPhone 12+</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="md">
+                    <div class="breakpoint-name">MD</div>
+                    <div class="breakpoint-size">428px+</div>
+                    <div class="breakpoint-size">iPhone Plus</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="lg">
+                    <div class="breakpoint-name">LG</div>
+                    <div class="breakpoint-size">768px+</div>
+                    <div class="breakpoint-size">iPad Mini</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="xl">
+                    <div class="breakpoint-name">XL</div>
+                    <div class="breakpoint-size">820px+</div>
+                    <div class="breakpoint-size">iPad</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="2xl">
+                    <div class="breakpoint-name">2XL</div>
+                    <div class="breakpoint-size">1024px+</div>
+                    <div class="breakpoint-size">iPad Pro</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="3xl">
+                    <div class="breakpoint-name">3XL</div>
+                    <div class="breakpoint-size">1200px+</div>
+                    <div class="breakpoint-size">Desktop</div>
+                </div>
+                <div class="breakpoint-item" data-breakpoint="4xl">
+                    <div class="breakpoint-name">4XL</div>
+                    <div class="breakpoint-size">1440px+</div>
+                    <div class="breakpoint-size">Large Desktop</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Responsive Grid Test -->
+        <div class="test-section">
+            <h2>Responsive Grid System Test</h2>
+            <p>Grid adapts based on breakpoints: 1 column (mobile) → 2 columns (tablet portrait) → 3 columns (tablet landscape) → 4 columns (desktop)</p>
+            <div class="responsive-grid-test">
+                <div class="test-grid">
+                    <div class="grid-item">Item 1</div>
+                    <div class="grid-item">Item 2</div>
+                    <div class="grid-item">Item 3</div>
+                    <div class="grid-item">Item 4</div>
+                    <div class="grid-item">Item 5</div>
+                    <div class="grid-item">Item 6</div>
+                    <div class="grid-item">Item 7</div>
+                    <div class="grid-item">Item 8</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Touch Target Test -->
+        <div class="test-section">
+            <h2>Touch Target Size Test</h2>
+            <p>Testing different touch target sizes for optimal mobile interaction:</p>
+            <div class="touch-test">
+                <button class="touch-button touch-min" title="Minimum (44px)">44px</button>
+                <button class="touch-button touch-comfortable" title="Comfortable (48px)">48px</button>
+                <button class="touch-button touch-large" title="Large (56px)">56px</button>
+            </div>
+        </div>
+        
+        <!-- Typography Test -->
+        <div class="test-section">
+            <h2>Responsive Typography Test</h2>
+            <div class="typography-test">
+                <h3>Fixed Sizes</h3>
+                <div class="text-sample text-xs">Extra Small Text (0.75rem)</div>
+                <div class="text-sample text-sm">Small Text (0.875rem)</div>
+                <div class="text-sample text-base">Base Text (1rem)</div>
+                <div class="text-sample text-lg">Large Text (1.125rem)</div>
+                <div class="text-sample text-xl">Extra Large Text (1.25rem)</div>
+                <div class="text-sample text-2xl">2X Large Text (1.5rem)</div>
+                <div class="text-sample text-3xl">3X Large Text (1.875rem)</div>
+                
+                <h3>Fluid Sizes (Responsive)</h3>
+                <div class="text-sample text-fluid-sm">Fluid Small Text</div>
+                <div class="text-sample text-fluid-base">Fluid Base Text</div>
+                <div class="text-sample text-fluid-lg">Fluid Large Text</div>
+                <div class="text-sample text-fluid-xl">Fluid Extra Large Text</div>
+                <div class="text-sample text-fluid-2xl">Fluid 2X Large Text</div>
+                <div class="text-sample text-fluid-3xl">Fluid 3X Large Text</div>
+            </div>
+        </div>
+        
+        <!-- Component Heights Test -->
+        <div class="test-section">
+            <h2>Component Heights Test</h2>
+            <p>Component heights adapt based on device type:</p>
+            <div class="component-heights">
+                <div class="component-demo">
+                    <div class="demo-header">Header</div>
+                    <small>Responsive height based on device</small>
+                </div>
+                <div class="component-demo">
+                    <div class="demo-slider">Slider</div>
+                    <small>Optimized for each screen size</small>
+                </div>
+                <div class="component-demo">
+                    <div class="demo-back-to-top">↑</div>
+                    <small>Back-to-top button</small>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Results -->
+        <div class="test-section">
+            <h2>Test Results</h2>
+            <div id="testResults">
+                <!-- Test results will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load device detection script -->
+    <script src="js/device-detection.js"></script>
+    
+    <!-- Load validation script -->
+    <script src="validate-breakpoint-system.js"></script>
+    
+    <script>
+        // Test functionality
+        class ResponsiveBreakpointTest {
+            constructor() {
+                this.updateInterval = null;
+                this.testResults = [];
+                
+                this.init();
+            }
+            
+            init() {
+                // Wait for device detection to be ready
+                document.addEventListener('deviceDetectionReady', () => {
+                    this.startTesting();
+                });
+                
+                // If already loaded, start immediately
+                if (window.DeviceDetection) {
+                    this.startTesting();
+                }
+                
+                // Listen for responsive state changes
+                document.addEventListener('responsiveStateChange', (event) => {
+                    this.updateDisplay();
+                    this.runTests();
+                });
+                
+                // Listen for resize events
+                window.addEventListener('resize', () => {
+                    this.updateDisplay();
+                }, { passive: true });
+            }
+            
+            startTesting() {
+                console.log('[Test] Starting responsive breakpoint testing...');
+                
+                this.updateDisplay();
+                this.runTests();
+                
+                // Update display every second
+                this.updateInterval = setInterval(() => {
+                    this.updateDisplay();
+                }, 1000);
+            }
+            
+            updateDisplay() {
+                this.updateDeviceInfo();
+                this.updateBreakpointVisual();
+                this.updateTimestamp();
+            }
+            
+            updateDeviceInfo() {
+                const deviceInfo = document.getElementById('deviceInfo');
+                if (!deviceInfo || !window.DeviceDetection) return;
+                
+                const device = window.DeviceDetection;
+                const info = device.getDeviceInfo();
+                
+                const infoItems = [
+                    { label: 'Device Type', value: this.getDeviceTypeString(info) },
+                    { label: 'Screen Size', value: `${info.screenSize.width}×${info.screenSize.height}` },
+                    { label: 'Viewport Size', value: `${info.viewportSize.width}×${info.viewportSize.height}` },
+                    { label: 'Current Breakpoint', value: info.currentBreakpoint.toUpperCase() },
+                    { label: 'Orientation', value: info.orientation },
+                    { label: 'Device Pixel Ratio', value: info.screenDensity },
+                    { label: 'Touch Support', value: info.hasTouch ? 'Yes' : 'No' },
+                    { label: 'Hover Support', value: info.hasHover ? 'Yes' : 'No' },
+                    { label: 'Reduced Motion', value: info.prefersReducedMotion ? 'Yes' : 'No' },
+                    { label: 'High Contrast', value: info.prefersHighContrast ? 'Yes' : 'No' },
+                    { label: 'Dark Mode', value: info.prefersDarkMode ? 'Yes' : 'No' },
+                    { label: 'User Agent', value: info.userAgent.substring(0, 50) + '...' }
+                ];
+                
+                deviceInfo.innerHTML = infoItems.map(item => `
+                    <div class="info-item">
+                        <div class="info-label">${item.label}</div>
+                        <div class="info-value">${item.value}</div>
+                    </div>
+                `).join('');
+            }
+            
+            getDeviceTypeString(info) {
+                const types = [];
+                if (info.isIPhone) types.push('iPhone');
+                if (info.isIPad) types.push('iPad');
+                if (info.isAndroid) types.push('Android');
+                if (info.isMobile) types.push('Mobile');
+                if (info.isTablet) types.push('Tablet');
+                if (info.isDesktop) types.push('Desktop');
+                
+                return types.length > 0 ? types.join(', ') : 'Unknown';
+            }
+            
+            updateBreakpointVisual() {
+                const breakpointItems = document.querySelectorAll('.breakpoint-item');
+                if (!window.DeviceDetection) return;
+                
+                const currentBreakpoint = window.DeviceDetection.getCurrentBreakpoint();
+                
+                breakpointItems.forEach(item => {
+                    const breakpoint = item.dataset.breakpoint;
+                    const isActive = window.DeviceDetection.matchesBreakpoint(breakpoint);
+                    const isCurrent = breakpoint === currentBreakpoint;
+                    
+                    item.classList.toggle('active', isCurrent);
+                    
+                    if (isActive && !isCurrent) {
+                        item.style.background = '#e8f5e8';
+                        item.style.borderColor = '#4caf50';
+                    } else if (!isActive && !isCurrent) {
+                        item.style.background = '#f8f9fa';
+                        item.style.borderColor = 'transparent';
+                    }
+                });
+            }
+            
+            updateTimestamp() {
+                const updateTime = document.getElementById('updateTime');
+                if (updateTime) {
+                    updateTime.textContent = `Last updated: ${new Date().toLocaleTimeString()}`;
+                }
+            }
+            
+            runTests() {
+                console.log('[Test] Running responsive breakpoint tests...');
+                
+                this.testResults = [];
+                
+                // Test 1: Breakpoint detection accuracy
+                this.testBreakpointDetection();
+                
+                // Test 2: Device type detection
+                this.testDeviceTypeDetection();
+                
+                // Test 3: Touch capability detection
+                this.testTouchCapabilities();
+                
+                // Test 4: Responsive values
+                this.testResponsiveValues();
+                
+                // Test 5: CSS custom properties
+                this.testCSSCustomProperties();
+                
+                this.displayTestResults();
+            }
+            
+            testBreakpointDetection() {
+                if (!window.DeviceDetection) {
+                    this.addTestResult('Breakpoint Detection', 'error', 'DeviceDetection not available');
+                    return;
+                }
+                
+                const device = window.DeviceDetection;
+                const currentBreakpoint = device.getCurrentBreakpoint();
+                const viewportWidth = window.innerWidth;
+                
+                let expectedBreakpoint;
+                if (viewportWidth < 320) expectedBreakpoint = 'xs';
+                else if (viewportWidth < 390) expectedBreakpoint = 'sm';
+                else if (viewportWidth < 428) expectedBreakpoint = 'md';
+                else if (viewportWidth < 768) expectedBreakpoint = 'lg';
+                else if (viewportWidth < 820) expectedBreakpoint = 'xl';
+                else if (viewportWidth < 1024) expectedBreakpoint = '2xl';
+                else if (viewportWidth < 1200) expectedBreakpoint = '3xl';
+                else expectedBreakpoint = '4xl';
+                
+                const isCorrect = currentBreakpoint === expectedBreakpoint;
+                this.addTestResult(
+                    'Breakpoint Detection',
+                    isCorrect ? 'success' : 'error',
+                    `Current: ${currentBreakpoint}, Expected: ${expectedBreakpoint} (${viewportWidth}px)`
+                );
+            }
+            
+            testDeviceTypeDetection() {
+                if (!window.DeviceDetection) {
+                    this.addTestResult('Device Type Detection', 'error', 'DeviceDetection not available');
+                    return;
+                }
+                
+                const device = window.DeviceDetection;
+                const userAgent = navigator.userAgent;
+                
+                // Test iOS detection
+                const isIOSUA = /iPad|iPhone|iPod/.test(userAgent);
+                const isIOSDetected = device.isIOS();
+                const iosCorrect = isIOSUA === isIOSDetected;
+                
+                this.addTestResult(
+                    'iOS Detection',
+                    iosCorrect ? 'success' : 'warning',
+                    `UA: ${isIOSUA}, Detected: ${isIOSDetected}`
+                );
+                
+                // Test mobile detection
+                const isMobileDetected = device.isMobile();
+                const viewportWidth = window.innerWidth;
+                const expectedMobile = viewportWidth < 768;
+                const mobileCorrect = isMobileDetected === expectedMobile;
+                
+                this.addTestResult(
+                    'Mobile Detection',
+                    mobileCorrect ? 'success' : 'warning',
+                    `Detected: ${isMobileDetected}, Expected: ${expectedMobile}`
+                );
+            }
+            
+            testTouchCapabilities() {
+                if (!window.DeviceDetection) {
+                    this.addTestResult('Touch Capabilities', 'error', 'DeviceDetection not available');
+                    return;
+                }
+                
+                const device = window.DeviceDetection;
+                const hasTouch = device.hasTouch();
+                const hasHover = device.hasHover();
+                
+                // Touch and hover should generally be mutually exclusive
+                const touchHoverLogic = !(hasTouch && hasHover) || (!hasTouch && hasHover);
+                
+                this.addTestResult(
+                    'Touch/Hover Logic',
+                    touchHoverLogic ? 'success' : 'warning',
+                    `Touch: ${hasTouch}, Hover: ${hasHover}`
+                );
+            }
+            
+            testResponsiveValues() {
+                // Test CSS custom properties are available
+                const rootStyles = getComputedStyle(document.documentElement);
+                
+                const breakpointXS = rootStyles.getPropertyValue('--breakpoint-xs').trim();
+                const breakpointSM = rootStyles.getPropertyValue('--breakpoint-sm').trim();
+                const breakpointLG = rootStyles.getPropertyValue('--breakpoint-lg').trim();
+                
+                const hasBreakpoints = breakpointXS && breakpointSM && breakpointLG;
+                
+                this.addTestResult(
+                    'CSS Custom Properties',
+                    hasBreakpoints ? 'success' : 'error',
+                    `XS: ${breakpointXS}, SM: ${breakpointSM}, LG: ${breakpointLG}`
+                );
+                
+                // Test responsive spacing
+                const spacingMD = rootStyles.getPropertyValue('--spacing-md').trim();
+                const spacingLG = rootStyles.getPropertyValue('--spacing-lg').trim();
+                
+                const hasSpacing = spacingMD && spacingLG;
+                
+                this.addTestResult(
+                    'Responsive Spacing',
+                    hasSpacing ? 'success' : 'error',
+                    `MD: ${spacingMD}, LG: ${spacingLG}`
+                );
+            }
+            
+            testCSSCustomProperties() {
+                const rootStyles = getComputedStyle(document.documentElement);
+                
+                const requiredProperties = [
+                    '--header-height-mobile',
+                    '--header-height-desktop',
+                    '--touch-target-min',
+                    '--slider-height-mobile',
+                    '--slider-height-desktop',
+                    '--back-to-top-size-mobile',
+                    '--back-to-top-size-desktop'
+                ];
+                
+                const missingProperties = requiredProperties.filter(prop => 
+                    !rootStyles.getPropertyValue(prop).trim()
+                );
+                
+                this.addTestResult(
+                    'Required CSS Properties',
+                    missingProperties.length === 0 ? 'success' : 'error',
+                    missingProperties.length === 0 ? 
+                        'All required properties found' : 
+                        `Missing: ${missingProperties.join(', ')}`
+                );
+            }
+            
+            addTestResult(name, status, message) {
+                this.testResults.push({ name, status, message });
+            }
+            
+            displayTestResults() {
+                const resultsContainer = document.getElementById('testResults');
+                if (!resultsContainer) return;
+                
+                const successCount = this.testResults.filter(r => r.status === 'success').length;
+                const warningCount = this.testResults.filter(r => r.status === 'warning').length;
+                const errorCount = this.testResults.filter(r => r.status === 'error').length;
+                
+                const summary = `
+                    <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+                        <strong>Test Summary:</strong> 
+                        <span class="status-indicator status-success"></span>${successCount} Passed
+                        <span class="status-indicator status-warning"></span>${warningCount} Warnings
+                        <span class="status-indicator status-error"></span>${errorCount} Failed
+                    </div>
+                `;
+                
+                const results = this.testResults.map(result => `
+                    <div style="margin-bottom: 0.5rem; padding: 0.75rem; background: white; border-radius: 4px; border-left: 4px solid ${this.getStatusColor(result.status)};">
+                        <div style="font-weight: 600; margin-bottom: 0.25rem;">
+                            <span class="status-indicator status-${result.status}"></span>
+                            ${result.name}
+                        </div>
+                        <div style="font-size: 0.875rem; color: #666;">
+                            ${result.message}
+                        </div>
+                    </div>
+                `).join('');
+                
+                resultsContainer.innerHTML = summary + results;
+            }
+            
+            getStatusColor(status) {
+                switch (status) {
+                    case 'success': return '#28a745';
+                    case 'warning': return '#ffc107';
+                    case 'error': return '#dc3545';
+                    default: return '#6c757d';
+                }
+            }
+            
+            destroy() {
+                if (this.updateInterval) {
+                    clearInterval(this.updateInterval);
+                }
+            }
+        }
+        
+        // Initialize test when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            window.responsiveTest = new ResponsiveBreakpointTest();
+        });
+        
+        // Add touch feedback for touch buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const touchButtons = document.querySelectorAll('.touch-button');
+            
+            touchButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const rect = button.getBoundingClientRect();
+                    const size = Math.max(rect.width, rect.height);
+                    
+                    alert(`Touch target clicked!\nSize: ${size}px\nRecommended minimum: 44px\nThis button is ${size >= 44 ? 'GOOD' : 'TOO SMALL'} for touch interaction.`);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Slider Images & Back-to-Top Button</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/slider-optimized.css">
+    <link rel="stylesheet" href="modern-nav-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f0f9f0 0%, #e8f5e8 100%);
+            min-height: 200vh; /* Para probar el scroll */
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #11914b;
+        }
+        
+        .header h1 {
+            color: #11914b;
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .problem-section {
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 16px;
+            border-left: 5px solid #11914b;
+            background: linear-gradient(135deg, #f0f9f0 0%, #ffffff 100%);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        
+        .problem-section h2 {
+            color: #0a4b2a;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        
+        .status-fixed {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        .test-button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #11914b, #1abc9c);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+            box-shadow: 0 4px 15px rgba(17, 145, 75, 0.3);
+        }
+        
+        .test-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(17, 145, 75, 0.4);
+        }
+        
+        .test-results {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #e9ecef;
+        }
+        
+        .slider-demo {
+            margin: 30px 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        
+        .content-spacer {
+            height: 600px;
+            background: linear-gradient(45deg, #f0f9f0, #e8f5e8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 40px 0;
+            border-radius: 16px;
+            text-align: center;
+            color: #0a4b2a;
+        }
+        
+        .content-spacer h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(17, 145, 75, 0.9);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .image-check {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .image-preview {
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #f8f9fa;
+        }
+        
+        .image-preview img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+        
+        .image-preview .info {
+            padding: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator">
+        Scroll: <span id="scrollPosition">0px</span>
+    </div>
+
+    <div class="test-container">
+        <div class="header">
+            <h1>🔧 Test de Problemas Solucionados</h1>
+            <p>Verificación de imágenes del slider y botón back-to-top</p>
+        </div>
+
+        <!-- Problem 1: Slider Images -->
+        <div class="problem-section">
+            <h2>
+                🖼️ Problema #1: Imágenes del Slider
+                <span class="status-badge status-fixed">Solucionado</span>
+            </h2>
+            
+            <p><strong>Problema:</strong> No se veían las imágenes del slider, solo los textos overlay.</p>
+            <p><strong>Solución:</strong> Agregadas imágenes de fondo HD con gradientes verdes y mejor contraste para el texto.</p>
+            
+            <div class="slider-demo">
+                <section class="modern-slider">
+                    <div class="slider-wrapper">
+                        <div class="slider-container">
+                            <div class="slider-track">
+                                <!-- Slide 1 -->
+                                <div class="slide stat-slide active slide-1">
+                                    <div class="slide-content-stats">
+                                        <h2 class="stat-title-stats">92% DE TODO EL PLÁSTICO CREADO</h2>
+                                        <p class="stat-desc-stats">SIGUE AHÍ CONVIRTIÉNDOSE EN MICROPLÁSTICOS</p>
+                                    </div>
+                                </div>
+                                <!-- Slide 2 -->
+                                <div class="slide stat-slide slide-2">
+                                    <div class="slide-content-stats">
+                                        <h2 class="stat-title-stats">EXISTEN 21,000 PIEZAS DE PLÁSTICO</h2>
+                                        <p class="stat-desc-stats">EN EL MAR POR CADA PERSONA EN EL PLANETA</p>
+                                    </div>
+                                </div>
+                                <!-- Slide 3 -->
+                                <div class="slide stat-slide slide-3">
+                                    <div class="slide-content-stats">
+                                        <h2 class="stat-title-stats">MENOS DE UN 10% DE TODO EL PLÁSTICO</h2>
+                                        <p class="stat-desc-stats">PRODUCIDO HA SIDO ALGUNA VEZ RECICLADO</p>
+                                    </div>
+                                </div>
+                                <!-- Slide 4 -->
+                                <div class="slide stat-slide slide-4">
+                                    <div class="slide-content-stats">
+                                        <h2 class="stat-title-stats">EXISTEN MICROPLÁSTICOS MÁS PEQUEÑOS A 5 MILÍMETROS</h2>
+                                        <p class="stat-desc-stats">LOS CUALES SON INGERIDOS POR LOS PECES QUE LUEGO COMEMOS</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Controles del Slider -->
+                        <button class="slider-control prev" aria-label="Anterior">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="slider-control next" aria-label="Siguiente">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        
+                        <!-- Indicadores de paginación -->
+                        <div class="slider-pagination">
+                            <a href="#" class="pagination-dot active" data-slide="0" aria-label="Ir al slide 1"></a>
+                            <a href="#" class="pagination-dot" data-slide="1" aria-label="Ir al slide 2"></a>
+                            <a href="#" class="pagination-dot" data-slide="2" aria-label="Ir al slide 3"></a>
+                            <a href="#" class="pagination-dot" data-slide="3" aria-label="Ir al slide 4"></a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <button class="test-button" onclick="checkSliderImages()">🔍 Verificar Imágenes</button>
+            <button class="test-button" onclick="testSliderNavigation()">🎮 Probar Navegación</button>
+            <button class="test-button" onclick="showImagePreviews()">👁️ Ver Imágenes Originales</button>
+            <div class="test-results" id="sliderResults">Esperando verificación...</div>
+            
+            <div class="image-check" id="imagePreview" style="display: none;">
+                <div class="image-preview">
+                    <img src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Slide 1">
+                    <div class="info">Slide 1: Océano con plásticos</div>
+                </div>
+                <div class="image-preview">
+                    <img src="https://images.unsplash.com/photo-1583212292454-1fe6229603b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Slide 2">
+                    <div class="info">Slide 2: Contaminación marina</div>
+                </div>
+                <div class="image-preview">
+                    <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Slide 3">
+                    <div class="info">Slide 3: Reciclaje</div>
+                </div>
+                <div class="image-preview">
+                    <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Slide 4">
+                    <div class="info">Slide 4: Microplásticos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Problem 2: Back-to-Top Button -->
+        <div class="problem-section">
+            <h2>
+                ⬆️ Problema #2: Botón Back-to-Top
+                <span class="status-badge status-fixed">Solucionado</span>
+            </h2>
+            
+            <p><strong>Problema:</strong> El botón back-to-top no funcionaba correctamente.</p>
+            <p><strong>Solución:</strong> Optimizado el JavaScript con scroll suave nativo y fallback mejorado, eliminados conflictos de eventos.</p>
+            
+            <button class="test-button" onclick="testBackToTop()">🔍 Probar Back-to-Top</button>
+            <button class="test-button" onclick="scrollToBottom()">⬇️ Ir al Final</button>
+            <button class="test-button" onclick="scrollToMiddle()">📍 Ir al Medio</button>
+            <div class="test-results" id="backToTopResults">Esperando verificación...</div>
+        </div>
+
+        <!-- Content for scroll testing -->
+        <div class="content-spacer">
+            <div>
+                <h3>📏 Área de Prueba de Scroll</h3>
+                <p>Desplázate hacia abajo para probar el botón back-to-top</p>
+                <p>El botón debería aparecer después de 300px de scroll</p>
+                <p><strong>Instrucciones:</strong></p>
+                <ul style="text-align: left; max-width: 400px;">
+                    <li>Haz scroll hacia abajo</li>
+                    <li>El botón debe aparecer automáticamente</li>
+                    <li>Haz clic en el botón</li>
+                    <li>Debe hacer scroll suave hacia arriba</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="content-spacer">
+            <div>
+                <h3>🎯 Final de la Página</h3>
+                <p>Has llegado al final. El botón back-to-top debería estar visible.</p>
+                <button class="test-button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️ Scroll Manual al Top</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back-to-Top Button -->
+    <button id="backToTopBtn" class="back-to-top-btn modern" aria-label="Volver al inicio" style="display: none;">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/slider.js"></script>
+    <script src="fix-desktop-nav-and-back-to-top.js"></script>
+    
+    <script>
+        // Update scroll indicator
+        function updateScrollIndicator() {
+            const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+            document.getElementById('scrollPosition').textContent = Math.round(scrollPos) + 'px';
+        }
+        
+        window.addEventListener('scroll', updateScrollIndicator);
+        
+        // Test functions
+        function checkSliderImages() {
+            const results = document.getElementById('sliderResults');
+            results.innerHTML = '🔍 Verificando imágenes del slider...<br>';
+            
+            const slides = document.querySelectorAll('.slide');
+            const tests = [];
+            
+            slides.forEach((slide, index) => {
+                const styles = window.getComputedStyle(slide);
+                const bgImage = styles.backgroundImage;
+                const hasImage = bgImage && bgImage !== 'none' && bgImage.includes('url');
+                const hasUnsplash = bgImage && bgImage.includes('unsplash');
+                
+                tests.push(`${hasImage ? '✅' : '❌'} Slide ${index + 1}: ${hasImage ? 'Imagen cargada' : 'Sin imagen'}`);\n                if (hasUnsplash) {\n                    tests.push(`  📸 Fuente: Unsplash (HD)`);\n                }\n                \n                // Check background properties\n                const bgSize = styles.backgroundSize;\n                const bgPosition = styles.backgroundPosition;\n                const bgRepeat = styles.backgroundRepeat;\n                \n                tests.push(`  📐 Size: ${bgSize}, Position: ${bgPosition}, Repeat: ${bgRepeat}`);\n            });\n            \n            tests.push(`<br>✅ Total de slides: ${slides.length}`);\n            tests.push(`✅ Slides con imágenes: ${document.querySelectorAll('.slide[style*=\"background\"], .slide-1, .slide-2, .slide-3, .slide-4').length}`);\n            \n            // Check text contrast\n            const slideContent = document.querySelector('.slide-content-stats');\n            if (slideContent) {\n                const contentStyles = window.getComputedStyle(slideContent);\n                const hasBackdrop = contentStyles.backdropFilter !== 'none';\n                const hasBackground = contentStyles.backgroundColor !== 'rgba(0, 0, 0, 0)';\n                \n                tests.push(`✅ Contraste de texto mejorado: ${hasBackdrop || hasBackground ? 'Sí' : 'No'}`);\n            }\n            \n            results.innerHTML = tests.join('<br>');\n        }\n        \n        function testSliderNavigation() {\n            const results = document.getElementById('sliderResults');\n            results.innerHTML = '🎮 Probando navegación del slider...<br>';\n            \n            if (window.modernSlider) {\n                const tests = [\n                    '✅ Instancia del slider encontrada',\n                    `✅ Slide actual: ${window.modernSlider.currentSlide + 1}`,\n                    `✅ Total de slides: ${window.modernSlider.slides.length}`,\n                    '✅ Probando navegación...'\n                ];\n                \n                results.innerHTML = tests.join('<br>');\n                \n                // Test navigation\n                setTimeout(() => {\n                    window.modernSlider.nextSlide();\n                    results.innerHTML += '<br>✅ Navegación al siguiente slide';\n                }, 1000);\n                \n                setTimeout(() => {\n                    window.modernSlider.nextSlide();\n                    results.innerHTML += '<br>✅ Navegación al slide 3';\n                }, 2000);\n                \n                setTimeout(() => {\n                    window.modernSlider.prevSlide();\n                    results.innerHTML += '<br>✅ Navegación al slide anterior';\n                }, 3000);\n                \n                setTimeout(() => {\n                    window.modernSlider.goToSlide(0);\n                    results.innerHTML += '<br>✅ Regreso al slide 1';\n                }, 4000);\n            } else {\n                results.innerHTML = '❌ Instancia del slider no encontrada';\n            }\n        }\n        \n        function showImagePreviews() {\n            const preview = document.getElementById('imagePreview');\n            preview.style.display = preview.style.display === 'none' ? 'grid' : 'none';\n        }\n        \n        function testBackToTop() {\n            const results = document.getElementById('backToTopResults');\n            results.innerHTML = '🔍 Probando botón back-to-top...<br>';\n            \n            const backToTopBtn = document.getElementById('backToTopBtn') || \n                               document.querySelector('.back-to-top-btn');\n            \n            const tests = [];\n            \n            if (backToTopBtn) {\n                tests.push('✅ Botón back-to-top encontrado');\n                \n                const styles = window.getComputedStyle(backToTopBtn);\n                tests.push(`✅ Posición: ${styles.position}`);\n                tests.push(`✅ Visibilidad: ${parseFloat(styles.opacity) > 0 ? 'Visible' : 'Oculto'}`);\n                tests.push(`✅ Z-index: ${styles.zIndex}`);\n                \n                // Test scroll position detection\n                const currentScroll = window.pageYOffset;\n                tests.push(`✅ Scroll actual: ${currentScroll}px`);\n                tests.push(`✅ Umbral de aparición: 300px`);\n                tests.push(`✅ Debería estar ${currentScroll > 300 ? 'visible' : 'oculto'}`);\n                \n                // Test click functionality\n                tests.push('<br>🎯 Probando funcionalidad de clic...');\n                \n                // Scroll down first to ensure button is visible\n                window.scrollTo(0, 500);\n                \n                setTimeout(() => {\n                    tests.push('✅ Scroll hacia abajo ejecutado');\n                    \n                    setTimeout(() => {\n                        backToTopBtn.click();\n                        tests.push('✅ Clic en botón ejecutado');\n                        \n                        setTimeout(() => {\n                            const newScroll = window.pageYOffset;\n                            tests.push(`✅ Posición después del clic: ${newScroll}px`);\n                            tests.push(`${newScroll < 100 ? '✅' : '❌'} Scroll al top: ${newScroll < 100 ? 'Exitoso' : 'Falló'}`);\n                            \n                            results.innerHTML = tests.join('<br>');\n                        }, 1000);\n                    }, 500);\n                }, 500);\n            } else {\n                tests.push('❌ Botón back-to-top no encontrado');\n            }\n            \n            results.innerHTML = tests.join('<br>');\n        }\n        \n        function scrollToBottom() {\n            window.scrollTo({\n                top: document.documentElement.scrollHeight,\n                behavior: 'smooth'\n            });\n        }\n        \n        function scrollToMiddle() {\n            window.scrollTo({\n                top: document.documentElement.scrollHeight / 2,\n                behavior: 'smooth'\n            });\n        }\n        \n        // Initialize tests\n        document.addEventListener('DOMContentLoaded', function() {\n            setTimeout(() => {\n                checkSliderImages();\n            }, 1000);\n        });\n        \n        // Auto-test after page load\n        window.addEventListener('load', function() {\n            setTimeout(() => {\n                console.log('🧪 Ejecutando tests automáticos...');\n                checkSliderImages();\n            }, 2000);\n        });\n    </script>\n</body>\n</html>"

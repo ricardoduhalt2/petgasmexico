@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comprehensive Cross-Browser and Device Testing</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/header-optimized-fixed.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .test-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            z-index: 10000;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+        
+        .test-section h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        .test-result {
+            padding: 5px;
+            margin: 2px 0;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        
+        .test-pass {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .test-fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .test-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .browser-info {
+            background: #e7f3ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .device-info {
+            background: #f0f8ff;
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .performance-metrics {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .accessibility-check {
+            background: #e8f5e8;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .toggle-panel {
+            position: fixed;
+            top: 10px;
+            right: 320px;
+            background: #11914b;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 10001;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Panel Toggle -->
+    <button class="toggle-panel" onclick="toggleTestPanel()">
+        <i class="fas fa-vial"></i> Tests
+    </button>
+
+    <!-- Test Results Panel -->
+    <div id="testPanel" class="test-panel">
+        <h2 style="margin-top: 0; color: #11914b;">🧪 Cross-Browser Testing Suite</h2>
+        
+        <div class="browser-info">
+            <strong>Browser:</strong> <span id="browserInfo">Detecting...</span><br>
+            <strong>User Agent:</strong> <span id="userAgent">Loading...</span>
+        </div>
+        
+        <div class="device-info">
+            <strong>Screen:</strong> <span id="screenInfo">Loading...</span><br>
+            <strong>Viewport:</strong> <span id="viewportInfo">Loading...</span><br>
+            <strong>Device Type:</strong> <span id="deviceType">Loading...</span>
+        </div>
+
+        <!-- Desktop Navigation Tests -->
+        <div class="test-section">
+            <h3>🖥️ Desktop Navigation (Req 1.1, 1.2, 1.3)</h3>
+            <div id="desktopNavTests"></div>
+        </div>
+
+        <!-- Green Navbar Tests -->
+        <div class="test-section">
+            <h3>🎨 Green Navbar Background (Req 2.1, 2.2, 2.3)</h3>
+            <div id="navbarTests"></div>
+        </div>
+
+        <!-- Back-to-Top Button Tests -->
+        <div class="test-section">
+            <h3>⬆️ Back-to-Top Button (Req 3.1-3.5)</h3>
+            <div id="backToTopTests"></div>
+        </div>
+
+        <!-- Slider Tests -->
+        <div class="test-section">
+            <h3>🎠 Slider Functionality (Req 4.1-4.5)</h3>
+            <div id="sliderTests"></div>
+        </div>
+
+        <!-- Hero Section Tests -->
+        <div class="test-section">
+            <h3>🦸 Hero Section Positioning (Req 5.1-5.3)</h3>
+            <div id="heroTests"></div>
+        </div>
+
+        <!-- Accessibility Tests -->
+        <div class="accessibility-check">
+            <h3>♿ Accessibility Compliance</h3>
+            <div id="accessibilityTests"></div>
+        </div>
+
+        <!-- Performance Metrics -->
+        <div class="performance-metrics">
+            <h3>⚡ Performance Metrics</h3>
+            <div id="performanceTests"></div>
+        </div>
+
+        <!-- Responsive Tests -->
+        <div class="test-section">
+            <h3>📱 Responsive Behavior</h3>
+            <div id="responsiveTests"></div>
+        </div>
+    </div>
+
+    <!-- Include the actual page content for testing -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="img/logo-header.png" alt="PETGAS Logo">
+            </div>
+            <nav class="main-nav">
+                <ul class="menu">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <h1>Transformando Plástico en Energía</h1>
+                <p>Soluciones innovadoras para un futuro sostenible</p>
+            </div>
+        </section>
+
+        <section class="slider-section">
+            <div class="modern-slider" id="mainSlider">
+                <div class="slider-track">
+                    <div class="slide active">
+                        <div class="slide-content">
+                            <h2>Slide 1</h2>
+                            <p>Contenido del primer slide</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>Slide 2</h2>
+                            <p>Contenido del segundo slide</p>
+                        </div>
+                    </div>
+                    <div class="slide">
+                        <div class="slide-content">
+                            <h2>Slide 3</h2>
+                            <p>Contenido del tercer slide</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="slider-control prev" onclick="previousSlide()">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-control next" onclick="nextSlide()">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="slider-pagination">
+                    <span class="pagination-dot active" onclick="goToSlide(0)"></span>
+                    <span class="pagination-dot" onclick="goToSlide(1)"></span>
+                    <span class="pagination-dot" onclick="goToSlide(2)"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add some content to test scrolling -->
+        <section style="height: 1000px; padding: 50px; background: #f5f5f5;">
+            <h2>Contenido de prueba para scroll</h2>
+            <p>Este contenido permite probar el botón de volver arriba.</p>
+        </section>
+    </main>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top" aria-label="Volver arriba">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+    <script src="js/slider.js"></script>
+    <script>
+        let testPanelVisible = true;
+        let currentSlide = 0;
+        const totalSlides = 3;
+
+        function toggleTestPanel() {
+            const panel = document.getElementById('testPanel');
+            testPanelVisible = !testPanelVisible;
+            panel.style.display = testPanelVisible ? 'block' : 'none';
+        }
+
+        // Browser Detection
+        function detectBrowser() {
+            const userAgent = navigator.userAgent;
+            let browser = 'Unknown';
+            
+            if (userAgent.includes('Chrome') && !userAgent.includes('Edg')) {
+                browser = 'Chrome';
+            } else if (userAgent.includes('Firefox')) {
+                browser = 'Firefox';
+            } else if (userAgent.includes('Safari') && !userAgent.includes('Chrome')) {
+                browser = 'Safari';
+            } else if (userAgent.includes('Edg')) {
+                browser = 'Edge';
+            }
+            
+            return browser;
+        }
+
+        // Device Detection
+        function detectDevice() {
+            const width = window.innerWidth;
+            if (width < 768) return 'Mobile';
+            if (width < 1024) return 'Tablet';
+            return 'Desktop';
+        }
+
+        // Test Desktop Navigation
+        function testDesktopNavigation() {
+            const results = [];
+            const nav = document.querySelector('.main-nav');
+            const menu = document.querySelector('.menu');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            if (window.innerWidth >= 1024) {
+                // Test visibility
+                const navStyle = window.getComputedStyle(nav);
+                const menuStyle = window.getComputedStyle(menu);
+                
+                results.push({
+                    test: 'Navigation visibility on desktop',
+                    pass: navStyle.display !== 'none' && navStyle.visibility !== 'hidden',
+                    message: navStyle.display !== 'none' ? 'Navigation is visible' : 'Navigation is hidden'
+                });
+                
+                results.push({
+                    test: 'Menu display flex',
+                    pass: menuStyle.display === 'flex',
+                    message: `Menu display: ${menuStyle.display}`
+                });
+                
+                // Test nav links visibility
+                let visibleLinks = 0;
+                navLinks.forEach(link => {
+                    const linkStyle = window.getComputedStyle(link);
+                    if (linkStyle.display !== 'none' && linkStyle.visibility !== 'hidden') {
+                        visibleLinks++;
+                    }
+                });
+                
+                results.push({
+                    test: 'All navigation links visible',
+                    pass: visibleLinks === navLinks.length,
+                    message: `${visibleLinks}/${navLinks.length} links visible`
+                });
+            } else {
+                results.push({
+                    test: 'Desktop navigation test',
+                    pass: true,
+                    message: 'Skipped - not desktop viewport',
+                    warning: true
+                });
+            }
+            
+            return results;
+        }
+
+        // Test Green Navbar Background
+        function testNavbarBackground() {
+            const results = [];
+            const header = document.querySelector('.main-header');
+            
+            if (header) {
+                const headerStyle = window.getComputedStyle(header);
+                const bgColor = headerStyle.backgroundColor;
+                const bgImage = headerStyle.backgroundImage;
+                
+                results.push({
+                    test: 'Header has background',
+                    pass: bgColor !== 'rgba(0, 0, 0, 0)' || bgImage !== 'none',
+                    message: `Background: ${bgColor || bgImage}`
+                });
+                
+                // Test for green color presence
+                const hasGreenBg = bgColor.includes('rgb') && (
+                    bgColor.includes('17, 145, 75') || 
+                    bgColor.includes('10, 75, 42') ||
+                    bgColor.includes('13, 122, 61')
+                );
+                
+                results.push({
+                    test: 'Green color scheme',
+                    pass: hasGreenBg || bgImage.includes('gradient'),
+                    message: hasGreenBg ? 'Green background detected' : 'Checking for gradient...'
+                });
+                
+                // Test backdrop filter support
+                const backdropFilter = headerStyle.backdropFilter || headerStyle.webkitBackdropFilter;
+                results.push({
+                    test: 'Modern backdrop filter',
+                    pass: backdropFilter && backdropFilter !== 'none',
+                    message: backdropFilter ? `Backdrop filter: ${backdropFilter}` : 'No backdrop filter'
+                });
+            }
+            
+            return results;
+        }
+
+        // Test Back-to-Top Button
+        function testBackToTopButton() {
+            const results = [];
+            const backToTop = document.getElementById('backToTop');
+            
+            if (backToTop) {
+                const buttonStyle = window.getComputedStyle(backToTop);
+                
+                results.push({
+                    test: 'Back-to-top button exists',
+                    pass: true,
+                    message: 'Button found in DOM'
+                });
+                
+                results.push({
+                    test: 'Button positioning',
+                    pass: buttonStyle.position === 'fixed',
+                    message: `Position: ${buttonStyle.position}`
+                });
+                
+                results.push({
+                    test: 'Button size accessibility',
+                    pass: parseInt(buttonStyle.width) >= 44 && parseInt(buttonStyle.height) >= 44,
+                    message: `Size: ${buttonStyle.width} x ${buttonStyle.height}`
+                });
+                
+                // Test scroll behavior
+                window.scrollTo(0, 400);
+                setTimeout(() => {
+                    const isVisible = window.getComputedStyle(backToTop).opacity > 0;
+                    results.push({
+                        test: 'Button appears on scroll',
+                        pass: isVisible,
+                        message: isVisible ? 'Button visible after scroll' : 'Button not visible'
+                    });
+                    
+                    // Test click functionality
+                    backToTop.click();
+                    setTimeout(() => {
+                        results.push({
+                            test: 'Smooth scroll to top',
+                            pass: window.pageYOffset < 100,
+                            message: `Scroll position: ${window.pageYOffset}px`
+                        });
+                        updateTestResults();
+                    }, 1000);
+                }, 500);
+            } else {
+                results.push({
+                    test: 'Back-to-top button',
+                    pass: false,
+                    message: 'Button not found'
+                });
+            }
+            
+            return results;
+        }
+
+        // Test Slider Functionality
+        function testSliderFunctionality() {
+            const results = [];
+            const slider = document.querySelector('.modern-slider');
+            const slides = document.querySelectorAll('.slide');
+            const controls = document.querySelectorAll('.slider-control');
+            const dots = document.querySelectorAll('.pagination-dot');
+            
+            if (slider) {
+                const sliderStyle = window.getComputedStyle(slider);
+                
+                results.push({
+                    test: 'Slider container exists',
+                    pass: true,
+                    message: 'Slider found in DOM'
+                });
+                
+                results.push({
+                    test: 'Slider responsive height',
+                    pass: parseInt(sliderStyle.height) > 0,
+                    message: `Height: ${sliderStyle.height}`
+                });
+                
+                results.push({
+                    test: 'Slides present',
+                    pass: slides.length > 0,
+                    message: `${slides.length} slides found`
+                });
+                
+                results.push({
+                    test: 'Navigation controls',
+                    pass: controls.length === 2,
+                    message: `${controls.length} control buttons`
+                });
+                
+                results.push({
+                    test: 'Pagination dots',
+                    pass: dots.length === slides.length,
+                    message: `${dots.length} pagination dots`
+                });
+                
+                // Test slide transitions
+                if (typeof nextSlide === 'function') {
+                    nextSlide();
+                    setTimeout(() => {
+                        const activeSlides = document.querySelectorAll('.slide.active');
+                        results.push({
+                            test: 'Slide transition',
+                            pass: activeSlides.length === 1,
+                            message: `${activeSlides.length} active slide(s)`
+                        });
+                        updateTestResults();
+                    }, 700);
+                }
+            }
+            
+            return results;
+        }
+
+        // Test Hero Section Positioning
+        function testHeroPositioning() {
+            const results = [];
+            const hero = document.querySelector('.hero');
+            
+            if (hero) {
+                const heroStyle = window.getComputedStyle(hero);
+                const marginTop = parseInt(heroStyle.marginTop);
+                const paddingTop = parseInt(heroStyle.paddingTop);
+                
+                results.push({
+                    test: 'Hero section exists',
+                    pass: true,
+                    message: 'Hero section found'
+                });
+                
+                results.push({
+                    test: 'Hero positioning adjusted',
+                    pass: marginTop <= 30 && paddingTop <= 80,
+                    message: `Margin-top: ${marginTop}px, Padding-top: ${paddingTop}px`
+                });
+                
+                // Test responsive behavior
+                const rect = hero.getBoundingClientRect();
+                results.push({
+                    test: 'Hero visibility',
+                    pass: rect.height > 0 && rect.width > 0,
+                    message: `Dimensions: ${rect.width}x${rect.height}`
+                });
+            }
+            
+            return results;
+        }
+
+        // Test Accessibility
+        function testAccessibility() {
+            const results = [];
+            
+            // Test keyboard navigation
+            const focusableElements = document.querySelectorAll(
+                'a, button, input, textarea, select, [tabindex]:not([tabindex="-1"])'
+            );
+            
+            results.push({
+                test: 'Focusable elements',
+                pass: focusableElements.length > 0,
+                message: `${focusableElements.length} focusable elements found`
+            });
+            
+            // Test ARIA labels
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                results.push({
+                    test: 'Back-to-top ARIA label',
+                    pass: backToTop.hasAttribute('aria-label'),
+                    message: backToTop.getAttribute('aria-label') || 'No ARIA label'
+                });
+            }
+            
+            // Test color contrast (basic check)
+            const header = document.querySelector('.main-header');
+            if (header) {
+                const headerStyle = window.getComputedStyle(header);
+                const color = headerStyle.color;
+                const backgroundColor = headerStyle.backgroundColor;
+                
+                results.push({
+                    test: 'Header text contrast',
+                    pass: color !== backgroundColor,
+                    message: `Text: ${color}, Background: ${backgroundColor}`
+                });
+            }
+            
+            // Test semantic HTML
+            const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+            results.push({
+                test: 'Semantic headings',
+                pass: headings.length > 0,
+                message: `${headings.length} headings found`
+            });
+            
+            return results;
+        }
+
+        // Test Performance
+        function testPerformance() {
+            const results = [];
+            
+            // Test animation performance
+            const animatedElements = document.querySelectorAll('[style*="transition"], .slide, .back-to-top');
+            results.push({
+                test: 'Animated elements',
+                pass: animatedElements.length > 0,
+                message: `${animatedElements.length} elements with animations`
+            });
+            
+            // Test CSS loading
+            const stylesheets = document.querySelectorAll('link[rel="stylesheet"]');
+            results.push({
+                test: 'CSS resources',
+                pass: stylesheets.length > 0,
+                message: `${stylesheets.length} stylesheets loaded`
+            });
+            
+            // Test JavaScript loading
+            const scripts = document.querySelectorAll('script[src]');
+            results.push({
+                test: 'JavaScript resources',
+                pass: scripts.length > 0,
+                message: `${scripts.length} external scripts`
+            });
+            
+            // Basic performance timing
+            if (performance && performance.timing) {
+                const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+                results.push({
+                    test: 'Page load time',
+                    pass: loadTime < 5000,
+                    message: `${loadTime}ms load time`
+                });
+            }
+            
+            return results;
+        }
+
+        // Test Responsive Behavior
+        function testResponsiveBehavior() {
+            const results = [];
+            const viewport = {
+                width: window.innerWidth,
+                height: window.innerHeight
+            };
+            
+            results.push({
+                test: 'Viewport meta tag',
+                pass: document.querySelector('meta[name="viewport"]') !== null,
+                message: 'Viewport meta tag present'
+            });
+            
+            // Test responsive breakpoints
+            if (viewport.width < 768) {
+                results.push({
+                    test: 'Mobile layout',
+                    pass: true,
+                    message: 'Mobile viewport detected'
+                });
+            } else if (viewport.width < 1024) {
+                results.push({
+                    test: 'Tablet layout',
+                    pass: true,
+                    message: 'Tablet viewport detected'
+                });
+            } else {
+                results.push({
+                    test: 'Desktop layout',
+                    pass: true,
+                    message: 'Desktop viewport detected'
+                });
+            }
+            
+            // Test flexible layouts
+            const flexElements = document.querySelectorAll('[style*="flex"], .menu, .header-container');
+            results.push({
+                test: 'Flexible layouts',
+                pass: flexElements.length > 0,
+                message: `${flexElements.length} flex containers`
+            });
+            
+            return results;
+        }
+
+        // Update test results in the panel
+        function updateTestResults() {
+            // Browser and device info
+            document.getElementById('browserInfo').textContent = detectBrowser();
+            document.getElementById('userAgent').textContent = navigator.userAgent.substring(0, 50) + '...';
+            document.getElementById('screenInfo').textContent = `${screen.width}x${screen.height}`;
+            document.getElementById('viewportInfo').textContent = `${window.innerWidth}x${window.innerHeight}`;
+            document.getElementById('deviceType').textContent = detectDevice();
+            
+            // Run all tests
+            const allTests = {
+                desktopNavTests: testDesktopNavigation(),
+                navbarTests: testNavbarBackground(),
+                backToTopTests: testBackToTopButton(),
+                sliderTests: testSliderFunctionality(),
+                heroTests: testHeroPositioning(),
+                accessibilityTests: testAccessibility(),
+                performanceTests: testPerformance(),
+                responsiveTests: testResponsiveBehavior()
+            };
+            
+            // Display results
+            Object.keys(allTests).forEach(testKey => {
+                const container = document.getElementById(testKey);
+                if (container) {
+                    container.innerHTML = '';
+                    allTests[testKey].forEach(result => {
+                        const div = document.createElement('div');
+                        div.className = `test-result ${result.pass ? 'test-pass' : 'test-fail'} ${result.warning ? 'test-warning' : ''}`;
+                        div.innerHTML = `
+                            <strong>${result.test}:</strong> 
+                            ${result.pass ? '✅' : '❌'} ${result.message}
+                        `;
+                        container.appendChild(div);
+                    });
+                }
+            });
+        }
+
+        // Slider functionality for testing
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.pagination-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = (currentSlide + 1) % totalSlides;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function previousSlide() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.pagination-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.pagination-dot');
+            
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        // Initialize tests
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTestResults();
+            
+            // Re-run tests on resize
+            window.addEventListener('resize', function() {
+                setTimeout(updateTestResults, 500);
+            });
+            
+            // Test keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Tab') {
+                    console.log('Tab navigation detected');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

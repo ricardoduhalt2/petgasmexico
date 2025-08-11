@@ -1,0 +1,156 @@
+{
+  "timestamp": "2025-08-09T19:55:05.503Z",
+  "summary": {
+    "totalTests": 20,
+    "passedTests": 17,
+    "passRate": "85.0"
+  },
+  "results": [
+    {
+      "category": "Keyboard Navigation",
+      "test": "Tabindex attributes",
+      "passed": true,
+      "message": "0 elements with tabindex found"
+    },
+    {
+      "category": "Keyboard Navigation",
+      "test": "Focusable elements present",
+      "passed": true,
+      "message": "44 focusable elements found"
+    },
+    {
+      "category": "Keyboard Navigation",
+      "test": "Focus indicators in CSS",
+      "passed": true,
+      "message": "Focus pseudo-class styles implemented"
+    },
+    {
+      "category": "ARIA & Semantics",
+      "test": "ARIA labels",
+      "passed": true,
+      "message": "18 ARIA labels found"
+    },
+    {
+      "category": "ARIA & Semantics",
+      "test": "Semantic HTML5 elements",
+      "passed": true,
+      "message": "4/7 semantic elements used"
+    },
+    {
+      "category": "ARIA & Semantics",
+      "test": "Proper heading hierarchy",
+      "passed": true,
+      "message": "H1 count: 1 (should be 1)"
+    },
+    {
+      "category": "ARIA & Semantics",
+      "test": "Image alt attributes",
+      "passed": true,
+      "message": "36/36 images have alt attributes"
+    },
+    {
+      "category": "Color Contrast",
+      "test": "Color properties defined",
+      "passed": true,
+      "message": "148 color and 145 background properties"
+    },
+    {
+      "category": "Color Contrast",
+      "test": "High contrast colors used",
+      "passed": true,
+      "message": "High contrast color values found"
+    },
+    {
+      "category": "Color Contrast",
+      "test": "Accessible green color usage",
+      "passed": true,
+      "message": "Site green colors implemented with contrast considerations"
+    },
+    {
+      "category": "Responsive Accessibility",
+      "test": "Viewport meta tag",
+      "passed": true,
+      "message": "Responsive viewport meta tag present"
+    },
+    {
+      "category": "Responsive Accessibility",
+      "test": "Zoom compatibility",
+      "passed": null,
+      "message": "User scaling not disabled (zoom accessible)"
+    },
+    {
+      "category": "Responsive Accessibility",
+      "test": "Responsive units usage",
+      "passed": true,
+      "message": "806 responsive unit declarations"
+    },
+    {
+      "category": "Interactive Elements",
+      "test": "Button accessibility",
+      "passed": true,
+      "message": "9 buttons found, 8 with ARIA labels"
+    },
+    {
+      "category": "Interactive Elements",
+      "test": "Link accessibility",
+      "passed": false,
+      "message": "25/29 links have descriptive text"
+    },
+    {
+      "category": "Interactive Elements",
+      "test": "Minimum touch target sizes",
+      "passed": true,
+      "message": "Minimum 44px touch targets implemented"
+    },
+    {
+      "category": "Form Accessibility",
+      "test": "Form labels",
+      "passed": true,
+      "message": "6 labels for 4 inputs"
+    },
+    {
+      "category": "Form Accessibility",
+      "test": "Required field indicators",
+      "passed": true,
+      "message": "8 required fields properly marked"
+    },
+    {
+      "category": "Animation Accessibility",
+      "test": "Reduced motion support",
+      "passed": true,
+      "message": "Reduced motion media query implemented"
+    },
+    {
+      "category": "Animation Accessibility",
+      "test": "Appropriate animation duration",
+      "passed": false,
+      "message": "86 transitions checked for duration"
+    }
+  ],
+  "errors": [
+    {
+      "category": "Responsive Accessibility",
+      "test": "Zoom compatibility",
+      "passed": null,
+      "message": "User scaling not disabled (zoom accessible)"
+    },
+    {
+      "category": "Interactive Elements",
+      "test": "Link accessibility",
+      "passed": false,
+      "message": "25/29 links have descriptive text"
+    },
+    {
+      "category": "Animation Accessibility",
+      "test": "Appropriate animation duration",
+      "passed": false,
+      "message": "86 transitions checked for duration"
+    }
+  ],
+  "wcagCompliance": {
+    "perceivable": "Tested",
+    "operable": "Tested",
+    "understandable": "Tested",
+    "robust": "Tested"
+  }
+}

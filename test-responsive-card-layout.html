@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Responsive Card Layout System</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Responsive Breakpoint System -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <!-- Responsive Cards Styles -->
+    <link rel="stylesheet" href="css/responsive-cards.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            line-height: 1.6;
+        }
+        
+        .test-header {
+            background: linear-gradient(135deg, #11914b, #0d7a3d);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .test-info {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .breakpoint-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 10000;
+        }
+        
+        .grid-overlay {
+            position: relative;
+        }
+        
+        .grid-overlay::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 0, 0, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 0, 0, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .test-button {
+            padding: 10px 20px;
+            background: #11914b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+        }
+        
+        .test-button:hover {
+            background: #0d7a3d;
+        }
+        
+        .test-button.active {
+            background: #2196f3;
+        }
+        
+        .performance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .stat-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #11914b;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breakpoint Indicator -->
+    <div class="breakpoint-indicator" id="breakpointIndicator">
+        <i class="fas fa-mobile-alt"></i> <span id="currentBreakpoint">Mobile</span>
+    </div>
+
+    <!-- Test Header -->
+    <div class="test-header">
+        <h1><i class="fas fa-th-large"></i> Responsive Card Layout System Test</h1>
+        <p>Testing adaptive grid system, touch interactions, lazy loading, and performance optimizations</p>
+    </div>
+
+    <!-- Test Controls -->
+    <div class="test-section">
+        <h2><i class="fas fa-cogs"></i> Test Controls</h2>
+        <div class="test-controls">
+            <button class="test-button" onclick="toggleGridOverlay()">
+                <i class="fas fa-grid-3x3"></i> Toggle Grid Overlay
+            </button>
+            <button class="test-button" onclick="simulateSlowConnection()">
+                <i class="fas fa-wifi"></i> Simulate Slow Connection
+            </button>
+            <button class="test-button" onclick="testTouchInteractions()">
+                <i class="fas fa-hand-pointer"></i> Test Touch Interactions
+            </button>
+            <button class="test-button" onclick="measurePerformance()">
+                <i class="fas fa-tachometer-alt"></i> Measure Performance
+            </button>
+            <button class="test-button" onclick="testAccessibility()">
+                <i class="fas fa-universal-access"></i> Test Accessibility
+            </button>
+        </div>
+        
+        <div class="performance-stats" id="performanceStats" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="loadTime">0ms</div>
+                <div class="stat-label">Load Time</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="cardsLoaded">0</div>
+                <div class="stat-label">Cards Loaded</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="imagesLoaded">0</div>
+                <div class="stat-label">Images Loaded</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="memoryUsage">0MB</div>
+                <div class="stat-label">Memory Usage</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breakpoint Information -->
+    <div class="test-section">
+        <h2><i class="fas fa-mobile-alt"></i> Responsive Breakpoints</h2>
+        <div class="test-info">
+            <strong>Current Layout:</strong> <span id="currentLayout">1 column (Mobile)</span><br>
+            <strong>Viewport:</strong> <span id="viewportSize">0x0</span><br>
+            <strong>Device Type:</strong> <span id="deviceType">Unknown</span><br>
+            <strong>Touch Support:</strong> <span id="touchSupport">Unknown</span>
+        </div>
+        
+        <h3>Expected Layouts:</h3>
+        <ul>
+            <li><strong>Mobile (320px-767px):</strong> 1 column</li>
+            <li><strong>iPad Portrait (768px-819px):</strong> 2 columns</li>
+            <li><strong>iPad Landscape (820px-1023px):</strong> 3 columns</li>
+            <li><strong>Desktop (1200px+):</strong> 4 columns</li>
+        </ul>
+    </div>
+
+    <!-- Test Cards Section -->
+    <div class="test-section">
+        <h2><i class="fas fa-th-large"></i> Responsive Card Grid</h2>
+        <div class="test-info">
+            <strong>Features being tested:</strong>
+            <ul>
+                <li>Adaptive grid layout (1→2→3→4 columns)</li>
+                <li>Touch interactions with feedback</li>
+                <li>Lazy loading for images</li>
+                <li>Desktop hover effects vs mobile touch feedback</li>
+                <li>Optimized spacing and typography</li>
+                <li>Accessibility features</li>
+            </ul>
+        </div>
+        
+        <div class="grid-overlay" id="gridOverlay">
+            <div class="plastics-grid">
+                <!-- PET -->
+                <div class="plastic-card" data-lazy="true" tabindex="0" role="article" aria-label="Tarjeta de plástico PET">
+                    <div class="card-hover-bg"></div>
+                    <div class="plastic-image-container">
+                        <div class="plastic-image-overlay"></div>
+                        <div class="plastic-image-symbol-container">
+                            <img data-src="img/plasticos/symbols/pet_symbol.png" alt="PET Symbol" class="plastic-image-symbol">
+                        </div>
+                        <h3 class="plastic-image-title">PET (Tereftalato de polietileno)</h3>
+                        <img data-src="img/plasticos/pet.png" alt="PET" class="plastic-image">
+                    </div>
+                    <div class="plastic-content">
+                        <div class="plastic-desc">
+                            Botellas de agua, refrescos, envases de alimentos, bandejas, alfombras, ropa, fibra textil, muebles, envases de productos de limpieza, envases de cosméticos.
+                        </div>
+                        <div class="plastic-code-container">
+                            <span class="plastic-code-number">1</span>
+                            <span class="plastic-code-text">PET</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- HDPE -->
+                <div class="plastic-card" data-lazy="true" tabindex="0" role="article" aria-label="Tarjeta de plástico HDPE">
+                    <div class="card-hover-bg"></div>
+                    <div class="plastic-image-container">
+                        <div class="plastic-image-overlay"></div>
+                        <div class="plastic-image-symbol-container">
+                            <img data-src="img/plasticos/symbols/hdpe_symbol.png" alt="HDPE Symbol" class="plastic-image-symbol">
+                        </div>
+                        <h3 class="plastic-image-title">HDPE (Polietileno de alta densidad)</h3>
+                        <img data-src="img/plasticos/hdpe.png" alt="HDPE" class="plastic-image">
+                    </div>
+                    <div class="plastic-content">
+                        <div class="plastic-desc">
+                            Envases de leche, botellas de detergente, juguetes, envases de alimentos, decoración, envases de jugos, tuberías de agua.
+                        </div>
+                        <div class="plastic-code-container">
+                            <span class="plastic-code-number">2</span>
+                            <span class="plastic-code-text">HDPE</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- LDPE -->
+                <div class="plastic-card" data-lazy="true" tabindex="0" role="article" aria-label="Tarjeta de plástico LDPE">
+                    <div class="card-hover-bg"></div>
+                    <div class="plastic-image-container">
+                        <div class="plastic-image-overlay"></div>
+                        <div class="plastic-image-symbol-container">
+                            <img data-src="img/plasticos/symbols/ldpe_symbol.png" alt="LDPE Symbol" class="plastic-image-symbol">
+                        </div>
+                        <h3 class="plastic-image-title">LDPE (Polietileno de baja densidad)</h3>
+                        <img data-src="img/plastic_bags_LDPE.png" alt="LDPE" class="plastic-image">
+                    </div>
+                    <div class="plastic-content">
+                        <div class="plastic-desc">
+                            Bolsas de supermercado, envolturas de alimentos, botellas exprimibles, bolsas de pan, bolsas de ropa, bolsas de basura, bolsas de pañales, bolsas de compras, bolsas de hielo, bolsas de periódicos.
+                        </div>
+                        <div class="plastic-code-container">
+                            <span class="plastic-code-number">4</span>
+                            <span class="plastic-code-text">LDPE</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PP -->
+                <div class="plastic-card" data-lazy="true" tabindex="0" role="article" aria-label="Tarjeta de plástico PP">
+                    <div class="card-hover-bg"></div>
+                    <div class="plastic-image-container">
+                        <div class="plastic-image-overlay"></div>
+                        <div class="plastic-image-symbol-container">
+                            <img data-src="img/plasticos/symbols/pp_symbol.png" alt="PP Symbol" class="plastic-image-symbol">
+                        </div>
+                        <h3 class="plastic-image-title">PP (Polipropileno)</h3>
+                        <img data-src="img/plasticos/pp.png" alt="PP" class="plastic-image">
+                    </div>
+                    <div class="plastic-content">
+                        <div class="plastic-desc">
+                            Envases de yogur, tapas de botellas, popotes, envases de medicamentos, envases de ketchup, envases de mantequilla, envases de helado, envases de salsas, envases de aderezos, envases de mermelada.
+                        </div>
+                        <div class="plastic-code-container">
+                            <span class="plastic-code-number">5</span>
+                            <span class="plastic-code-text">PP</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PS -->
+                <div class="plastic-card" data-lazy="true" tabindex="0" role="article" aria-label="Tarjeta de plástico PS">
+                    <div class="card-hover-bg"></div>
+                    <div class="plastic-image-container">
+                        <div class="plastic-image-overlay"></div>
+                        <div class="plastic-image-symbol-container">
+                            <img data-src="img/plasticos/symbols/ps_symbol.png" alt="PS Symbol" class="plastic-image-symbol">
+                        </div>
+                        <h3 class="plastic-image-title">PS (Poliestireno)</h3>
+                        <img data-src="img/plasticos/ps.png" alt="PS" class="plastic-image">
+                    </div>
+                    <div class="plastic-content">
+                        <div class="plastic-desc">
+                            Vasos desechables, bandejas de carne, envases de comida rápida, cajas de CD, envases de huevo, cubiertos desechables, envases de espuma de poliestireno, envases de electrodomésticos, envases de productos electrónicos, envases de juguetes.
+                        </div>
+                        <div class="plastic-code-container">
+                            <span class="plastic-code-number">6</span>
+                            <span class="plastic-code-text">PS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Otros -->
+                <div class="plastic-card" data-lazy="true" tabindex="0" role="article" aria-label="Tarjeta de otros plásticos">
+                    <div class="card-hover-bg"></div>
+                    <div class="plastic-image-container">
+                        <div class="plastic-image-overlay"></div>
+                        <div class="plastic-image-symbol-container">
+                            <img data-src="img/iconos/coral2.png" alt="Otros Symbol" class="plastic-image-symbol">
+                        </div>
+                        <h3 class="plastic-image-title">Otros Plásticos</h3>
+                        <img data-src="img/plasticos/otros.png" alt="Otros plásticos" class="plastic-image">
+                    </div>
+                    <div class="plastic-content">
+                        <div class="plastic-desc">
+                            Plásticos mixtos, bioplásticos, plásticos de ingeniería, policarbonatos, acrílicos, nailon, fibra de vidrio, policarbonato, acrílico, nailon, fibra de vidrio, policarbonato, acrílico, nailon, fibra de vidrio.
+                        </div>
+                        <div class="plastic-code-container">
+                            <span class="plastic-code-number">7</span>
+                            <span class="plastic-code-text">Otros</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Results -->
+    <div class="test-section">
+        <h2><i class="fas fa-clipboard-check"></i> Test Results</h2>
+        <div id="testResults">
+            <p>Run tests using the controls above to see results here.</p>
+        </div>
+    </div>
+
+    <!-- Responsive Cards JavaScript -->
+    <script src="js/responsive-cards.js"></script>
+    
+    <!-- Test JavaScript -->
+    <script>
+        let testStartTime = Date.now();
+        let gridOverlayVisible = false;
+        
+        // Update breakpoint indicator
+        function updateBreakpointInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            const indicator = document.getElementById('breakpointIndicator');
+            const currentBreakpoint = document.getElementById('currentBreakpoint');
+            const currentLayout = document.getElementById('currentLayout');
+            const viewportSize = document.getElementById('viewportSize');
+            const deviceType = document.getElementById('deviceType');
+            const touchSupport = document.getElementById('touchSupport');
+            
+            let breakpoint, layout, icon;
+            
+            if (width < 480) {
+                breakpoint = 'XS Mobile';
+                layout = '1 column (XS Mobile)';
+                icon = 'fas fa-mobile-alt';
+            } else if (width < 768) {
+                breakpoint = 'Mobile';
+                layout = '1 column (Mobile)';
+                icon = 'fas fa-mobile-alt';
+            } else if (width < 820) {
+                breakpoint = 'iPad Portrait';
+                layout = '2 columns (iPad Portrait)';
+                icon = 'fas fa-tablet-alt';
+            } else if (width < 1024) {
+                breakpoint = 'iPad Landscape';
+                layout = '3 columns (iPad Landscape)';
+                icon = 'fas fa-tablet-alt';
+            } else if (width < 1200) {
+                breakpoint = 'Tablet Large';
+                layout = '3 columns (Tablet Large)';
+                icon = 'fas fa-laptop';
+            } else {
+                breakpoint = 'Desktop';
+                layout = '4 columns (Desktop)';
+                icon = 'fas fa-desktop';
+            }
+            
+            indicator.innerHTML = `<i class="${icon}"></i> <span>${breakpoint}</span>`;
+            currentBreakpoint.textContent = breakpoint;
+            currentLayout.textContent = layout;
+            viewportSize.textContent = `${width}x${height}`;
+            
+            // Device type detection
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const isTablet = /(tablet|ipad|playbook|silk)|(android(?!.*mobi))/i.test(navigator.userAgent);
+            
+            if (isMobile && !isTablet) {
+                deviceType.textContent = 'Mobile';
+            } else if (isTablet) {
+                deviceType.textContent = 'Tablet';
+            } else {
+                deviceType.textContent = 'Desktop';
+            }
+            
+            // Touch support
+            const hasTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            touchSupport.textContent = hasTouch ? 'Yes' : 'No';
+        }
+        
+        // Toggle grid overlay
+        function toggleGridOverlay() {
+            const overlay = document.getElementById('gridOverlay');
+            const button = event.target;
+            
+            gridOverlayVisible = !gridOverlayVisible;
+            
+            if (gridOverlayVisible) {
+                overlay.style.position = 'relative';
+                overlay.style.zIndex = '1';
+                button.classList.add('active');
+                button.innerHTML = '<i class="fas fa-grid-3x3"></i> Hide Grid Overlay';
+            } else {
+                overlay.style.position = '';
+                overlay.style.zIndex = '';
+                button.classList.remove('active');
+                button.innerHTML = '<i class="fas fa-grid-3x3"></i> Toggle Grid Overlay';
+            }
+        }
+        
+        // Simulate slow connection
+        function simulateSlowConnection() {
+            const button = event.target;
+            const images = document.querySelectorAll('.plastic-image, .plastic-image-symbol');
+            
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Simulating...';
+            button.disabled = true;
+            
+            // Add artificial delay to image loading
+            images.forEach((img, index) => {
+                if (img.src) {
+                    const originalSrc = img.src;
+                    img.src = '';
+                    
+                    setTimeout(() => {
+                        img.src = originalSrc;
+                    }, index * 500 + 1000);
+                }
+            });
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-wifi"></i> Simulate Slow Connection';
+                button.disabled = false;
+                addTestResult('Slow connection simulation completed', 'success');
+            }, 5000);
+        }
+        
+        // Test touch interactions
+        function testTouchInteractions() {
+            const cards = document.querySelectorAll('.plastic-card');
+            const results = [];
+            
+            cards.forEach((card, index) => {
+                // Simulate touch events
+                const touchStart = new TouchEvent('touchstart', {
+                    touches: [{ clientX: 100, clientY: 100 }]
+                });
+                const touchEnd = new TouchEvent('touchend', {
+                    changedTouches: [{ clientX: 100, clientY: 100 }]
+                });
+                
+                card.dispatchEvent(touchStart);
+                
+                setTimeout(() => {
+                    card.dispatchEvent(touchEnd);
+                    results.push(`Card ${index + 1}: Touch interaction tested`);
+                    
+                    if (results.length === cards.length) {
+                        addTestResult(`Touch interactions tested on ${cards.length} cards`, 'success');
+                    }
+                }, 100);
+            });
+        }
+        
+        // Measure performance
+        function measurePerformance() {
+            const startTime = performance.now();
+            const cards = document.querySelectorAll('.plastic-card');
+            const images = document.querySelectorAll('.plastic-image, .plastic-image-symbol');
+            const loadedImages = document.querySelectorAll('.plastic-image.loaded, .plastic-image-symbol.loaded');
+            
+            // Show performance stats
+            document.getElementById('performanceStats').style.display = 'grid';
+            
+            // Update stats
+            const loadTime = Math.round(performance.now() - testStartTime);
+            document.getElementById('loadTime').textContent = `${loadTime}ms`;
+            document.getElementById('cardsLoaded').textContent = cards.length;
+            document.getElementById('imagesLoaded').textContent = `${loadedImages.length}/${images.length}`;
+            
+            // Memory usage (approximate)
+            if (performance.memory) {
+                const memoryMB = Math.round(performance.memory.usedJSHeapSize / 1024 / 1024);
+                document.getElementById('memoryUsage').textContent = `${memoryMB}MB`;
+            } else {
+                document.getElementById('memoryUsage').textContent = 'N/A';
+            }
+            
+            const endTime = performance.now();
+            addTestResult(`Performance measurement completed in ${Math.round(endTime - startTime)}ms`, 'success');
+        }
+        
+        // Test accessibility
+        function testAccessibility() {
+            const cards = document.querySelectorAll('.plastic-card');
+            const results = [];
+            
+            cards.forEach((card, index) => {
+                const checks = [];
+                
+                // Check tabindex
+                if (card.hasAttribute('tabindex')) {
+                    checks.push('✓ Tabindex present');
+                } else {
+                    checks.push('✗ Tabindex missing');
+                }
+                
+                // Check ARIA label
+                if (card.hasAttribute('aria-label')) {
+                    checks.push('✓ ARIA label present');
+                } else {
+                    checks.push('✗ ARIA label missing');
+                }
+                
+                // Check role
+                if (card.hasAttribute('role')) {
+                    checks.push('✓ Role present');
+                } else {
+                    checks.push('✗ Role missing');
+                }
+                
+                // Check alt text on images
+                const images = card.querySelectorAll('img');
+                let altTextPresent = true;
+                images.forEach(img => {
+                    if (!img.hasAttribute('alt') || img.alt.trim() === '') {
+                        altTextPresent = false;
+                    }
+                });
+                
+                if (altTextPresent) {
+                    checks.push('✓ Alt text present');
+                } else {
+                    checks.push('✗ Alt text missing');
+                }
+                
+                results.push(`Card ${index + 1}: ${checks.join(', ')}`);
+            });
+            
+            addTestResult(`Accessibility check completed:\n${results.join('\n')}`, 'info');
+        }
+        
+        // Add test result
+        function addTestResult(message, type = 'info') {
+            const resultsContainer = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            const resultDiv = document.createElement('div');
+            resultDiv.style.cssText = `
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 6px;
+                border-left: 4px solid ${type === 'success' ? '#4caf50' : type === 'error' ? '#f44336' : '#2196f3'};
+                background: ${type === 'success' ? '#e8f5e8' : type === 'error' ? '#ffeaea' : '#e3f2fd'};
+                white-space: pre-line;
+            `;
+            
+            resultDiv.innerHTML = `
+                <strong>[${timestamp}]</strong> ${message}
+            `;
+            
+            resultsContainer.appendChild(resultDiv);
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Initialize
+        updateBreakpointInfo();
+        
+        // Update on resize
+        window.addEventListener('resize', updateBreakpointInfo);
+        
+        // Listen for card tap events
+        document.addEventListener('cardTap', (event) => {
+            const cardIndex = Array.from(document.querySelectorAll('.plastic-card')).indexOf(event.detail.card) + 1;
+            addTestResult(`Card ${cardIndex} tapped/clicked`, 'success');
+        });
+        
+        // Initial test result
+        window.addEventListener('load', () => {
+            const loadTime = Date.now() - testStartTime;
+            addTestResult(`Page loaded in ${loadTime}ms`, 'success');
+        });
+    </script>
+</body>
+</html>

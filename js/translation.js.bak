@@ -1,0 +1,162 @@
+// Variables globales
+let currentLanguage = 'es';
+
+// Función para cambiar el idioma
+function changeLanguage(lang) {
+    if (translations && translations[lang]) {
+        currentLanguage = lang;
+        localStorage.setItem('preferredLanguage', lang);
+        document.documentElement.lang = lang;
+        updateTexts();
+        updateActiveFlag();
+        console.log('Idioma cambiado a:', lang);
+        
+        // Disparar un evento personalizado para notificar el cambio de idioma
+        const event = new CustomEvent('languageChanged', { detail: { language: lang } });
+        document.dispatchEvent(event);
+    } else {
+        console.error('Traducciones no disponibles para el idioma:', lang);
+    }
+}
+
+// Función para actualizar los textos en la página
+function updateTexts() {
+    if (!translations || !translations[currentLanguage]) {
+        console.error('Traducciones no disponibles para el idioma actual');
+        return;
+    }
+
+    console.log('Actualizando textos para el idioma:', currentLanguage);
+    
+    // Actualizar textos con atributo data-translate
+    document.querySelectorAll('[data-translate]').forEach(element => {
+        const key = element.getAttribute('data-translate');
+        if (translations[currentLanguage][key]) {
+            // Verificar si el elemento es un input o textarea
+            if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                element.value = translations[currentLanguage][key];
+            } else {
+                element.textContent = translations[currentLanguage][key];
+            }
+            console.log(`Traducción aplicada: ${key} -> ${translations[currentLanguage][key]}`);
+        } else {
+            console.warn(`No se encontró traducción para la clave: ${key}`);
+        }
+    });
+    
+    // Actualizar placeholders
+    document.querySelectorAll('[data-translate-placeholder]').forEach(element => {
+        const key = element.getAttribute('data-translate-placeholder');
+        if (translations[currentLanguage][key]) {
+            element.placeholder = translations[currentLanguage][key];
+        }
+    });
+    
+    // Actualizar atributos title y alt
+    document.querySelectorAll('[data-translate-title]').forEach(element => {
+        const key = element.getAttribute('data-translate-title');
+        if (translations[currentLanguage][key]) {
+            element.title = translations[currentLanguage][key];
+        }
+    });
+    
+    document.querySelectorAll('[data-translate-alt]').forEach(element => {
+        const key = element.getAttribute('data-translate-alt');
+        if (translations[currentLanguage][key]) {
+            element.alt = translations[currentLanguage][key];
+        }
+    });
+}
+
+// Función para actualizar la bandera activa
+function updateActiveFlag() {
+    document.querySelectorAll('.language-flag').forEach(flag => {
+        if (flag.getAttribute('data-lang') === currentLanguage) {
+            flag.classList.add('active');
+            flag.style.opacity = '1';
+        } else {
+            flag.classList.remove('active');
+            if (flag.getAttribute('data-lang') === 'en' || flag.getAttribute('data-lang') === 'gb') {
+                flag.style.opacity = '0.7';
+            } else {
+                flag.style.opacity = '1';
+            }
+        }
+    });
+}
+
+// Manejador para el cambio de idioma
+function handleLanguageChange() {
+    document.querySelectorAll('.language-flag').forEach(flag => {
+        flag.addEventListener('click', function() {
+            const lang = this.getAttribute('data-lang');
+            changeLanguage(lang);
+        });
+    });
+}
+
+// Función para inicializar el sistema de traducción
+function initializeTranslation() {
+    console.log('Inicializando sistema de traducción...');
+    
+    // Cargar el idioma guardado o usar el predeterminado
+    const savedLanguage = localStorage.getItem('preferredLanguage');
+    if (savedLanguage && translations[savedLanguage]) {
+        currentLanguage = savedLanguage;
+    } else {
+        // Intentar detectar el idioma del navegador
+        const browserLanguage = navigator.language.split('-')[0];
+        if (translations[browserLanguage]) {
+            currentLanguage = browserLanguage;
+        }
+    }
+    
+    // Establecer el idioma en el documento
+    document.documentElement.lang = currentLanguage;
+    
+    // Configurar los manejadores de eventos para los botones de idioma
+    handleLanguageChange();
+    
+    // Actualizar los textos y la bandera activa
+    updateTexts();
+    updateActiveFlag();
+    
+    // Escuchar cambios en el DOM para actualizar textos dinámicos
+    const observer = new MutationObserver(function(mutations) {
+        let shouldUpdate = false;
+        mutations.forEach(function(mutation) {
+            if (mutation.addedNodes.length) {
+                shouldUpdate = true;
+            }
+        });
+        if (shouldUpdate) {
+            updateTexts();
+            updateActiveFlag();
+        }
+    });
+    
+    // Observar cambios en el cuerpo del documento
+    observer.observe(document.body, {
+        childList: true,
+        subtree: true
+    });
+    
+    console.log('Sistema de traducción inicializado. Idioma actual:', currentLanguage);
+}
+
+// Inicializar el sistema de traducción cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', function() {
+    // Esperar un momento para asegurar que el header se haya cargado
+    setTimeout(initializeTranslation, 500);
+});
+
+// Asegurar que la traducción se aplique después de cargar contenido dinámico
+window.addEventListener('load', function() {
+    // Volver a inicializar la traducción después de un breve retraso
+    // para asegurar que todo el contenido dinámico se haya cargado
+    setTimeout(initializeTranslation, 1000);
+});
+
+// Exportar funciones para uso global
+window.changeLanguage = changeLanguage;
+window.initializeTranslation = initializeTranslation;

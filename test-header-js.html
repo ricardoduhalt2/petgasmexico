@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PETGAS Header JavaScript Test</title>
+    
+    <!-- Header CSS Files -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-content {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .test-section {
+            background: white;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .test-button {
+            background: #0a4b2a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            margin: 0.25rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .test-button:hover {
+            background: #1abc9c;
+        }
+        
+        .status {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.85rem;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Include Header Component -->
+    <div id="header-container"></div>
+    
+    <div class="test-content">
+        <h1>PETGAS Header JavaScript Test</h1>
+        
+        <div class="test-section">
+            <h2>Mobile Menu Tests</h2>
+            <button class="test-button" onclick="testMobileMenuToggle()">Toggle Mobile Menu</button>
+            <button class="test-button" onclick="testMobileMenuClose()">Close Mobile Menu</button>
+            <button class="test-button" onclick="testMobileMenuState()">Check Menu State</button>
+            <div id="mobile-menu-status" class="status info">Mobile menu tests ready</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Language Selector Tests</h2>
+            <button class="test-button" onclick="testLanguageSwitch('es')">Switch to Spanish</button>
+            <button class="test-button" onclick="testLanguageSwitch('en')">Switch to English</button>
+            <button class="test-button" onclick="testCurrentLanguage()">Get Current Language</button>
+            <div id="language-status" class="status info">Language selector tests ready</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Marquee Tests</h2>
+            <button class="test-button" onclick="testMarqueeControl('start')">Start Marquee</button>
+            <button class="test-button" onclick="testMarqueeControl('stop')">Stop Marquee</button>
+            <button class="test-button" onclick="testMarqueeControl('toggle')">Toggle Marquee</button>
+            <button class="test-button" onclick="testMarqueeState()">Get Marquee State</button>
+            <div id="marquee-status" class="status info">Marquee tests ready</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Header Controller Tests</h2>
+            <button class="test-button" onclick="testHeaderState()">Get Header State</button>
+            <button class="test-button" onclick="testHeaderAPI()">Test Global API</button>
+            <div id="header-status" class="status info">Header controller tests ready</div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Event Monitoring</h2>
+            <div id="event-log" class="status info">Event log will appear here...</div>
+        </div>
+    </div>
+    
+    <!-- Header JavaScript Files -->
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/header-main.js"></script>
+    
+    <script>
+        // Load header component
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(html => {
+                document.getElementById('header-container').innerHTML = html;
+                
+                // Reinitialize components after loading HTML
+                setTimeout(() => {
+                    if (window.headerController) {
+                        window.headerController.initializeComponents();
+                    }
+                }, 100);
+            })
+            .catch(error => {
+                console.error('Error loading header:', error);
+                document.getElementById('header-container').innerHTML = 
+                    '<div style="padding: 1rem; background: #f8d7da; color: #721c24;">Error loading header component</div>';
+            });
+        
+        // Test functions
+        function testMobileMenuToggle() {
+            const status = document.getElementById('mobile-menu-status');
+            try {
+                if (window.mobileMenuController) {
+                    window.mobileMenuController.toggleMenu();
+                    status.className = 'status success';
+                    status.textContent = 'Mobile menu toggled successfully';
+                } else {
+                    throw new Error('Mobile menu controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testMobileMenuClose() {
+            const status = document.getElementById('mobile-menu-status');
+            try {
+                if (window.mobileMenuController) {
+                    window.mobileMenuController.forceClose();
+                    status.className = 'status success';
+                    status.textContent = 'Mobile menu closed successfully';
+                } else {
+                    throw new Error('Mobile menu controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testMobileMenuState() {
+            const status = document.getElementById('mobile-menu-status');
+            try {
+                if (window.mobileMenuController) {
+                    const isOpen = window.mobileMenuController.isMenuOpen();
+                    status.className = 'status info';
+                    status.textContent = `Mobile menu is ${isOpen ? 'open' : 'closed'}`;
+                } else {
+                    throw new Error('Mobile menu controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testLanguageSwitch(language) {
+            const status = document.getElementById('language-status');
+            try {
+                if (window.languageSelectorController) {
+                    window.languageSelectorController.setLanguage(language);
+                    status.className = 'status success';
+                    status.textContent = `Language switched to ${language}`;
+                } else {
+                    throw new Error('Language selector controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testCurrentLanguage() {
+            const status = document.getElementById('language-status');
+            try {
+                if (window.languageSelectorController) {
+                    const currentLang = window.languageSelectorController.getCurrentLanguage();
+                    status.className = 'status info';
+                    status.textContent = `Current language: ${currentLang}`;
+                } else {
+                    throw new Error('Language selector controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testMarqueeControl(action) {
+            const status = document.getElementById('marquee-status');
+            try {
+                if (window.marqueeController) {
+                    window.marqueeController[action]();
+                    status.className = 'status success';
+                    status.textContent = `Marquee ${action} executed successfully`;
+                } else {
+                    throw new Error('Marquee controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testMarqueeState() {
+            const status = document.getElementById('marquee-status');
+            try {
+                if (window.marqueeController) {
+                    const state = window.marqueeController.getState();
+                    status.className = 'status info';
+                    status.textContent = `Marquee state: ${JSON.stringify(state, null, 2)}`;
+                } else {
+                    throw new Error('Marquee controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testHeaderState() {
+            const status = document.getElementById('header-status');
+            try {
+                if (window.headerController) {
+                    const state = window.headerController.getState();
+                    status.className = 'status info';
+                    status.textContent = `Header state: ${JSON.stringify(state, null, 2)}`;
+                } else {
+                    throw new Error('Header controller not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        function testHeaderAPI() {
+            const status = document.getElementById('header-status');
+            try {
+                if (window.PETGAS && window.PETGAS.header) {
+                    const api = window.PETGAS.header;
+                    const state = api.getState();
+                    status.className = 'status success';
+                    status.textContent = `Global API working. State: ${JSON.stringify(state, null, 2)}`;
+                } else {
+                    throw new Error('Global PETGAS API not found');
+                }
+            } catch (error) {
+                status.className = 'status error';
+                status.textContent = 'Error: ' + error.message;
+            }
+        }
+        
+        // Event monitoring
+        const eventLog = document.getElementById('event-log');
+        let eventCount = 0;
+        
+        function logEvent(eventName, detail) {
+            eventCount++;
+            const timestamp = new Date().toLocaleTimeString();
+            eventLog.innerHTML = `[${eventCount}] ${timestamp} - ${eventName}: ${JSON.stringify(detail, null, 2)}<br>` + eventLog.innerHTML;
+            
+            // Keep only last 10 events
+            const lines = eventLog.innerHTML.split('<br>');
+            if (lines.length > 10) {
+                eventLog.innerHTML = lines.slice(0, 10).join('<br>');
+            }
+        }
+        
+        // Listen to all header events
+        document.addEventListener('headerInitialized', (e) => logEvent('headerInitialized', e.detail));
+        document.addEventListener('languageChanged', (e) => logEvent('languageChanged', e.detail));
+        document.addEventListener('marqueePaused', (e) => logEvent('marqueePaused', e.detail));
+        document.addEventListener('marqueeResumed', (e) => logEvent('marqueeResumed', e.detail));
+        document.addEventListener('headerResize', (e) => logEvent('headerResize', e.detail));
+    </script>
+</body>
+</html>

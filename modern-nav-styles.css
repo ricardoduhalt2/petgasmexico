@@ -1,0 +1,372 @@
+/* Modern Navigation Styles - Enhanced Design */
+
+:root {
+    /* Modern Green Color Palette */
+    --nav-primary: #0a4b2a;
+    --nav-secondary: #0d7a3d;
+    --nav-accent: #11914b;
+    --nav-accent-hover: #1abc9c;
+    --nav-text: #f0fdf4;
+    --nav-text-muted: #bbf7d0;
+    --nav-glass: rgba(10, 75, 42, 0.85);
+    --nav-glass-light: rgba(13, 122, 61, 0.7);
+    
+    /* Green Gradients */
+    --nav-gradient: linear-gradient(135deg, 
+        rgba(10, 75, 42, 0.95) 0%, 
+        rgba(13, 122, 61, 0.9) 50%, 
+        rgba(17, 145, 75, 0.1) 100%);
+    --nav-gradient-hover: linear-gradient(135deg, 
+        rgba(17, 145, 75, 0.2) 0%, 
+        rgba(10, 75, 42, 0.95) 100%);
+    
+    /* Green Shadows */
+    --nav-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+    --nav-shadow-hover: 0 12px 40px rgba(17, 145, 75, 0.15);
+    
+    /* Animation */
+    --nav-transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --nav-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Modern Desktop Navigation */
+.desktop-nav.modern {
+    background: var(--nav-gradient) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--nav-shadow) !important;
+    margin: 10px 20px !important;
+    padding: 0 2rem !important;
+    height: 70px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: var(--nav-transition) !important;
+}
+
+.desktop-nav.modern::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(17, 145, 75, 0.1), 
+        transparent);
+    transition: left 0.8s ease;
+    z-index: 1;
+}
+
+.desktop-nav.modern:hover::before {
+    left: 100%;
+}
+
+.desktop-nav.modern:hover {
+    box-shadow: var(--nav-shadow-hover) !important;
+    transform: translateY(-2px) !important;
+    border-color: rgba(17, 145, 75, 0.3) !important;
+}
+
+/* Modern Logo */
+.desktop-nav.modern .nav-logo {
+    position: relative !important;
+    z-index: 2 !important;
+    transition: var(--nav-transition) !important;
+}
+
+.desktop-nav.modern .nav-logo:hover {
+    transform: scale(1.05) rotate(2deg) !important;
+}
+
+.desktop-nav.modern .nav-logo img {
+    filter: drop-shadow(0 4px 8px rgba(17, 145, 75, 0.3)) !important;
+    transition: var(--nav-transition) !important;
+}
+
+.desktop-nav.modern .nav-logo:hover img {
+    filter: drop-shadow(0 6px 12px rgba(17, 145, 75, 0.5)) brightness(1.1) !important;
+}
+
+/* Modern Navigation Menu */
+.desktop-nav.modern .nav-menu {
+    position: relative !important;
+    z-index: 2 !important;
+    gap: 0.5rem !important;
+}
+
+.desktop-nav.modern .nav-link {
+    color: var(--nav-text) !important;
+    font-weight: 500 !important;
+    font-size: 0.9rem !important;
+    padding: 0.75rem 1.5rem !important;
+    border-radius: 12px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: var(--nav-transition) !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid transparent !important;
+}
+
+.desktop-nav.modern .nav-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--nav-gradient-hover);
+    transition: left 0.3s var(--nav-bounce);
+    z-index: -1;
+}
+
+.desktop-nav.modern .nav-link:hover::before {
+    left: 0;
+}
+
+.desktop-nav.modern .nav-link:hover {
+    color: var(--nav-text) !important;
+    transform: translateY(-2px) scale(1.05) !important;
+    border-color: rgba(17, 145, 75, 0.4) !important;
+    box-shadow: 0 8px 25px rgba(17, 145, 75, 0.2) !important;
+    text-shadow: 0 0 10px rgba(17, 145, 75, 0.5) !important;
+}
+
+.desktop-nav.modern .nav-link.active {
+    background: rgba(17, 145, 75, 0.2) !important;
+    color: var(--nav-text) !important;
+    border-color: rgba(17, 145, 75, 0.5) !important;
+    box-shadow: 0 4px 15px rgba(17, 145, 75, 0.3) !important;
+    text-shadow: 0 0 8px rgba(17, 145, 75, 0.4) !important;
+}
+
+.desktop-nav.modern .nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--nav-accent), transparent);
+    border-radius: 1px;
+    box-shadow: 0 0 10px var(--nav-accent);
+}
+
+/* Modern Language Selector */
+.desktop-nav.modern .language-selector {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    border-radius: 12px !important;
+    padding: 0.5rem !important;
+    backdrop-filter: blur(10px) !important;
+    position: relative !important;
+    z-index: 2 !important;
+    transition: var(--nav-transition) !important;
+}
+
+.desktop-nav.modern .language-selector:hover {
+    background: rgba(17, 145, 75, 0.15) !important;
+    border-color: rgba(17, 145, 75, 0.4) !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 4px 15px rgba(17, 145, 75, 0.2) !important;
+}
+
+.desktop-nav.modern .lang-btn {
+    color: var(--nav-text-muted) !important;
+    font-weight: 600 !important;
+    padding: 0.5rem 0.75rem !important;
+    border-radius: 8px !important;
+    transition: var(--nav-transition) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.desktop-nav.modern .lang-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(17, 145, 75, 0.3) 0%, transparent 70%);
+    transition: all 0.3s var(--nav-bounce);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.desktop-nav.modern .lang-btn:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.desktop-nav.modern .lang-btn:hover {
+    color: var(--nav-text) !important;
+    background: rgba(17, 145, 75, 0.2) !important;
+    transform: translateY(-1px) scale(1.1) !important;
+    text-shadow: 0 0 8px rgba(17, 145, 75, 0.5) !important;
+}
+
+.desktop-nav.modern .lang-btn.active {
+    background: rgba(17, 145, 75, 0.3) !important;
+    color: var(--nav-text) !important;
+    box-shadow: 0 0 15px rgba(17, 145, 75, 0.4) !important;
+    text-shadow: 0 0 10px rgba(17, 145, 75, 0.6) !important;
+}
+
+.desktop-nav.modern .lang-separator {
+    color: var(--nav-text-muted) !important;
+    opacity: 0.6 !important;
+    font-weight: 300 !important;
+}
+
+/* Modern Back-to-Top Button */
+.back-to-top-btn.modern {
+    background: var(--nav-gradient) !important;
+    border: 1px solid rgba(17, 145, 75, 0.3) !important;
+    border-radius: 16px !important;
+    width: 56px !important;
+    height: 56px !important;
+    box-shadow: var(--nav-shadow) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    color: var(--nav-text) !important;
+    font-size: 20px !important;
+    transition: var(--nav-transition) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.back-to-top-btn.modern::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(17, 145, 75, 0.4) 0%, transparent 70%);
+    transition: all 0.4s var(--nav-bounce);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+}
+
+.back-to-top-btn.modern:hover::before {
+    width: 120px;
+    height: 120px;
+}
+
+.back-to-top-btn.modern:hover {
+    transform: translateY(-4px) scale(1.1) rotate(5deg) !important;
+    box-shadow: 0 12px 40px rgba(17, 145, 75, 0.3) !important;
+    border-color: rgba(17, 145, 75, 0.6) !important;
+    color: var(--nav-text) !important;
+    text-shadow: 0 0 15px rgba(17, 145, 75, 0.8) !important;
+}
+
+.back-to-top-btn.modern:active {
+    transform: translateY(-2px) scale(1.05) !important;
+}
+
+.back-to-top-btn.modern i {
+    position: relative !important;
+    z-index: 2 !important;
+    transition: var(--nav-transition) !important;
+}
+
+.back-to-top-btn.modern:hover i {
+    transform: translateY(-2px) !important;
+}
+
+/* Pulse Animation for Back-to-Top */
+.back-to-top-btn.modern.pulse {
+    animation: modernPulse 2s infinite;
+}
+
+@keyframes modernPulse {
+    0% {
+        box-shadow: var(--nav-shadow), 0 0 0 0 rgba(17, 145, 75, 0.4);
+    }
+    50% {
+        box-shadow: var(--nav-shadow), 0 0 0 15px rgba(17, 145, 75, 0.1);
+    }
+    100% {
+        box-shadow: var(--nav-shadow), 0 0 0 0 rgba(17, 145, 75, 0);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1200px) {
+    .desktop-nav.modern {
+        margin: 8px 15px !important;
+        padding: 0 1.5rem !important;
+    }
+    
+    .desktop-nav.modern .nav-link {
+        padding: 0.6rem 1.2rem !important;
+        font-size: 0.85rem !important;
+    }
+}
+
+@media (max-width: 1024px) {
+    .desktop-nav.modern {
+        margin: 5px 10px !important;
+        padding: 0 1rem !important;
+        height: 65px !important;
+    }
+    
+    .desktop-nav.modern .nav-link {
+        padding: 0.5rem 1rem !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --nav-primary: #0f172a;
+        --nav-secondary: #1e293b;
+        --nav-text: #f8fafc;
+        --nav-text-muted: #cbd5e1;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+    .desktop-nav.modern {
+        background: #000 !important;
+        border: 2px solid #fff !important;
+    }
+    
+    .desktop-nav.modern .nav-link {
+        color: #fff !important;
+        border: 1px solid #fff !important;
+    }
+    
+    .desktop-nav.modern .nav-link:hover,
+    .desktop-nav.modern .nav-link.active {
+        background: #fff !important;
+        color: #000 !important;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .desktop-nav.modern,
+    .desktop-nav.modern *,
+    .back-to-top-btn.modern {
+        transition: none !important;
+        animation: none !important;
+    }
+    
+    .desktop-nav.modern:hover {
+        transform: none !important;
+    }
+    
+    .desktop-nav.modern .nav-link:hover {
+        transform: none !important;
+    }
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <title>Test - Mobile Header & Navigation</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Responsive Breakpoint System -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <!-- Smart Header Styles -->
+    <link rel="stylesheet" href="css/smart-header.css">
+    
+    <!-- Mobile Navigation Styles -->
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 200vh; /* Make page scrollable for testing */
+        }
+        
+        .test-content {
+            padding: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        .test-section h3 {
+            margin-top: 0;
+            color: #11914b;
+        }
+        
+        .test-button {
+            background: #11914b;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0.5rem;
+            font-family: inherit;
+            font-weight: 600;
+        }
+        
+        .test-button:hover {
+            background: #0d7a3d;
+        }
+        
+        .status {
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            font-weight: 600;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+    </style>
+</head>
+<body>
+    <!-- Test Header -->
+    <header class="site-header smart-header">
+        <nav class="desktop-nav">
+            <a href="/" class="nav-logo">
+                <img src="img/logo-header.png" alt="PETGAS Logo" style="height: 40px;">
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">INICIO</a></li>
+                <li><a href="#equipos" class="nav-link">EQUIPOS</a></li>
+                <li><a href="#combustibles" class="nav-link">COMBUSTIBLES</a></li>
+                <li><a href="#creditos" class="nav-link">CRÉDITOS</a></li>
+                <li><a href="#contacto" class="nav-link">CONTACTO</a></li>
+            </ul>
+            
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="es">ES</button>
+                <span class="lang-separator">/</span>
+                <button class="lang-btn" data-lang="en">EN</button>
+            </div>
+            
+            <button class="mobile-menu-toggle" aria-label="Menú" aria-expanded="false">
+                <span class="menu-icon">
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                    <span class="menu-line"></span>
+                </span>
+            </button>
+        </nav>
+    </header>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="mobile-menu mobile-menu-enhanced" aria-hidden="true">
+        <div class="mobile-menu-header">
+            <h2 class="sr-only">Menú de navegación</h2>
+            <button class="close-menu" aria-label="Cerrar menú">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <nav class="mobile-nav">
+            <a href="#inicio" class="mobile-nav-link active">INICIO</a>
+            <a href="#equipos" class="mobile-nav-link">EQUIPOS</a>
+            <a href="#combustibles" class="mobile-nav-link">COMBUSTIBLES</a>
+            <a href="#creditos" class="mobile-nav-link">CRÉDITOS</a>
+            <a href="#contacto" class="mobile-nav-link">CONTACTO</a>
+        </nav>
+        
+        <div class="mobile-language-selector">
+            <button class="lang-btn active" data-lang="es">ES</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+    </div>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay"></div>
+    
+    <!-- Test Content -->
+    <main class="test-content">
+        <h1>Mobile Header & Navigation Test</h1>
+        <p>This page tests the smart header behavior and full-screen mobile navigation menu.</p>
+        
+        <div class="test-section">
+            <h3>Smart Header Tests</h3>
+            <div id="header-status" class="status info">Testing header functionality...</div>
+            <button class="test-button" onclick="testHeaderVisibility()">Test Header Show/Hide</button>
+            <button class="test-button" onclick="testHeaderResize()">Test Header Resize</button>
+            <button class="test-button" onclick="testScrollBehavior()">Test Scroll Behavior</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Mobile Menu Tests</h3>
+            <div id="menu-status" class="status info">Testing mobile menu functionality...</div>
+            <button class="test-button" onclick="testMobileMenuToggle()">Test Menu Toggle</button>
+            <button class="test-button" onclick="testMobileMenuSwipe()">Test Swipe Gestures</button>
+            <button class="test-button" onclick="testMobileMenuKeyboard()">Test Keyboard Navigation</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Responsive Tests</h3>
+            <div id="responsive-status" class="status info">Testing responsive behavior...</div>
+            <button class="test-button" onclick="testBreakpoints()">Test Breakpoints</button>
+            <button class="test-button" onclick="testTouchTargets()">Test Touch Targets</button>
+            <button class="test-button" onclick="testAccessibility()">Test Accessibility</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Device Information</h3>
+            <div id="device-info" class="status info">Loading device information...</div>
+        </div>
+        
+        <!-- Spacer content for scroll testing -->
+        <div style="height: 100vh; background: linear-gradient(45deg, #f0f0f0, #e0e0e0); margin: 2rem 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: #666;">
+            Scroll Test Area
+        </div>
+        
+        <div style="height: 50vh; background: linear-gradient(45deg, #e0e0e0, #d0d0d0); margin: 2rem 0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: #666;">
+            More Content for Scrolling
+        </div>
+    </main>
+    
+    <!-- Scripts -->
+    <script src="js/smart-header.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    
+    <script>
+        // Test functions
+        function testHeaderVisibility() {
+            const status = document.getElementById('header-status');
+            const header = document.querySelector('.smart-header');
+            
+            if (window.smartHeader) {
+                status.className = 'status success';
+                status.textContent = 'Smart header instance found and working!';
+                
+                // Test show/hide
+                setTimeout(() => {
+                    window.smartHeader.forceHide();
+                    status.textContent = 'Header hidden - testing...';
+                }, 1000);
+                
+                setTimeout(() => {
+                    window.smartHeader.forceShow();
+                    status.textContent = 'Header shown - test complete!';
+                }, 2000);
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Smart header not found!';
+            }
+        }
+        
+        function testHeaderResize() {
+            const status = document.getElementById('header-status');
+            const header = document.querySelector('.smart-header');
+            
+            if (window.DeviceDetection) {
+                const deviceType = window.DeviceDetection.isMobile() ? 'Mobile' : 
+                                 window.DeviceDetection.isTablet() ? 'Tablet' : 'Desktop';
+                const hasTouch = window.DeviceDetection.hasTouch() ? 'Yes' : 'No';
+                const viewport = window.DeviceDetection.getViewportSize();
+                
+                status.className = 'status success';
+                status.textContent = `Device: ${deviceType}, Touch: ${hasTouch}, Size: ${viewport.width}x${viewport.height}`;
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Device detection not available!';
+            }
+        }
+        
+        function testScrollBehavior() {
+            const status = document.getElementById('header-status');
+            
+            // Scroll down
+            window.scrollTo({ top: 500, behavior: 'smooth' });
+            status.className = 'status info';
+            status.textContent = 'Scrolling down - header should hide...';
+            
+            setTimeout(() => {
+                // Scroll up
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                status.textContent = 'Scrolling up - header should show...';
+                
+                setTimeout(() => {
+                    status.className = 'status success';
+                    status.textContent = 'Scroll behavior test complete!';
+                }, 1000);
+            }, 2000);
+        }
+        
+        function testMobileMenuToggle() {
+            const status = document.getElementById('menu-status');
+            
+            if (window.mobileMenu) {
+                status.className = 'status success';
+                status.textContent = 'Mobile menu instance found!';
+                
+                // Test open
+                setTimeout(() => {
+                    window.mobileMenu.open();
+                    status.textContent = 'Menu opened - testing...';
+                }, 1000);
+                
+                setTimeout(() => {
+                    window.mobileMenu.close();
+                    status.textContent = 'Menu closed - test complete!';
+                }, 3000);
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Mobile menu not found!';
+            }
+        }
+        
+        function testMobileMenuSwipe() {
+            const status = document.getElementById('menu-status');
+            status.className = 'status info';
+            status.textContent = 'Swipe gestures are automatically enabled on touch devices!';
+        }
+        
+        function testMobileMenuKeyboard() {
+            const status = document.getElementById('menu-status');
+            status.className = 'status info';
+            status.textContent = 'Try pressing Escape key when menu is open, or Tab to navigate!';
+        }
+        
+        function testBreakpoints() {
+            const status = document.getElementById('responsive-status');
+            const width = window.innerWidth;
+            
+            let breakpoint = 'Unknown';
+            if (width < 390) breakpoint = 'iPhone SE (xs)';
+            else if (width < 428) breakpoint = 'iPhone 12/13/14 (sm)';
+            else if (width < 768) breakpoint = 'iPhone Plus (md)';
+            else if (width < 1024) breakpoint = 'iPad (lg)';
+            else breakpoint = 'Desktop (xl+)';
+            
+            status.className = 'status success';
+            status.textContent = `Current breakpoint: ${breakpoint} (${width}px)`;
+        }
+        
+        function testTouchTargets() {
+            const status = document.getElementById('responsive-status');
+            const links = document.querySelectorAll('.nav-link, .mobile-nav-link, .lang-btn');
+            let minSize = Infinity;
+            
+            links.forEach(link => {
+                const rect = link.getBoundingClientRect();
+                const size = Math.min(rect.width, rect.height);
+                if (size < minSize) minSize = size;
+            });
+            
+            if (minSize >= 44) {
+                status.className = 'status success';
+                status.textContent = `Touch targets OK! Minimum size: ${Math.round(minSize)}px`;
+            } else {
+                status.className = 'status error';
+                status.textContent = `Touch targets too small! Minimum size: ${Math.round(minSize)}px (should be 44px+)`;
+            }
+        }
+        
+        function testAccessibility() {
+            const status = document.getElementById('responsive-status');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            const hasAriaExpanded = menuToggle.hasAttribute('aria-expanded');
+            const hasAriaHidden = mobileMenu.hasAttribute('aria-hidden');
+            const hasAriaLabel = menuToggle.hasAttribute('aria-label');
+            
+            if (hasAriaExpanded && hasAriaHidden && hasAriaLabel) {
+                status.className = 'status success';
+                status.textContent = 'Accessibility attributes present!';
+            } else {
+                status.className = 'status error';
+                status.textContent = 'Missing accessibility attributes!';
+            }
+        }
+        
+        // Initialize device info
+        function updateDeviceInfo() {
+            const deviceInfo = document.getElementById('device-info');
+            
+            if (window.DeviceDetection) {
+                const info = {
+                    isIPhone: window.DeviceDetection.isIPhone(),
+                    isIPad: window.DeviceDetection.isIPad(),
+                    isMobile: window.DeviceDetection.isMobile(),
+                    isTablet: window.DeviceDetection.isTablet(),
+                    isDesktop: window.DeviceDetection.isDesktop(),
+                    hasTouch: window.DeviceDetection.hasTouch(),
+                    hasHover: window.DeviceDetection.hasHover(),
+                    viewport: window.DeviceDetection.getViewportSize(),
+                    density: window.DeviceDetection.getScreenDensity(),
+                    orientation: window.DeviceDetection.isLandscape() ? 'Landscape' : 'Portrait'
+                };
+                
+                deviceInfo.className = 'status success';
+                deviceInfo.innerHTML = `
+                    <strong>Device Detection:</strong><br>
+                    iPhone: ${info.isIPhone}, iPad: ${info.isIPad}<br>
+                    Mobile: ${info.isMobile}, Tablet: ${info.isTablet}, Desktop: ${info.isDesktop}<br>
+                    Touch: ${info.hasTouch}, Hover: ${info.hasHover}<br>
+                    Viewport: ${info.viewport.width}x${info.viewport.height}<br>
+                    Density: ${info.density}x, Orientation: ${info.orientation}
+                `;
+            } else {
+                deviceInfo.className = 'status error';
+                deviceInfo.textContent = 'Device detection not available!';
+            }
+        }
+        
+        // Initialize tests when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(updateDeviceInfo, 1000);
+            
+            // Listen for custom events
+            document.addEventListener('headerShown', function(e) {
+                console.log('Header shown event:', e.detail);
+            });
+            
+            document.addEventListener('headerHidden', function(e) {
+                console.log('Header hidden event:', e.detail);
+            });
+            
+            document.addEventListener('menuOpened', function(e) {
+                console.log('Menu opened event:', e.detail);
+            });
+            
+            document.addEventListener('menuClosed', function(e) {
+                console.log('Menu closed event:', e.detail);
+            });
+        });
+        
+        // Update device info on resize
+        window.addEventListener('resize', updateDeviceInfo);
+    </script>
+</body>
+</html>

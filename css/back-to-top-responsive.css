@@ -1,0 +1,238 @@
+/**
+ * Responsive Back-to-Top Button Styles
+ * Task 6.1: Create responsive back-to-top button
+ * Requirements: 8.1, 8.2, 8.3, 8.5
+ */
+
+/* Import responsive breakpoint system */
+@import url('responsive-breakpoints.css');
+
+/* Back-to-Top Button Base Styles */
+.back-to-top-btn {
+    position: fixed;
+    z-index: 999;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #11914b, #0d7a3d);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 20px rgba(17, 145, 75, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    
+    /* Mobile positioning - thumb-friendly (20px from edges) */
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+    
+    /* Initial hidden state */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100px);
+    pointer-events: none;
+}
+
+/* iPad responsive sizing */
+@media (min-width: 48em) {
+    .back-to-top-btn {
+        bottom: 30px;
+        right: 30px;
+        width: 52px;
+        height: 52px;
+        font-size: 20px;
+    }
+}
+
+/* Desktop responsive sizing */
+@media (min-width: 64em) {
+    .back-to-top-btn {
+        bottom: 40px;
+        right: 40px;
+        width: 56px;
+        height: 56px;
+        font-size: 22px;
+    }
+}
+
+/* Visible state with smooth transitions */
+.back-to-top-btn.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+/* Hidden state animation */
+.back-to-top-btn.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(100px);
+    pointer-events: none;
+}
+
+/* Touch feedback for mobile devices */
+.back-to-top-btn:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* Desktop hover effects (only on devices that support hover) */
+@media (hover: hover) {
+    .back-to-top-btn:hover {
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 30px rgba(17, 145, 75, 0.4);
+        background: linear-gradient(135deg, #0d7a3d, #0a5f2f);
+    }
+    
+    .back-to-top-btn:hover:active {
+        transform: translateY(-1px) scale(1.02);
+    }
+}
+
+/* Focus styles for keyboard accessibility */
+.back-to-top-btn:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 3px;
+}
+
+/* Enhanced mobile touch target (minimum 44px as per Apple guidelines) */
+@media (max-width: 47.9375em) {
+    .back-to-top-btn {
+        /* Ensure minimum touch target size */
+        min-width: 48px;
+        min-height: 48px;
+        
+        /* Optimize for thumb reach on mobile */
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Landscape mobile adjustments */
+@media (max-width: 47.9375em) and (orientation: landscape) {
+    .back-to-top-btn {
+        bottom: 15px;
+        right: 15px;
+        width: 44px;
+        height: 44px;
+        font-size: 16px;
+    }
+}
+
+/* High DPI displays optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .back-to-top-btn {
+        border: 0.5px solid rgba(255, 255, 255, 0.1);
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .back-to-top-btn {
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    
+    .back-to-top-btn:hover {
+        transform: none;
+    }
+    
+    .back-to-top-btn:active {
+        transform: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .back-to-top-btn {
+        background: linear-gradient(135deg, #0d7a3d, #11914b);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    
+    @media (hover: hover) {
+        .back-to-top-btn:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+    }
+}
+
+/* Animation keyframes for smooth show/hide */
+@keyframes backToTopShow {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(100px) scale(0.8);
+    }
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes backToTopHide {
+    from {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(100px) scale(0.8);
+    }
+}
+
+/* Apply animations when classes are toggled */
+.back-to-top-btn.animate-show {
+    animation: backToTopShow 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.back-to-top-btn.animate-hide {
+    animation: backToTopHide 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Pulse effect for better visibility */
+.back-to-top-btn.pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 4px 20px rgba(17, 145, 75, 0.3);
+    }
+    50% {
+        box-shadow: 0 4px 20px rgba(17, 145, 75, 0.6), 0 0 0 8px rgba(17, 145, 75, 0.1);
+    }
+    100% {
+        box-shadow: 0 4px 20px rgba(17, 145, 75, 0.3);
+    }
+}
+
+/* Safe area insets for devices with notches */
+@supports (bottom: env(safe-area-inset-bottom)) {
+    .back-to-top-btn {
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        right: calc(20px + env(safe-area-inset-right));
+    }
+    
+    @media (min-width: 48em) {
+        .back-to-top-btn {
+            bottom: calc(30px + env(safe-area-inset-bottom));
+            right: calc(30px + env(safe-area-inset-right));
+        }
+    }
+    
+    @media (min-width: 64em) {
+        .back-to-top-btn {
+            bottom: calc(40px + env(safe-area-inset-bottom));
+            right: calc(40px + env(safe-area-inset-right));
+        }
+    }
+}

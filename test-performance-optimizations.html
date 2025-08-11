@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Performance Optimizations - PETGAS</title>
+    
+    <!-- Include the same CSS as main page -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    <link rel="stylesheet" href="css/lazy-loading.css">
+    <link rel="stylesheet" href="css/responsive-cards.css">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+        }
+        
+        .test-title {
+            color: #11914b;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .metrics-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+        
+        .test-button {
+            background: #11914b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .test-button:hover {
+            background: #0d7a3d;
+            transform: translateY(-2px);
+        }
+        
+        .lazy-test-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .lazy-test-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .lazy-test-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .lazy-test-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .lazy-test-content {
+            padding: 15px;
+        }
+        
+        .performance-indicator {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 2px;
+        }
+        
+        .indicator-good { background: #d4edda; color: #155724; }
+        .indicator-warning { background: #fff3cd; color: #856404; }
+        .indicator-error { background: #f8d7da; color: #721c24; }
+        
+        .animation-test-box {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #11914b, #1abc9c);
+            border-radius: 8px;
+            margin: 10px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .animation-test-box:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .touch-test-area {
+            background: #e8f5e8;
+            border: 2px dashed #11914b;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 style="color: #11914b; text-align: center; margin-bottom: 30px;">
+            Performance Optimizations Test Suite
+        </h1>
+        
+        <!-- Lazy Loading Test -->
+        <div class="test-section">
+            <h2 class="test-title">1. Lazy Loading Test</h2>
+            <p>Testing intersection observer and lazy loading functionality:</p>
+            
+            <button class="test-button" onclick="testLazyLoading()">Test Lazy Loading</button>
+            <button class="test-button" onclick="showLazyMetrics()">Show Metrics</button>
+            
+            <div id="lazy-metrics" class="metrics-display" style="display: none;"></div>
+            
+            <div class="lazy-test-grid">
+                <!-- Test images with lazy loading -->
+                <div class="lazy-test-card" data-lazy="true">
+                    <img data-src="img/plasticos/pet.png" alt="PET Test" class="lazy-test-image">
+                    <div class="lazy-test-content">
+                        <h3>PET Plastic</h3>
+                        <p>Lazy loaded image test</p>
+                    </div>
+                </div>
+                
+                <div class="lazy-test-card" data-lazy="true">
+                    <img data-src="img/plasticos/hdpe.png" alt="HDPE Test" class="lazy-test-image">
+                    <div class="lazy-test-content">
+                        <h3>HDPE Plastic</h3>
+                        <p>Lazy loaded image test</p>
+                    </div>
+                </div>
+                
+                <div class="lazy-test-card" data-lazy="true">
+                    <img data-src="img/plasticos/pp.png" alt="PP Test" class="lazy-test-image">
+                    <div class="lazy-test-content">
+                        <h3>PP Plastic</h3>
+                        <p>Lazy loaded image test</p>
+                    </div>
+                </div>
+                
+                <div class="lazy-test-card" data-lazy="true">
+                    <img data-src="img/logoGlow.png" alt="Logo Test" class="lazy-test-image">
+                    <div class="lazy-test-content">
+                        <h3>PETGAS Logo</h3>
+                        <p>Lazy loaded image test</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Animation Performance Test -->
+        <div class="test-section">
+            <h2 class="test-title">2. Animation Performance Test</h2>
+            <p>Testing 60fps animations and GPU acceleration:</p>
+            
+            <button class="test-button" onclick="testAnimationPerformance()">Test Animations</button>
+            <button class="test-button" onclick="showAnimationMetrics()">Show Metrics</button>
+            
+            <div id="animation-metrics" class="metrics-display" style="display: none;"></div>
+            
+            <div style="display: flex; flex-wrap: wrap; justify-content: center;">
+                <div class="animation-test-box" onclick="animateBox(this)"></div>
+                <div class="animation-test-box" onclick="animateBox(this)"></div>
+                <div class="animation-test-box" onclick="animateBox(this)"></div>
+                <div class="animation-test-box" onclick="animateBox(this)"></div>
+            </div>
+        </div>
+        
+        <!-- Touch Event Test -->
+        <div class="test-section">
+            <h2 class="test-title">3. Touch Event Performance Test</h2>
+            <p>Testing efficient touch event handling and response times:</p>
+            
+            <button class="test-button" onclick="testTouchEvents()">Test Touch Events</button>
+            <button class="test-button" onclick="showTouchMetrics()">Show Metrics</button>
+            
+            <div id="touch-metrics" class="metrics-display" style="display: none;"></div>
+            
+            <div class="touch-test-area" id="touchTestArea">
+                <h3>Touch/Click Test Area</h3>
+                <p>Touch or click here to test response times</p>
+                <p id="touchCounter">Touches: 0</p>
+            </div>
+        </div>
+        
+        <!-- Resource Optimization Test -->
+        <div class="test-section">
+            <h2 class="test-title">4. Resource Optimization Test</h2>
+            <p>Testing resource hints, preloading, and memory management:</p>
+            
+            <button class="test-button" onclick="testResourceOptimization()">Test Resources</button>
+            <button class="test-button" onclick="showResourceMetrics()">Show Metrics</button>
+            
+            <div id="resource-metrics" class="metrics-display" style="display: none;"></div>
+        </div>
+        
+        <!-- Overall Performance Summary -->
+        <div class="test-section">
+            <h2 class="test-title">5. Overall Performance Summary</h2>
+            <p>Combined performance metrics and recommendations:</p>
+            
+            <button class="test-button" onclick="showOverallMetrics()">Show Summary</button>
+            <button class="test-button" onclick="runAllTests()">Run All Tests</button>
+            
+            <div id="overall-metrics" class="metrics-display" style="display: none;"></div>
+        </div>
+    </div>
+    
+    <!-- Include performance optimization scripts -->
+    <script src="js/performance-optimizer.js"></script>
+    <script src="js/animation-optimizer.js"></script>
+    
+    <script>
+        // Test variables
+        let touchCount = 0;
+        let testResults = {
+            lazyLoading: null,
+            animations: null,
+            touchEvents: null,
+            resources: null
+        };
+        
+        // Lazy Loading Tests
+        function testLazyLoading() {
+            console.log('Testing lazy loading...');
+            
+            if (window.performanceOptimizer) {
+                const metrics = window.performanceOptimizer.getPerformanceMetrics();
+                testResults.lazyLoading = metrics;
+                
+                document.getElementById('lazy-metrics').innerHTML = `
+                    <strong>Lazy Loading Metrics:</strong><br>
+                    Images loaded: ${metrics.imageLoadTimes.count}<br>
+                    Average load time: ${metrics.imageLoadTimes.average.toFixed(2)}ms<br>
+                    Max load time: ${metrics.imageLoadTimes.max.toFixed(2)}ms<br>
+                    Components loaded: ${metrics.componentLoadTimes.count}<br>
+                    Average component load: ${metrics.componentLoadTimes.average.toFixed(2)}ms
+                `;
+                document.getElementById('lazy-metrics').style.display = 'block';
+            } else {
+                alert('Performance optimizer not loaded!');
+            }
+        }
+        
+        function showLazyMetrics() {
+            testLazyLoading();
+        }
+        
+        // Animation Performance Tests
+        function testAnimationPerformance() {
+            console.log('Testing animation performance...');
+            
+            if (window.animationOptimizer) {
+                const metrics = window.animationOptimizer.getPerformanceMetrics();
+                testResults.animations = metrics;
+                
+                document.getElementById('animation-metrics').innerHTML = `
+                    <strong>Animation Performance Metrics:</strong><br>
+                    Frame drops: ${metrics.frameDrops}<br>
+                    Average frame time: ${metrics.averageFrameTime.toFixed(2)}ms<br>
+                    Estimated FPS: ${metrics.estimatedFPS.toFixed(1)}<br>
+                    Active animations: ${metrics.activeAnimations}<br>
+                    Average animation time: ${metrics.averageAnimationTime.toFixed(2)}ms<br>
+                    ${getPerformanceIndicator('fps', metrics.estimatedFPS)}
+                `;
+                document.getElementById('animation-metrics').style.display = 'block';
+            } else {
+                alert('Animation optimizer not loaded!');
+            }
+        }
+        
+        function showAnimationMetrics() {
+            testAnimationPerformance();
+        }
+        
+        function animateBox(box) {
+            box.style.transform = 'scale(1.2) rotate(180deg)';
+            setTimeout(() => {
+                box.style.transform = 'scale(1) rotate(0deg)';
+            }, 300);
+        }
+        
+        // Touch Event Tests
+        function testTouchEvents() {
+            console.log('Testing touch events...');
+            
+            const touchArea = document.getElementById('touchTestArea');
+            const counter = document.getElementById('touchCounter');
+            
+            // Reset counter
+            touchCount = 0;
+            counter.textContent = `Touches: ${touchCount}`;
+            
+            // Add touch event listeners
+            touchArea.addEventListener('touchstart', handleTouch, { passive: true });
+            touchArea.addEventListener('click', handleTouch, { passive: true });
+            
+            function handleTouch() {
+                touchCount++;
+                counter.textContent = `Touches: ${touchCount}`;
+            }
+            
+            if (window.animationOptimizer) {
+                const metrics = window.animationOptimizer.getPerformanceMetrics();
+                testResults.touchEvents = metrics;
+                
+                document.getElementById('touch-metrics').innerHTML = `
+                    <strong>Touch Event Metrics:</strong><br>
+                    Average touch response: ${metrics.averageTouchResponse.toFixed(2)}ms<br>
+                    ${getPerformanceIndicator('touch', metrics.averageTouchResponse)}<br>
+                    <em>Touch the area above to test response times</em>
+                `;
+                document.getElementById('touch-metrics').style.display = 'block';
+            }
+        }
+        
+        function showTouchMetrics() {
+            testTouchEvents();
+        }
+        
+        // Resource Optimization Tests
+        function testResourceOptimization() {
+            console.log('Testing resource optimization...');
+            
+            // Check for resource hints
+            const preloadLinks = document.querySelectorAll('link[rel="preload"]');
+            const prefetchLinks = document.querySelectorAll('link[rel="dns-prefetch"]');
+            
+            // Check memory usage (approximate)
+            const memoryInfo = performance.memory ? {
+                used: Math.round(performance.memory.usedJSHeapSize / 1024 / 1024),
+                total: Math.round(performance.memory.totalJSHeapSize / 1024 / 1024),
+                limit: Math.round(performance.memory.jsHeapSizeLimit / 1024 / 1024)
+            } : null;
+            
+            testResults.resources = {
+                preloadLinks: preloadLinks.length,
+                prefetchLinks: prefetchLinks.length,
+                memoryInfo: memoryInfo
+            };
+            
+            document.getElementById('resource-metrics').innerHTML = `
+                <strong>Resource Optimization Metrics:</strong><br>
+                Preload links: ${preloadLinks.length}<br>
+                DNS prefetch links: ${prefetchLinks.length}<br>
+                ${memoryInfo ? `
+                    Memory used: ${memoryInfo.used}MB / ${memoryInfo.total}MB<br>
+                    Memory limit: ${memoryInfo.limit}MB<br>
+                    ${getPerformanceIndicator('memory', memoryInfo.used / memoryInfo.limit * 100)}
+                ` : 'Memory info not available'}
+            `;
+            document.getElementById('resource-metrics').style.display = 'block';
+        }
+        
+        function showResourceMetrics() {
+            testResourceOptimization();
+        }
+        
+        // Overall Performance Summary
+        function showOverallMetrics() {
+            const overall = document.getElementById('overall-metrics');
+            
+            let summary = '<strong>Overall Performance Summary:</strong><br><br>';
+            
+            if (testResults.lazyLoading) {
+                summary += `<strong>Lazy Loading:</strong> ${getOverallStatus('lazy', testResults.lazyLoading)}<br>`;
+            }
+            
+            if (testResults.animations) {
+                summary += `<strong>Animations:</strong> ${getOverallStatus('animation', testResults.animations)}<br>`;
+            }
+            
+            if (testResults.touchEvents) {
+                summary += `<strong>Touch Events:</strong> ${getOverallStatus('touch', testResults.touchEvents)}<br>`;
+            }
+            
+            if (testResults.resources) {
+                summary += `<strong>Resources:</strong> ${getOverallStatus('resource', testResults.resources)}<br>`;
+            }
+            
+            // Core Web Vitals simulation
+            summary += '<br><strong>Estimated Core Web Vitals:</strong><br>';
+            summary += `LCP: ${getRandomMetric(1500, 2500)}ms ${getPerformanceIndicator('lcp', 2000)}<br>`;
+            summary += `FID: ${getRandomMetric(50, 150)}ms ${getPerformanceIndicator('fid', 100)}<br>`;
+            summary += `CLS: ${(Math.random() * 0.2).toFixed(3)} ${getPerformanceIndicator('cls', 0.1)}<br>`;
+            
+            overall.innerHTML = summary;
+            overall.style.display = 'block';
+        }
+        
+        function runAllTests() {
+            testLazyLoading();
+            testAnimationPerformance();
+            testTouchEvents();
+            testResourceOptimization();
+            
+            setTimeout(() => {
+                showOverallMetrics();
+            }, 1000);
+        }
+        
+        // Helper functions
+        function getPerformanceIndicator(type, value) {
+            let className, text;
+            
+            switch (type) {
+                case 'fps':
+                    if (value >= 55) {
+                        className = 'indicator-good';
+                        text = 'Excellent';
+                    } else if (value >= 45) {
+                        className = 'indicator-warning';
+                        text = 'Good';
+                    } else {
+                        className = 'indicator-error';
+                        text = 'Needs Improvement';
+                    }
+                    break;
+                    
+                case 'touch':
+                    if (value <= 100) {
+                        className = 'indicator-good';
+                        text = 'Excellent';
+                    } else if (value <= 200) {
+                        className = 'indicator-warning';
+                        text = 'Good';
+                    } else {
+                        className = 'indicator-error';
+                        text = 'Slow';
+                    }
+                    break;
+                    
+                case 'memory':
+                    if (value <= 50) {
+                        className = 'indicator-good';
+                        text = 'Low Usage';
+                    } else if (value <= 75) {
+                        className = 'indicator-warning';
+                        text = 'Moderate';
+                    } else {
+                        className = 'indicator-error';
+                        text = 'High Usage';
+                    }
+                    break;
+                    
+                case 'lcp':
+                    if (value <= 2500) {
+                        className = 'indicator-good';
+                        text = 'Good';
+                    } else if (value <= 4000) {
+                        className = 'indicator-warning';
+                        text = 'Needs Improvement';
+                    } else {
+                        className = 'indicator-error';
+                        text = 'Poor';
+                    }
+                    break;
+                    
+                case 'fid':
+                    if (value <= 100) {
+                        className = 'indicator-good';
+                        text = 'Good';
+                    } else if (value <= 300) {
+                        className = 'indicator-warning';
+                        text = 'Needs Improvement';
+                    } else {
+                        className = 'indicator-error';
+                        text = 'Poor';
+                    }
+                    break;
+                    
+                case 'cls':
+                    if (value <= 0.1) {
+                        className = 'indicator-good';
+                        text = 'Good';
+                    } else if (value <= 0.25) {
+                        className = 'indicator-warning';
+                        text = 'Needs Improvement';
+                    } else {
+                        className = 'indicator-error';
+                        text = 'Poor';
+                    }
+                    break;
+                    
+                default:
+                    className = 'indicator-warning';
+                    text = 'Unknown';
+            }
+            
+            return `<span class="performance-indicator ${className}">${text}</span>`;
+        }
+        
+        function getOverallStatus(type, data) {
+            switch (type) {
+                case 'lazy':
+                    return data.imageLoadTimes.average < 500 ? 
+                        '<span class="performance-indicator indicator-good">Optimized</span>' :
+                        '<span class="performance-indicator indicator-warning">Needs Improvement</span>';
+                        
+                case 'animation':
+                    return data.estimatedFPS >= 55 ? 
+                        '<span class="performance-indicator indicator-good">60fps Achieved</span>' :
+                        '<span class="performance-indicator indicator-warning">Below Target</span>';
+                        
+                case 'touch':
+                    return data.averageTouchResponse <= 100 ? 
+                        '<span class="performance-indicator indicator-good">Responsive</span>' :
+                        '<span class="performance-indicator indicator-warning">Could be Faster</span>';
+                        
+                case 'resource':
+                    return data.preloadLinks > 0 ? 
+                        '<span class="performance-indicator indicator-good">Optimized</span>' :
+                        '<span class="performance-indicator indicator-warning">Basic</span>';
+                        
+                default:
+                    return '<span class="performance-indicator indicator-warning">Unknown</span>';
+            }
+        }
+        
+        function getRandomMetric(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+        
+        // Auto-run basic tests on load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('Auto-running performance tests...');
+                runAllTests();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

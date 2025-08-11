@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es" data-language="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestros Equipos - PETGAS México</title>
+    <meta name="description" data-translate-content="meta_description" content="Conoce nuestros equipos de pirólisis para transformar residuos plásticos en combustibles limpios y sostenibles.">
+    
+    <!-- Meta Tags para SEO y Redes Sociales -->
+    <meta name="keywords" content="pirólisis, reciclaje, plástico, combustibles limpios, energía sostenible, medio ambiente, PETGAS, México">
+    <meta name="author" content="PETGAS México">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" data-translate-content="og_url" content="https://petgas.mx/maquinas.html">
+    <meta property="og:title" data-translate-content="og_title" content="Nuestros Equipos de Pirólisis - PETGAS México">
+    <meta property="og:description" data-translate-content="og_description" content="Conoce nuestros equipos de pirólisis para transformar residuos plásticos en combustibles limpios y sostenibles.">
+    <meta property="og:image" content="https://petgas.mx/img/og-image.jpg">
+    
+    <!-- Title with translation support -->
+    <title data-translate="page_title">Nuestros Equipos - PETGAS México</title>
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://petgas.mx/maquinas.html">
+    <meta property="twitter:title" content="Nuestros Equipos de Pirólisis - PETGAS México">
+    <meta property="twitter:description" content="Conoce nuestros equipos de pirólisis para transformar residuos plásticos en combustibles limpios y sostenibles.">
+    <meta property="twitter:image" content="https://petgas.mx/img/og-image.jpg">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="img/logoGlow.png" type="image/png">
+    <link rel="shortcut icon" href="img/logoGlow.png" type="image/png">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/flags.css">
+    <link rel="stylesheet" href="css/enhanced-contrast-colors.css">
+    <link rel="stylesheet" href="css/hero-common.css">
+    <link rel="stylesheet" href="css/maquinas-desktop.css">
+    <link rel="stylesheet" href="css/maquinas-custom.css" id="maquinas-custom-css">
+    
+    <!-- Header Styles -->
+    <link rel="stylesheet" href="css/header-common.css">
+    <link rel="stylesheet" href="css/marquee.css">
+    <link rel="stylesheet" href="css/desktop-nav.css">
+    <link rel="stylesheet" href="css/mobile-nav.css">
+    <!-- Resolution handler will load appropriate styles -->
+    <script src="js/resolution-handler.js"></script>
+    <style>
+
+        
+
+        
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .equipment-card {
+            background: linear-gradient(145deg, #fff, #f8f9fa);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .equipment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #0a4b2a, #1abc9c);
+            transition: height 0.3s ease;
+            z-index: -1;
+        }
+        
+        .equipment-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(10, 75, 42, 0.15);
+        }
+        
+        .equipment-card:hover::before {
+            height: 6px;
+        }
+        
+        .equipment-image-container {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+        
+        .equipment-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            border-bottom: 4px solid transparent;
+            background: linear-gradient(white, white) padding-box,
+                        linear-gradient(90deg, #0a4b2a, #1abc9c) border-box;
+        }
+        
+        .equipment-card:hover .equipment-image {
+            transform: scale(1.03);
+        }
+        
+        .equipment-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #0a4b2a, #1abc9c);
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .equipment-info {
+            padding: 25px;
+            position: relative;
+        }
+        
+        .equipment-info h3 {
+            margin: 0 0 15px 0;
+            color: #0a4b2a;
+            font-size: 1.6rem;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .equipment-info h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #0a4b2a, #1abc9c);
+            transition: width 0.3s ease;
+        }
+        
+        .equipment-card:hover .equipment-info h3::after {
+            width: 80px;
+        }
+        
+        .equipment-info p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .equipment-specs {
+            margin: 20px 0;
+            padding: 0;
+        }
+        
+        .equipment-specs p {
+            margin: 0 0 12px 0;
+            display: flex;
+            align-items: flex-start;
+            color: #444;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 28px;
+        }
+        
+        .equipment-specs p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .equipment-specs i {
+            position: absolute;
+            left: 0;
+            top: 3px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #0a4b2a, #1abc9c);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 10px;
+            margin-right: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .equipment-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a4b2a, #1abc9c);
+            color: white;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(10, 75, 42, 0.2);
+        }
+        
+        .equipment-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1abc9c, #0a4b2a);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .equipment-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(10, 75, 42, 0.3);
+        }
+        
+        .equipment-cta:hover::before {
+            opacity: 1;
+        }
+        
+        .equipment-cta i {
+            margin-left: 10px;
+            transition: transform 0.3s ease;
+            font-size: 0.9em;
+        }
+        
+        .equipment-cta:hover i {
+            transform: translateX(4px);
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @media (max-width: 768px) {
+            .equipment-grid {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+            
+            .equipment-hero {
+                padding: 100px 20px 60px;
+            }
+            
+            .equipment-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .equipment-hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body data-page="maquinas">
+    <!-- Header Component -->
+    <div id="header-container"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="800">
+            <h1 class="hero-title">Nuestras Plantas de Pirólisis NO Catalítica</h1>
+            <p class="hero-subtitle">Soluciones industriales para la transformación de residuos plásticos en combustibles limpios y sostenibles</p>
+        </div>
+        <div class="hero-particles"></div>
+        <style>
+            .hero {
+                background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.6)), url('img/03/fondo-web_2.jpg');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                color: white;
+                padding: 40px 20px 30px;
+                text-align: center;
+                position: relative;
+                margin-top: -20px;
+                margin-bottom: 20px;
+                background-blend-mode: darken;
+                overflow: hidden;
+            }
+            
+            .hero-content {
+                max-width: 1200px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 2;
+                padding: 20px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+                margin: 0 0 1.2rem 0;
+                font-weight: 800;
+                text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+                background: linear-gradient(90deg, #fff, #7CDA24);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                display: inline-block;
+                transition: all 0.5s ease;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+                max-width: 800px;
+                margin: 0 auto;
+                opacity: 0.95;
+                line-height: 1.6;
+                text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+                transition: all 0.5s ease 0.2s;
+            }
+            
+            /* Efecto de partículas */
+            .hero-particles {
+                position: absolute;
+                top: -40px;
+                left: 0;
+                width: 100%;
+                height: 120%;
+                z-index: 1;
+                opacity: 0.3;
+            }
+            
+            /* Efecto de brillo sutil */
+            .hero::after {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                right: -50%;
+                bottom: -50%;
+                background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+                transform: rotate(30deg);
+                animation: shine 8s infinite;
+                z-index: 1;
+                pointer-events: none;
+            }
+            
+            @keyframes shine {
+                0% { transform: translateX(-100%) rotate(30deg); }
+                100% { transform: translateX(100%) rotate(30deg); }
+            }
+            
+            @media (max-width: 768px) {
+                .hero {
+                    padding: 80px 20px 50px;
+                }
+                
+                .hero-title {
+                    font-size: 2rem;
+                }
+                
+                .hero-subtitle {
+                    font-size: 1.1rem;
+                }
+            }
+        </style>
+    </section>
+    
+    <!-- Script para partículas (solo se ejecutará si existe el contenedor) -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // Función para inicializar partículas
+        function initParticles() {
+            const particlesContainer = document.getElementById('hero-particles');
+            
+            // Si no existe el contenedor, no hacer nada
+            if (!particlesContainer) {
+                return;
+            }
+            
+            console.log('Initializing particles...');
+            particlesJS('hero-particles', {
+                "particles": {
+                    "number": {"value": 40, "density": {"enable": true, "value_area": 800}},
+                    "color": {"value": "#ffffff"},
+                    "shape": {"type": "circle"},
+                    "opacity": {"value": 0.5, "random": true},
+                    "size": {"value": 4, "random": true, "anim": {"enable": true, "speed": 2, "size_min": 0.5}},
+                    "line_linked": {"enable": true, "distance": 150, "color": "#ffffff", "opacity": 0.2, "width": 1},
+                    "move": {"enable": true, "speed": 1, "direction": "none", "random": true, "straight": false, "out_mode": "out"}
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {"enable": true, "mode": "grab"},
+                        "onclick": {"enable": true, "mode": "push"},
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {"distance": 140, "line_linked": {"opacity": 0.5}},
+                        "bubble": {"distance": 400, "size": 12, "duration": 2, "opacity": 0.8, "speed": 3},
+                        "push": {"particles_nb": 4}
+                    }
+                },
+                "retina_detect": true
+            });
+        }
+        
+        // Inicializar partículas cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticles();
+        });
+    </script>
+    
+    <!-- Sección de Equipos -->
+    <section style="padding: 4rem 0; background-color: #f8f9fa;">
+        <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <!-- Título y subtítulo en ancho completo -->
+            <div style="width: 100%; text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: #0a4b2a; font-size: 2.2rem; margin: 0 0 1rem 0; position: relative; display: inline-block; padding-bottom: 1rem;" data-translate="machines.title">Nuestros Equipos de Pirólisis</h2>
+                <p style="color: #4a6b57; font-size: 1.1rem; line-height: 1.7; max-width: 800px; margin: 1.5rem auto 0; padding: 0 20px;" data-translate="machines.subtitle">Tecnología de punta para la transformación de residuos plásticos en combustibles limpios y sostenibles.</p>
+            </div>
+
+            <div class="equipment-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <!-- Equipo P-90 -->
+                <div class="equipment-card" style="background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; transition: all 0.3s ease; border: 1px solid #e0f0e6; height: 100%; display: flex; flex-direction: column;">
+                    <div class="equipment-image-container" style="position: relative; overflow: hidden; height: 220px;">
+                        <img src="img/p01.jpeg" alt="Planta de Pirólisis NO Catalítica PETGAS P-90" class="equipment-image" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        <span class="equipment-badge" style="position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #11914B, #7CDA24); color: white; padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                            <span data-translate="machines.specs.capacity_value">90 kg</span>/ciclo • <span data-translate="machines.specs.quick_start">Inicio Rápido</span>
+                        </span>
+                    </div>
+                    <div class="equipment-info" style="padding: 1.8rem; flex: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 700;" data-translate="machines.equipment.p90">PETGAS P-90</h3>
+                        <p style="color: #4a6b57; line-height: 1.6; margin: 0 0 1.5rem 0; flex: 1;" data-translate="machines.equipment.p90.desc">Sistema de pirólisis compacto ideal para pequeñas empresas y proyectos piloto. Procesa 90 kg por ciclo con alta eficiencia energética.</p>
+                        <div class="specs" style="margin-bottom: 1.5rem;">
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-tachometer-alt" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.capacity">Capacidad</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;" data-translate="machines.specs.capacity_value">90 kg</span>/<span data-translate="machines.specs.cycle">ciclo</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-clock" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.duration">Duración</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;" data-translate="machines.specs.duration_value">5-6 horas</span>/<span data-translate="machines.specs.cycle">ciclo</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-gas-pump" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.production">Producción</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;" data-translate="machines.specs.production_value">45L Gasolina + 25L Diésel</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-bolt" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.power">Potencia</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;" data-translate="machines.specs.power_value">5 kW</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-users" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.operators">Operadores</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;" data-translate="machines.specs.operators_value">3 personas</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-fire" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.gas_consumption">Consumo Gas LP</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;" data-translate="machines.specs.gas_consumption_value">15 L/h</span> (<span data-translate="machines.specs.startup_time">1-2h/encendido</span>)
+                            </div>
+                        </div>
+                        <a href="contacto.html" class="equipment-cta" style="display: inline-block; background: linear-gradient(135deg, #11914B, #7CDA24); color: white; text-align: center; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; align-self: center; width: 100%;">
+<span data-translate="machines.cta.button">Solicitar cotización</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Equipo 4K-1R -->
+                <div class="equipment-card" style="background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; transition: all 0.3s ease; border: 1px solid #e0f0e6; height: 100%; display: flex; flex-direction: column;">
+                    <div class="equipment-image-container" style="position: relative; overflow: hidden; height: 220px;">
+                        <img src="img/4k-1R.jpeg" alt="Planta de Pirólisis NO Catalítica PETGAS 4K-1R" class="equipment-image" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        <span class="equipment-badge" style="position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #11914B, #7CDA24); color: white; padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                            8,000 kg/día • 1 Reactor
+                        </span>
+                    </div>
+                    <div class="equipment-info" style="padding: 1.8rem; flex: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 700;">PETGAS 4K-1R</h3>
+                        <p style="color: #4a6b57; line-height: 1.6; margin: 0 0 1.5rem 0; flex: 1;">Sistema industrial con reactor simple para procesamiento continuo de residuos plásticos. Ideal para medianas empresas con alta producción de desechos.</p>
+                        <div class="specs" style="margin-bottom: 1.5rem;">
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-tachometer-alt" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.capacity">Capacidad</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;">8,000 kg/día</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-clock" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.duration">Duración</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;">8-10 horas/ciclo</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-gas-pump" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.production">Producción</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;">3,600L Gasolina + 2,000L Diésel</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-fire" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> Quemadores</span>
+                                <span style="font-weight: 600; color: #0a4b2a;">1 quemador PETGAS</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-industry" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> Reactor</span>
+                                <span style="font-weight: 600; color: #0a4b2a;">1 reactor en acero inoxidable</span>
+                            </div>
+                        </div>
+                        <a href="contacto.html" class="equipment-cta" style="display: inline-block; background: linear-gradient(135deg, #11914B, #7CDA24); color: white; text-align: center; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; align-self: center; width: 100%;">
+<span data-translate="machines.cta.button">Solicitar cotización</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Equipo 4K-2R -->
+                <div class="equipment-card" style="background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; transition: all 0.3s ease; border: 1px solid #e0f0e6; height: 100%; display: flex; flex-direction: column;">
+                    <div class="equipment-image-container" style="position: relative; overflow: hidden; height: 220px;">
+                        <img src="img/Planta4k-2r.jpeg" alt="Planta de Pirólisis NO Catalítica PETGAS 4K-2R" class="equipment-image" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        <span class="equipment-badge" style="position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #11914B, #7CDA24); color: white; padding: 5px 15px; border-radius: 50px; font-size: 0.8rem; font-weight: 600; box-shadow: 0 4px 10px rgba(0,0,0,0.15);">
+                            16,000+ kg/día • 2 Reactores
+                        </span>
+                    </div>
+                    <div class="equipment-info" style="padding: 1.8rem; flex: 1; display: flex; flex-direction: column;">
+                        <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; font-weight: 700;">PETGAS 4K-2R</h3>
+                        <p style="color: #4a6b57; line-height: 1.6; margin: 0 0 1.5rem 0; flex: 1;">Sistema industrial de doble reactor para máxima capacidad de procesamiento. Diseñado para operaciones continuas 24/7 con máxima eficiencia.</p>
+                        <div class="specs" style="margin-bottom: 1.5rem;">
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-tachometer-alt" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.capacity">Capacidad</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;">16,000+ kg/día</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-clock" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.duration">Duración</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;">Operación continua</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-gas-pump" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> <span data-translate="machines.specs.production">Producción</span></span>
+                                <span style="font-weight: 600; color: #0a4b2a;">7,200L Gasolina + 4,000L Diésel</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #e9ecef;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-fire" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> Quemadores</span>
+                                <span style="font-weight: 600; color: #0a4b2a;">2 quemadores PETGAS</span>
+                            </div>
+                            <div class="spec-item" style="display: flex; justify-content: space-between; padding: 8px 0;">
+                                <span style="color: #6c757d; font-size: 0.9rem;"><i class="fas fa-industry" style="color: #1abc9c; margin-right: 8px; width: 20px; text-align: center;"></i> Reactores</span>
+                                <span style="font-weight: 600; color: #0a4b2a;">2 reactores en acero inoxidable</span>
+                            </div>
+                        </div>
+                        <a href="contacto.html" class="equipment-cta" style="display: inline-block; background: linear-gradient(135deg, #11914B, #7CDA24); color: white; text-align: center; padding: 12px 20px; border-radius: 6px; text-decoration: none; font-weight: 600; transition: all 0.3s ease; align-self: center; width: 100%;">
+<span data-translate="machines.cta.button">Solicitar cotización</span>
+                        </a>
+                    </div>
+                </div>
+        </div>
+    </section>
+    
+    <!-- Sección de Proceso -->
+    <section style="padding: 80px 0; background-color: #f9f9f9;">
+        <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <!-- Título y subtítulo en ancho completo -->
+            <div style="width: 100%; text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: #0a4b2a; font-size: 2.2rem; margin: 0 0 1rem 0; position: relative; display: inline-block; padding-bottom: 1rem;" data-translate="machines.process.title">
+                    Nuestro Proceso
+                    <span style="content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(90deg, #11914B, #7CDA24); border-radius: 2px;"></span>
+                </h2>
+                <p style="color: #4a6b57; font-size: 1.1rem; line-height: 1.7; max-width: 800px; margin: 1.5rem auto 0; padding: 0 20px;" data-translate="machines.process.subtitle">
+                    Conoce cómo transformamos los residuos plásticos en combustibles de alta calidad a través de nuestra tecnología de pirólisis no catalítica.
+                </p>
+            </div> class="section-content">
+                <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                    <!-- Paso 1 -->
+                    <div class="card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #0a4b2a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">1</div>
+                            <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.process.step1">Recolección</h3>
+                            <p style="color: #666; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.process.step1.desc">Recolección de residuos plásticos post-consumo de diferentes fuentes.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 2 -->
+                    <div class="card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #0a4b2a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">2</div>
+                            <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.process.step2">Clasificación y Limpieza</h3>
+                            <p style="color: #666; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.process.step2.desc">Separación por tipo de plástico y limpieza para eliminar impurezas.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 3 -->
+                    <div class="card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #0a4b2a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">3</div>
+                            <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.process.step3">Proceso de Pirólisis NO Catalítica</h3>
+                            <p style="color: #666; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.process.step3.desc">Transformación térmica de plásticos a 400-500°C en ausencia de oxígeno.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 4 -->
+                    <div class="card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #0a4b2a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">4</div>
+                            <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.process.step4">Refinación</h3>
+                            <p style="color: #666; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.process.step4.desc">Purificación y separación de los diferentes hidrocarburos obtenidos.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Paso 5 -->
+                    <div class="card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div class="card-content" style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="step-number" style="width: 50px; height: 50px; background: #0a4b2a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; margin: 0 auto 1.5rem;">5</div>
+                            <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.process.step5">Control de Calidad</h3>
+                            <p style="color: #666; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.process.step5.desc">Análisis de laboratorio para garantizar los estándares de calidad requeridos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Beneficios -->
+    <section style="padding: 80px 0; background-color: #fff;">
+        <div style="width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px;">
+            <!-- Título y subtítulo en ancho completo -->
+            <div style="width: 100%; text-align: center; margin-bottom: 3rem;">
+                <h2 style="color: #0a4b2a; font-size: 2.2rem; margin: 0 0 1rem 0; position: relative; display: inline-block; padding-bottom: 1rem;" data-translate="machines.benefits.title">
+                    Beneficios Clave
+                    <span style="content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 80px; height: 4px; background: linear-gradient(90deg, #11914B, #7CDA24); border-radius: 2px;"></span>
+                </h2>
+                <p style="color: #4a6b57; font-size: 1.1rem; line-height: 1.7; max-width: 800px; margin: 1.5rem auto 0; padding: 0 20px;">
+                    Descubre las ventajas de nuestra tecnología de pirólisis no catalítica para el manejo de residuos plásticos.
+                </p>
+            </div>
+            <div class="section-content">
+                <div class="cards-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <!-- Beneficio 1 - Reducción de Residuos -->
+                    <div class="card benefit-card" style="background: linear-gradient(135deg, #0a4b2a, #1abc9c); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(10, 75, 42, 0.15); color: white; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="benefit-icon" style="width: 60px; height: 60px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem; color: white;">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.4rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.benefits.waste">Reducción de Residuos</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.benefits.waste.desc">Eliminamos plásticos no reciclables que de otra manera terminarían en vertederos o en el océano, contribuyendo a un planeta más limpio.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Beneficio 2 - Energía Limpia -->
+                    <div class="card benefit-card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(10, 75, 42, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="benefit-icon" style="width: 60px; height: 60px; background: rgba(10, 75, 42, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem; color: #0a4b2a;">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3 style="color: #0a4b2a; font-size: 1.4rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.benefits.energy">Energía Limpia</h3>
+                            <p style="color: #4a6b57; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.benefits.energy.desc">Producción de combustibles con hasta un 80% menos de emisiones de CO₂ en comparación con los combustibles fósiles tradicionales.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Beneficio 3 - Finanzas Regenerativas -->
+                    <div class="card benefit-card" style="background: linear-gradient(135deg, #1abc9c, #0a4b2a); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(10, 75, 42, 0.15); color: white; transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="benefit-icon" style="width: 60px; height: 60px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem; color: white;">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 style="color: white; font-size: 1.4rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.benefits.economy">Finanzas Regenerativas</h3>
+                            <p style="color: rgba(255, 255, 255, 0.9); line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.benefits.economy.desc">Transformamos un problema de gestión de residuos plásticos en oportunidades económicas sostenibles.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Beneficio 4 - Cumplimiento Normativo -->
+                    <div class="card benefit-card" style="background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(10, 75, 42, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%;">
+                        <div style="padding: 2rem; height: 100%; display: flex; flex-direction: column;">
+                            <div class="benefit-icon" style="width: 60px; height: 60px; background: rgba(10, 75, 42, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 1.5rem; color: #0a4b2a;">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3 style="color: #0a4b2a; font-size: 1.4rem; margin: 0 0 1rem 0; text-align: center;" data-translate="machines.benefits.compliance">Cumplimiento Normativo</h3>
+                            <p style="color: #4a6b57; line-height: 1.6; margin: 0; text-align: center; flex: 1;" data-translate="machines.benefits.compliance.desc">Ayudamos a las empresas a cumplir con las regulaciones ambientales y a alcanzar sus objetivos de sostenibilidad corporativa.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Llamado a la acción -->
+    <section style="padding: 80px 0; background: linear-gradient(135deg, #0a4b2a, #1abc9c);">
+        <div class="container">
+            <div style="text-align: center; padding: 60px 20px; border-radius: 10px; position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.05); z-index: 1; border-radius: 10px;"></div>
+                <div style="position: relative; z-index: 2;">
+                    <h2 style="color: white; font-size: 2.2rem; margin-bottom: 1.5rem; text-shadow: 0 2px 4px rgba(0,0,0,0.1);" data-translate="machines.cta.title">¿Listo para transformar residuos en recursos valiosos?</h2>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.2rem; max-width: 800px; margin: 0 auto 2rem; line-height: 1.7;" data-translate="machines.cta.subtitle">
+                        Únete a la revolución de la economía circular y convierte tu problema de residuos plásticos en una oportunidad de negocio sostenible y rentable.
+                    </p>
+                    <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                        <a href="contacto.html" style="display: inline-block; background: white; color: #0a4b2a; text-decoration: none; padding: 14px 35px; border-radius: 30px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                            <i class="fas fa-envelope" style="margin-right: 8px;"></i> <span data-translate="machines.cta.button">Contáctanos</span>
+                        </a>
+                        <a href="tel:+525512345678" style="display: inline-flex; align-items: center; background: transparent; color: white; text-decoration: none; padding: 12px 25px; border: 2px solid white; border-radius: 30px; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease;">
+                            <i class="fas fa-phone-alt" style="margin-right: 8px;"></i> <span data-translate="machines.cta.call">Llamar Ahora</span>
+                        </a>
+                    </div>
+                    <p style="color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; margin-top: 1.5rem; margin-bottom: 0;">
+                        <i class="fas fa-info-circle" style="margin-right: 5px;"></i> <span data-translate="machines.cta.contact">Nuestro equipo está listo para asesorarte sin compromiso</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer se cargará aquí -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/footer-loader.js"></script>
+    <!-- Scripts de terceros -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Scripts locales -->
+    <script src="js/main.js"></script>
+    <script src="js/load-components.js"></script>
+    
+    <!-- Inicialización de AOS -->
+    <script>
+        // Inicializar AOS
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inicializar AOS para animaciones
+            if (typeof AOS !== 'undefined') {
+                AOS.init({
+                    duration: 800,
+                    easing: 'ease-in-out',
+                    once: true,
+                    mirror: false
+                });
+            }
+        });
+    </script>
+    
+    <!-- Cargar traducciones primero -->
+    <script src="js/translations.js"></script>
+    
+    <!-- Cargar main.js después de las traducciones -->
+    <script src="js/main.js"></script>
+    
+    <script>
+    // Configurar animaciones al hacer scroll
+    const animateOnScroll = () => {
+        const machineCards = document.querySelectorAll('.machine-card, .equipment-card');
+        const stepCards = document.querySelectorAll('.process-step');
+        
+        // Animación para las tarjetas de máquinas
+        machineCards.forEach((card, index) => {
+            const cardPosition = card.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+            if (cardPosition < screenPosition) {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            }
+        });
+        
+        // Animación para los pasos del proceso
+        stepCards.forEach((card, index) => {
+            const cardPosition = card.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+            
+            if (cardPosition < screenPosition) {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            }
+        });
+    };
+    
+    // Inicializar tooltips si Bootstrap está disponible
+    if (typeof bootstrap !== 'undefined') {
+        const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        tooltipTriggerList.forEach(function(tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    }
+    
+    // Ejecutar animaciones al cargar y al hacer scroll
+    document.addEventListener('DOMContentLoaded', function() {
+        window.addEventListener('scroll', animateOnScroll);
+        animateOnScroll();
+    });
+    </script>
+    
+    <!-- Load Components and Header JavaScript -->
+    <script src="js/load-components.js"></script>
+    <script src="js/header-main.js"></script>
+    <script src="js/marquee.js"></script>
+    <script src="js/mobile-menu.js"></script>
+    <script src="js/language-selector.js"></script>
+    
+    <script>
+        // Initialize components when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof loadComponents === 'function') {
+                loadComponents();
+            }
+        });
+    </script>
+</body>
+</html>

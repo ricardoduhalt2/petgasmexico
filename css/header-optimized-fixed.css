@@ -1,0 +1,431 @@
+/*! PETGAS Header - Green Navbar Background Implementation */
+
+/* Update CSS Custom Properties for Green Theme */
+:root {
+    /* Green Navbar Colors - Updated for Task 2 */
+    --navbar-bg-primary: rgba(10, 75, 42, 0.95);
+    --navbar-bg-secondary: rgba(17, 145, 75, 0.95);
+    --navbar-text-color: rgba(255, 255, 255, 0.9);
+    --navbar-text-hover: #ffffff;
+    --navbar-accent-color: #1abc9c;
+    
+    /* Existing header variables */
+    --header-primary-color: #0a4b2a;
+    --header-accent-color: #1abc9c;
+    --header-text-color: #ffffff;
+    --header-nav-text: rgba(255, 255, 255, 0.9); /* Updated for better contrast on green */
+    --header-shadow: rgba(0, 0, 0, 0.1);
+    --header-height-desktop: 80px;
+    --header-height-mobile: 60px;
+    --marquee-height: 50px;
+    --header-font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --header-font-weight-normal: 400;
+    --header-font-weight-semibold: 600;
+    --header-font-size-base: 0.85rem;
+    --header-font-size-marquee: 0.9rem;
+    --header-padding: 1rem;
+    --header-gap: 25px;
+    --header-border-radius: 4px;
+    --animation-duration: 0.3s;
+    --animation-easing: cubic-bezier(0.4, 0, 0.2, 1);
+    --marquee-scroll-duration: 30s;
+    --z-header: 1000;
+    --z-mobile-menu: 1100;
+    --z-mobile-overlay: 1050;
+    --breakpoint-mobile: 64em;
+    --breakpoint-tablet: 48em;
+    --breakpoint-small: 30em;
+}
+
+/* Green Navbar Background Implementation */
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-height-desktop);
+    padding: 0 var(--header-padding);
+    
+    /* Green gradient background with modern glass effect */
+    background: linear-gradient(90deg, 
+        var(--navbar-bg-primary), 
+        var(--navbar-bg-secondary)
+    );
+    
+    /* Modern glass-like appearance with backdrop filter */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Enhanced shadow for depth */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    
+    /* Subtle border for definition */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    position: relative;
+    z-index: var(--z-header);
+    
+    /* Smooth transitions */
+    transition: all var(--animation-duration) var(--animation-easing);
+}
+
+/* Enhanced logo styling for green background */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    transition: transform var(--animation-duration) var(--animation-easing);
+}
+
+.nav-logo:hover {
+    transform: scale(1.05);
+}
+
+.nav-logo img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    object-position: center;
+    /* Add subtle glow effect for better visibility on green background */
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Navigation menu styling for green background */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--header-gap);
+    flex: 1;
+    justify-content: center;
+    margin: 0 var(--header-gap);
+}
+
+/* Navigation links with improved contrast for green background */
+.nav-link {
+    display: inline-block;
+    padding: 0.75rem 1rem;
+    font-size: var(--header-font-size-base);
+    font-weight: var(--header-font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--navbar-text-color);
+    position: relative;
+    transition: all var(--animation-duration) var(--animation-easing);
+    border-radius: var(--header-border-radius);
+    
+    /* Text shadow for better readability on green background */
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Navigation link hover states */
+.nav-link:hover {
+    color: var(--navbar-text-hover);
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link.active {
+    color: var(--navbar-text-hover);
+    background: rgba(255, 255, 255, 0.2);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link:focus {
+    background: rgba(255, 255, 255, 0.25);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+/* Active link indicator */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    height: 2px;
+    background: var(--navbar-text-hover);
+    border-radius: 1px;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Language selector styling for green background */
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+    padding: 0.5rem;
+    border-radius: var(--header-border-radius);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: var(--navbar-text-color);
+    font-family: var(--header-font-family);
+    font-size: var(--header-font-size-base);
+    font-weight: var(--header-font-weight-semibold);
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--header-border-radius);
+    transition: all var(--animation-duration) var(--animation-easing);
+    min-width: 44px;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.lang-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--navbar-text-hover);
+    transform: translateY(-1px);
+}
+
+.lang-btn.active {
+    background: rgba(255, 255, 255, 0.3);
+    color: var(--navbar-text-hover);
+    font-weight: 700;
+}
+
+.lang-btn:focus {
+    background: rgba(255, 255, 255, 0.25);
+    outline: 2px solid rgba(255, 255, 255, 0.5);
+    outline-offset: 2px;
+}
+
+.lang-separator {
+    color: var(--navbar-text-color);
+    opacity: 0.7;
+    font-weight: var(--header-font-weight-normal);
+}
+
+/* Mobile menu toggle for green background */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: calc(var(--z-mobile-menu) + 1);
+    position: relative;
+    border-radius: var(--header-border-radius);
+    transition: all var(--animation-duration) var(--animation-easing);
+}
+
+.mobile-menu-toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+}
+
+.menu-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--navbar-text-color);
+    transition: all var(--animation-duration) var(--animation-easing);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile menu toggle animation */
+.mobile-menu-toggle[aria-expanded="true"] .menu-line:first-child {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-line:nth-child(2) {
+    opacity: 0;
+}
+
+.mobile-menu-toggle[aria-expanded="true"] .menu-line:last-child {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Responsive adjustments for green navbar */
+@media screen and (min-width: 90em) {
+    .desktop-nav {
+        padding: 0 2rem;
+    }
+    
+    .nav-menu {
+        gap: 2rem;
+    }
+    
+    .nav-link {
+        padding: 1rem 1.25rem;
+    }
+}
+
+@media screen and (min-width: var(--breakpoint-mobile)) and (max-width: 89.9375em) {
+    .nav-menu {
+        gap: var(--header-gap);
+    }
+    
+    .nav-link {
+        padding: 0.75rem 1rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media screen and (min-width: var(--breakpoint-mobile)) and (max-width: 75em) {
+    .desktop-nav {
+        padding: 0 1rem;
+    }
+    
+    .nav-menu {
+        gap: 1rem;
+        margin: 0 1rem;
+    }
+    
+    .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.75rem;
+    }
+    
+    .nav-logo img {
+        height: 35px;
+    }
+}
+
+/* Mobile styles - hide desktop nav */
+@media screen and (max-width: calc(var(--breakpoint-mobile) - 0.0625em)) {
+    .desktop-nav {
+        display: none !important;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex !important;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .desktop-nav {
+        background: linear-gradient(90deg, 
+            rgba(10, 75, 42, 1), 
+            rgba(17, 145, 75, 1)
+        );
+        border-bottom: 2px solid var(--navbar-text-hover);
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(255, 255, 255, 0.3);
+        color: var(--navbar-text-hover);
+        outline: 2px solid var(--navbar-text-hover);
+    }
+    
+    .lang-btn:hover,
+    .lang-btn.active {
+        border: 2px solid var(--navbar-text-hover);
+        background: rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Forced colors mode (Windows High Contrast) */
+@media (forced-colors: active) {
+    .desktop-nav {
+        background: Canvas;
+        border-bottom: 1px solid ButtonText;
+    }
+    
+    .nav-link,
+    .lang-btn {
+        color: LinkText;
+        forced-color-adjust: none;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active,
+    .lang-btn:hover,
+    .lang-btn.active {
+        background: Highlight;
+        color: HighlightText;
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .desktop-nav,
+    .nav-link,
+    .lang-btn,
+    .mobile-menu-toggle {
+        transition: none;
+    }
+    
+    .nav-link:hover {
+        transform: none;
+    }
+    
+    .lang-btn:hover {
+        transform: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .desktop-nav {
+        background: white !important;
+        color: black !important;
+        box-shadow: none;
+    }
+    
+    .nav-link,
+    .lang-btn {
+        color: black !important;
+        text-shadow: none;
+    }
+}
+
+/* Focus styles for accessibility */
+.site-header a:focus,
+.site-header button:focus {
+    outline: 2px solid rgba(255, 255, 255, 0.8);
+    outline-offset: 2px;
+    border-radius: var(--header-border-radius);
+    position: relative;
+    z-index: 1;
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.9);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.2);
+}
+
+/* Performance optimizations */
+.desktop-nav {
+    contain: layout style;
+    will-change: background, transform;
+}
+
+.nav-link,
+.lang-btn {
+    contain: layout style;
+}
+
+/* Ensure proper touch targets on touch devices */
+@media (pointer: coarse) {
+    .nav-link,
+    .lang-btn {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}

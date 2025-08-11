@@ -1,0 +1,223 @@
+/* Estilos personalizados para la página de Máquinas */
+
+/* Asegurar que los estilos tengan mayor especificidad */
+body .site-container .section-header {
+    text-align: center !important;
+    margin: 0 auto 3rem !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    display: block !important;
+}
+
+body .site-container .section-title {
+    color: #0a4b2a !important;
+    font-size: 2.2rem !important;
+    margin: 20px 0 !important;
+    position: relative !important;
+    display: block !important;
+    padding-bottom: 1rem !important;
+    text-align: center !important;
+    width: 100% !important;
+}
+
+body .site-container .section-title:after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    width: 80px !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, #11914B, #7CDA24) !important;
+    border-radius: 2px !important;
+}
+
+/* Asegurar que las secciones tengan el espaciado correcto */
+body .site-container .machines-hero,
+body .site-container .machines-section,
+body .site-container .process-section {
+    padding: 4rem 0 !important;
+    width: 100% !important;
+}
+
+/* Asegurar que el contenedor principal tenga el ancho correcto */
+body .site-container .container {
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 20px !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+/* Asegurar que las tarjetas de máquinas tengan el estilo correcto */
+body .site-container .machine-card {
+    background: white !important;
+    border-radius: 12px !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    border: 1px solid #e0f0e6 !important;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Asegurar que las imágenes de máquinas tengan el estilo correcto */
+body .site-container .machine-img {
+    width: 100% !important;
+    height: 350px !important;
+    overflow: hidden !important;
+}
+
+body .site-container .machine-img img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.5s ease !important;
+}
+
+body .site-container .machine-card:hover .machine-img img {
+    transform: scale(1.05) !important;
+}
+
+/* Asegurar que el contenido de las tarjetas ocupe todo el espacio */
+body .site-container .machine-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+/* Asegurar que las especificaciones tengan el estilo correcto */
+body .site-container .machine-specs {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+    gap: 20px !important;
+    margin: 25px 0 !important;
+    width: 100% !important;
+}
+
+body .site-container .spec-item {
+    display: flex !important;
+    align-items: center !important;
+}
+
+body .site-container .spec-icon {
+    width: 40px !important;
+    height: 40px !important;
+    background-color: #f0f7f0 !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-right: 15px !important;
+    color: #7cda24 !important;
+    font-size: 1.1rem !important;
+}
+
+body .site-container .spec-text h4 {
+    margin: 0 0 5px !important;
+    color: #333 !important;
+    font-size: 1rem !important;
+}
+
+body .site-container .spec-text p {
+    margin: 0 !important;
+    color: #666 !important;
+    font-size: 0.9rem !important;
+}
+
+/* Asegurar que las tarjetas de proceso tengan el estilo correcto */
+body .site-container .process-steps {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+    gap: 30px !important;
+    margin-top: 50px !important;
+    width: 100% !important;
+}
+
+body .site-container .step-card {
+    background: white !important;
+    padding: 30px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05) !important;
+    text-align: center !important;
+    transition: transform 0.3s ease !important;
+    border: 1px solid #e0f0e6 !important;
+}
+
+body .site-container .step-number {
+    width: 60px !important;
+    height: 60px !important;
+    background-color: #7cda24 !important;
+    color: white !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.5rem !important;
+    font-weight: bold !important;
+    margin: 0 auto 20px !important;
+    position: relative !important;
+}
+
+body .site-container .step-number:after {
+    content: '' !important;
+    position: absolute !important;
+    width: 80px !important;
+    height: 80px !important;
+    border: 2px dashed #7cda24 !important;
+    border-radius: 50% !important;
+    animation: rotate 15s linear infinite !important;
+    opacity: 0.3 !important;
+}
+
+body .site-container .step-card h3 {
+    color: #333 !important;
+    margin-bottom: 15px !important;
+    font-size: 1.4rem !important;
+}
+
+body .site-container .step-card p {
+    color: #666 !important;
+    line-height: 1.6 !important;
+    font-size: 0.95rem !important;
+    margin: 0 !important;
+}
+
+/* Estilos responsivos */
+@media (max-width: 1024px) {
+    body .site-container .machine-specs {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    body .site-container .process-steps {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+@media (max-width: 768px) {
+    body .site-container .machine-specs {
+        grid-template-columns: 1fr !important;
+    }
+    
+    body .site-container .process-steps {
+        grid-template-columns: 1fr !important;
+    }
+    
+    body .site-container .machine-img {
+        height: 300px !important;
+    }
+}
+
+@media (max-width: 576px) {
+    body .site-container .machine-content {
+        padding: 25px 20px !important;
+    }
+    
+    body .site-container .step-card {
+        padding: 25px 20px !important;
+    }
+}

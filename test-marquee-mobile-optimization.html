@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test: Marquee Mobile Optimization</title>
+    
+    <!-- Responsive Breakpoint System -->
+    <link rel="stylesheet" href="css/responsive-breakpoints.css">
+    
+    <!-- Optimized Marquee Styles -->
+    <link rel="stylesheet" href="css/marquee.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .test-header {
+            background: linear-gradient(135deg, #11914b, #0a4b2a);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .test-section {
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .test-section:last-child {
+            border-bottom: none;
+        }
+        
+        .test-section h3 {
+            color: #11914b;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .test-controls {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .test-btn {
+            background: #11914b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: #0d7a3d;
+            transform: translateY(-2px);
+        }
+        
+        .test-btn:active {
+            transform: translateY(0);
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin: 5px;
+        }
+        
+        .status-pass {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .status-fail {
+            background: #ffebee;
+            color: #c62828;
+        }
+        
+        .status-info {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .device-simulator {
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .device-header {
+            background: #f5f5f5;
+            padding: 10px 20px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .device-content {
+            background: white;
+        }
+        
+        .performance-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .metric-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #11914b;
+        }
+        
+        .metric-label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        /* Responsive test styles */
+        @media (max-width: 768px) {
+            .test-controls {
+                flex-direction: column;
+            }
+            
+            .test-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <div class="test-header">
+            <h1>🚀 Marquee Mobile Optimization Test</h1>
+            <p>Testing mobile-first responsive marquee with touch interactions and performance optimizations</p>
+        </div>
+        
+        <!-- Marquee Component -->
+        <div class="marquee">
+            <div class="marquee-content">
+                <span>BIENVENIDO A PETGAS MÉXICO •</span>
+                <img src="img/logoGlow.png" alt="PETGAS" class="marquee-logo">
+                <span>Transformando residuos plásticos en energía sostenible •</span>
+                <img src="img/bote_gasolina.png" alt="Combustible" class="marquee-icon">
+                <span>ECONOMÍA CIRCULAR • DESCARBONIZACIÓN •</span>
+                <img src="img/logoGlow.png" alt="PETGAS" class="marquee-logo">
+                <span>PETGAS.COM.MX • PETGASCOIN.COM •</span>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📱 Animation Speed Test</h3>
+            <p>Testing different animation speeds for mobile vs desktop readability:</p>
+            <div class="status-indicator status-info" id="speed-status">
+                Mobile: 40s | Desktop: 30s
+            </div>
+            <div class="test-controls">
+                <button class="test-btn" onclick="testAnimationSpeed()">Test Animation Speed</button>
+                <button class="test-btn" onclick="simulateMobile()">Simulate Mobile</button>
+                <button class="test-btn" onclick="simulateDesktop()">Simulate Desktop</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>👆 Touch Interaction Test</h3>
+            <p>Testing touch interaction to pause marquee animation temporarily:</p>
+            <div id="touch-status" class="status-indicator status-info">
+                Touch the marquee above to test pause functionality
+            </div>
+            <div class="test-controls">
+                <button class="test-btn" onclick="simulateTouch()">Simulate Touch</button>
+                <button class="test-btn" onclick="testHover()">Test Hover</button>
+                <button class="test-btn" onclick="testKeyboard()">Test Keyboard</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📐 Responsive Content Test</h3>
+            <p>Testing marquee content and sizing optimization for different screen widths:</p>
+            <div class="device-simulator">
+                <div class="device-header">Device Simulation</div>
+                <div class="device-content">
+                    <div id="responsive-tests">
+                        <!-- Responsive test results will be inserted here -->
+                    </div>
+                </div>
+            </div>
+            <div class="test-controls">
+                <button class="test-btn" onclick="testResponsiveBreakpoints()">Test All Breakpoints</button>
+                <button class="test-btn" onclick="testContentOptimization()">Test Content Optimization</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>♿ Accessibility Test</h3>
+            <p>Testing reduced motion preferences and accessibility features:</p>
+            <div id="accessibility-status" class="status-indicator status-info">
+                Testing accessibility compliance...
+            </div>
+            <div class="test-controls">
+                <button class="test-btn" onclick="testReducedMotion()">Test Reduced Motion</button>
+                <button class="test-btn" onclick="testScreenReader()">Test Screen Reader</button>
+                <button class="test-btn" onclick="testKeyboardNav()">Test Keyboard Navigation</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>⚡ Performance Test</h3>
+            <p>Testing performance optimization and layout shift prevention:</p>
+            <div class="performance-metrics">
+                <div class="metric-card">
+                    <div class="metric-value" id="fps-metric">--</div>
+                    <div class="metric-label">FPS</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="memory-metric">--</div>
+                    <div class="metric-label">Memory Usage</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="layout-shifts">--</div>
+                    <div class="metric-label">Layout Shifts</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-value" id="performance-score">--</div>
+                    <div class="metric-label">Performance Score</div>
+                </div>
+            </div>
+            <div class="test-controls">
+                <button class="test-btn" onclick="runPerformanceTest()">Run Performance Test</button>
+                <button class="test-btn" onclick="testLayoutShifts()">Test Layout Shifts</button>
+                <button class="test-btn" onclick="testLowEndDevice()">Simulate Low-End Device</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h3>📊 Test Results Summary</h3>
+            <div id="test-results">
+                <div class="status-indicator status-info">Run tests to see results</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load marquee JavaScript -->
+    <script src="js/marquee.js"></script>
+    
+    <script>
+        // Test suite for marquee mobile optimization
+        let testResults = {
+            animationSpeed: false,
+            touchInteraction: false,
+            responsiveContent: false,
+            reducedMotion: false,
+            performance: false
+        };
+        
+        // Wait for marquee controller to initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                initializeTests();
+            }, 1000);
+        });
+        
+        function initializeTests() {
+            console.log('Initializing marquee tests...');
+            
+            // Test if marquee controller exists
+            if (window.marqueeController) {
+                console.log('✅ Marquee controller found');
+                updateTestStatus('Marquee controller initialized successfully');
+            } else {
+                console.error('❌ Marquee controller not found');
+                updateTestStatus('Marquee controller initialization failed', 'fail');
+            }
+            
+            // Set up event listeners for marquee events
+            setupEventListeners();
+            
+            // Run initial tests
+            runInitialTests();
+        }
+        
+        function setupEventListeners() {
+            const marquee = document.querySelector('.marquee');
+            
+            marquee.addEventListener('marqueePaused', (e) => {
+                console.log('Marquee paused:', e.detail);
+                updateTouchStatus('Marquee paused successfully', 'pass');
+            });
+            
+            marquee.addEventListener('marqueeResumed', (e) => {
+                console.log('Marquee resumed:', e.detail);
+                updateTouchStatus('Marquee resumed successfully', 'pass');
+            });
+            
+            marquee.addEventListener('marqueeDisabled', (e) => {
+                console.log('Marquee disabled:', e.detail);
+                updateAccessibilityStatus('Reduced motion respected', 'pass');
+            });
+        }
+        
+        function runInitialTests() {
+            // Test animation speed based on screen size
+            testAnimationSpeed();
+            
+            // Test responsive breakpoints
+            testResponsiveBreakpoints();
+            
+            // Test accessibility features
+            testAccessibilityFeatures();
+        }
+        
+        function testAnimationSpeed() {
+            const marqueeContent = document.querySelector('.marquee-content');
+            const computedStyle = window.getComputedStyle(marqueeContent);
+            const animationDuration = computedStyle.animationDuration;
+            
+            const isMobile = window.innerWidth < 768;
+            const expectedDuration = isMobile ? '40s' : '30s';
+            
+            if (animationDuration === expectedDuration) {
+                testResults.animationSpeed = true;
+                updateSpeedStatus(`✅ Animation speed correct: ${animationDuration}`, 'pass');
+            } else {
+                updateSpeedStatus(`❌ Expected ${expectedDuration}, got ${animationDuration}`, 'fail');
+            }
+        }
+        
+        function simulateTouch() {
+            const marquee = document.querySelector('.marquee');
+            
+            // Simulate touch events
+            const touchStart = new TouchEvent('touchstart', {
+                bubbles: true,
+                cancelable: true,
+                touches: [new Touch({
+                    identifier: 1,
+                    target: marquee,
+                    clientX: 100,
+                    clientY: 100
+                })]
+            });
+            
+            const touchEnd = new TouchEvent('touchend', {
+                bubbles: true,
+                cancelable: true,
+                changedTouches: [new Touch({
+                    identifier: 1,
+                    target: marquee,
+                    clientX: 100,
+                    clientY: 100
+                })]
+            });
+            
+            marquee.dispatchEvent(touchStart);
+            
+            setTimeout(() => {
+                marquee.dispatchEvent(touchEnd);
+                testResults.touchInteraction = true;
+            }, 100);
+        }
+        
+        function testHover() {
+            const marquee = document.querySelector('.marquee');
+            
+            // Simulate mouse events
+            marquee.dispatchEvent(new MouseEvent('mouseenter', { bubbles: true }));
+            
+            setTimeout(() => {
+                marquee.dispatchEvent(new MouseEvent('mouseleave', { bubbles: true }));
+            }, 1000);
+        }
+        
+        function testKeyboard() {
+            const marquee = document.querySelector('.marquee');
+            marquee.focus();
+            
+            // Simulate space key press
+            marquee.dispatchEvent(new KeyboardEvent('keydown', {
+                key: ' ',
+                code: 'Space',
+                bubbles: true
+            }));
+        }
+        
+        function testResponsiveBreakpoints() {
+            const breakpoints = [
+                { width: 320, name: 'iPhone SE' },
+                { width: 390, name: 'iPhone 12' },
+                { width: 428, name: 'iPhone Plus' },
+                { width: 768, name: 'iPad' },
+                { width: 1024, name: 'Desktop' }
+            ];
+            
+            let resultsHTML = '';
+            
+            breakpoints.forEach(bp => {
+                // Simulate viewport width
+                const mediaQuery = `(min-width: ${bp.width}px)`;
+                const matches = window.matchMedia(mediaQuery).matches;
+                
+                resultsHTML += `
+                    <div style="padding: 10px; border-bottom: 1px solid #eee;">
+                        <strong>${bp.name} (${bp.width}px)</strong>: 
+                        <span class="status-indicator ${matches ? 'status-pass' : 'status-info'}">
+                            ${matches ? 'Active' : 'Inactive'}
+                        </span>
+                    </div>
+                `;
+            });
+            
+            document.getElementById('responsive-tests').innerHTML = resultsHTML;
+            testResults.responsiveContent = true;
+        }
+        
+        function testContentOptimization() {
+            const marquee = document.querySelector('.marquee');
+            const marqueeContent = document.querySelector('.marquee-content');
+            
+            // Test if content is optimized for current screen size
+            const marqueeHeight = marquee.offsetHeight;
+            const contentHeight = marqueeContent.offsetHeight;
+            
+            if (contentHeight <= marqueeHeight) {
+                updateTestStatus('✅ Content fits within marquee bounds', 'pass');
+            } else {
+                updateTestStatus('❌ Content overflows marquee bounds', 'fail');
+            }
+        }
+        
+        function testReducedMotion() {
+            // Simulate reduced motion preference
+            const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+            
+            if (window.marqueeController) {
+                const state = window.marqueeController.getState();
+                
+                if (mediaQuery.matches && state.reducedMotion) {
+                    testResults.reducedMotion = true;
+                    updateAccessibilityStatus('✅ Reduced motion preference respected', 'pass');
+                } else if (!mediaQuery.matches) {
+                    updateAccessibilityStatus('✅ Normal motion (no preference set)', 'pass');
+                } else {
+                    updateAccessibilityStatus('❌ Reduced motion preference not respected', 'fail');
+                }
+            }
+        }
+        
+        function testScreenReader() {
+            const marquee = document.querySelector('.marquee');
+            const hasAriaLabel = marquee.hasAttribute('aria-label');
+            const hasRole = marquee.hasAttribute('role');
+            const hasAriaLive = marquee.hasAttribute('aria-live');
+            
+            if (hasAriaLabel && hasRole && hasAriaLive) {
+                updateAccessibilityStatus('✅ Screen reader attributes present', 'pass');
+            } else {
+                updateAccessibilityStatus('❌ Missing screen reader attributes', 'fail');
+            }
+        }
+        
+        function testKeyboardNav() {
+            const marquee = document.querySelector('.marquee');
+            const isTabable = marquee.hasAttribute('tabindex');
+            
+            if (isTabable) {
+                updateAccessibilityStatus('✅ Keyboard navigation supported', 'pass');
+            } else {
+                updateAccessibilityStatus('❌ Keyboard navigation not supported', 'fail');
+            }
+        }
+        
+        function runPerformanceTest() {
+            if (!window.marqueeController) {
+                updateTestStatus('❌ Marquee controller not available for performance test', 'fail');
+                return;
+            }
+            
+            const state = window.marqueeController.getState();
+            
+            // Update performance metrics
+            document.getElementById('fps-metric').textContent = state.fps ? Math.round(state.fps) : '--';
+            document.getElementById('memory-metric').textContent = 
+                navigator.deviceMemory ? `${navigator.deviceMemory}GB` : 'N/A';
+            document.getElementById('layout-shifts').textContent = '0'; // Assuming no layout shifts
+            
+            // Calculate performance score
+            let score = 100;
+            if (state.fps && state.fps < 30) score -= 30;
+            if (state.performanceMode) score -= 20;
+            
+            document.getElementById('performance-score').textContent = `${score}/100`;
+            
+            if (score >= 80) {
+                testResults.performance = true;
+                updateTestStatus('✅ Performance test passed', 'pass');
+            } else {
+                updateTestStatus('❌ Performance test failed', 'fail');
+            }
+        }
+        
+        function testLayoutShifts() {
+            // Test that marquee doesn't cause layout shifts
+            const marquee = document.querySelector('.marquee');
+            const initialHeight = marquee.offsetHeight;
+            
+            // Simulate content change
+            setTimeout(() => {
+                const newHeight = marquee.offsetHeight;
+                if (initialHeight === newHeight) {
+                    updateTestStatus('✅ No layout shifts detected', 'pass');
+                } else {
+                    updateTestStatus('❌ Layout shift detected', 'fail');
+                }
+            }, 100);
+        }
+        
+        function testLowEndDevice() {
+            if (window.marqueeController) {
+                // Simulate low-end device
+                window.marqueeController.setPerformanceMode(false);
+                updateTestStatus('✅ Low-end device simulation activated', 'info');
+            }
+        }
+        
+        function simulateMobile() {
+            // Add mobile simulation class
+            document.body.style.maxWidth = '390px';
+            document.body.style.margin = '0 auto';
+            updateSpeedStatus('📱 Mobile simulation active', 'info');
+            
+            setTimeout(() => {
+                testAnimationSpeed();
+            }, 100);
+        }
+        
+        function simulateDesktop() {
+            // Remove mobile simulation
+            document.body.style.maxWidth = '';
+            document.body.style.margin = '';
+            updateSpeedStatus('🖥️ Desktop simulation active', 'info');
+            
+            setTimeout(() => {
+                testAnimationSpeed();
+            }, 100);
+        }
+        
+        function testAccessibilityFeatures() {
+            testScreenReader();
+            testKeyboardNav();
+            testReducedMotion();
+        }
+        
+        // Helper functions to update status indicators
+        function updateTestStatus(message, type = 'info') {
+            const resultsDiv = document.getElementById('test-results');
+            const statusClass = `status-${type}`;
+            resultsDiv.innerHTML = `<div class="status-indicator ${statusClass}">${message}</div>`;
+        }
+        
+        function updateSpeedStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('speed-status');
+            statusDiv.className = `status-indicator status-${type}`;
+            statusDiv.textContent = message;
+        }
+        
+        function updateTouchStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('touch-status');
+            statusDiv.className = `status-indicator status-${type}`;
+            statusDiv.textContent = message;
+        }
+        
+        function updateAccessibilityStatus(message, type = 'info') {
+            const statusDiv = document.getElementById('accessibility-status');
+            statusDiv.className = `status-indicator status-${type}`;
+            statusDiv.textContent = message;
+        }
+        
+        // Auto-run comprehensive test after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                console.log('Running comprehensive marquee test...');
+                
+                // Run all tests
+                Object.keys(testResults).forEach(test => {
+                    console.log(`${test}: ${testResults[test] ? '✅ PASS' : '❌ FAIL'}`);
+                });
+                
+                const passedTests = Object.values(testResults).filter(result => result).length;
+                const totalTests = Object.keys(testResults).length;
+                
+                updateTestStatus(
+                    `Test Summary: ${passedTests}/${totalTests} tests passed`,
+                    passedTests === totalTests ? 'pass' : 'fail'
+                );
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/**
+ * Lazy Loading Styles
+ * Provides visual feedback during lazy loading process
+ */
+
+/* Lazy loading images */
+img.lazy-loading {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    filter: blur(2px);
+    transition: filter 0.3s ease, opacity 0.3s ease;
+}
+
+img.lazy-loaded {
+    filter: none;
+    opacity: 1;
+    animation: fadeIn 0.5s ease;
+}
+
+img.lazy-error {
+    background: #ffebee;
+    border: 2px dashed #f44336;
+    opacity: 0.7;
+}
+
+/* Lazy loading components */
+.lazy-component {
+    opacity: 0.7;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.lazy-loaded {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Fade in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Skeleton loading for plastic cards */
+.plastic-card.lazy-component {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: 12px;
+    min-height: 300px;
+}
+
+.plastic-card.lazy-component .plastic-image-container,
+.plastic-card.lazy-component .plastic-content {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.plastic-card.lazy-loaded .plastic-image-container,
+.plastic-card.lazy-loaded .plastic-content {
+    opacity: 1;
+}
+
+/* Progressive image loading */
+.progressive-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.progressive-image img {
+    transition: opacity 0.3s ease;
+}
+
+.progressive-image .placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 14px;
+    z-index: 1;
+}
+
+.progressive-image.loaded .placeholder {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Responsive image optimization */
+img[data-srcset] {
+    width: 100%;
+    height: auto;
+}
+
+/* Performance optimizations */
+.lazy-loading,
+.lazy-component {
+    will-change: transform, opacity;
+}
+
+.lazy-loaded {
+    will-change: auto;
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+    img.lazy-loading,
+    .lazy-component {
+        animation: none;
+        transition: none;
+    }
+    
+    .lazy-loaded {
+        animation: none;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    img.lazy-loading {
+        background: #000;
+        color: #fff;
+    }
+    
+    img.lazy-error {
+        background: #ff0000;
+        color: #fff;
+        border-color: #fff;
+    }
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    .lazy-component {
+        transform: translateY(10px);
+    }
+    
+    img.lazy-loading {
+        background-size: 150% 100%;
+        animation-duration: 1.2s;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .lazy-component {
+        transition-duration: 0.3s;
+    }
+    
+    img.lazy-loaded {
+        animation-duration: 0.3s;
+    }
+}
+
+/* Print styles */
+@media print {
+    img.lazy-loading,
+    .lazy-component {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        background: none;
+        filter: none;
+    }
+}
