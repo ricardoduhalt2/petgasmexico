@@ -433,11 +433,7 @@ function initializeMobileMenu() {
 }
 
 // Auto-initialize
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeMobileMenu);
-} else {
-    initializeMobileMenu();
-}
+document.addEventListener('DOMContentLoaded', initializeMobileMenu);
 
 // Export for module systems
 if (typeof module !== 'undefined' && module.exports) {
