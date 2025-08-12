@@ -38,49 +38,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Responsive Breakpoint System -->
-    <link rel="stylesheet" href="css/responsive-breakpoints.css">
-    
-    <!-- Estilos CSS -->
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/flags.css">
-    <link rel="stylesheet" href="css/enhanced-contrast-colors.css">
-    <link rel="stylesheet" href="slideshow_fix.css">
-    
-    <!-- Header Styles - Optimized with Green Navbar -->
-    <link rel="preload" href="css/header-optimized-fixed.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="css/header-optimized-fixed.css"></noscript>
-    <link rel="stylesheet" href="css/header-optimized-fixed.css" media="print" onload="this.media='all'">
-    
-    <!-- Header Green Background Fix -->
-    <link rel="stylesheet" href="css/header-green-fix.css">
-    
-    <!-- Modern Navigation Styles -->
-    <link rel="stylesheet" href="modern-nav-styles.css">
-    
-    <!-- Optimized Slider Styles -->
-    <link rel="stylesheet" href="css/slider-optimized.css">
-    
-    <!-- Marquee Styles -->
-    <link rel="stylesheet" href="css/marquee.css">
-    
-    <!-- Smart Header Styles -->
-    <link rel="stylesheet" href="css/smart-header.css">
-    
-    <!-- Mobile Navigation Styles -->
-    <link rel="stylesheet" href="css/mobile-nav.css">
-    
-    <!-- Responsive Cards Styles -->
-    <link rel="stylesheet" href="css/responsive-cards.css">
-    
-    <!-- Hero Responsive Styles -->
-    <link rel="stylesheet" href="css/hero-responsive.css">
-    
-    <!-- Back-to-Top Responsive Styles -->
-    <link rel="stylesheet" href="css/back-to-top-responsive.css">
-    
-    <!-- Lazy Loading Styles -->
-    <link rel="stylesheet" href="css/lazy-loading.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/main-styles.css">
     
     <!-- Loading Styles -->
     <style>
@@ -294,7 +253,7 @@
 
 
         <!-- Sección de plásticos transformables - Título y contenido informativo -->
-        <section id="combustibles" class="plastics-intro" style="padding: 0; position: relative; background: linear-gradient(rgba(10, 75, 42, 0.8), rgba(10, 75, 42, 0.8)), url('img/plasticos/header/microplastics1.jpg') center/cover no-repeat;">
+        <section id="combustibles" class="plastics-intro" style="padding: 0; position: relative; background: linear-gradient(rgba(10, 75, 42, 0.8), rgba(10, 75, 42, 0.8)), url('img/03/microplastics1.jpg') center/cover no-repeat;">
             <!-- Título principal con imagen de fondo -->
             <div style="width: 100%; padding: 100px 20px; text-align: center; position: relative; color: white;">
                 <div style="max-width: 1200px; margin: 0 auto; position: relative; z-index: 2;">
@@ -314,7 +273,7 @@
                 <!-- Contenido informativo -->
                 <div style="background: #fff; border-radius: 16px; padding: 50px; margin: 0 auto; box-shadow: 0 15px 40px rgba(0,0,0,0.1); max-width: 1000px; position: relative; top: -40px;">
                     <div style="margin-bottom: 40px; text-align: center;">
-                        <img src="img/09/platicostransformables2.jpg" alt="Tipos de plásticos transformables" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.08);">
+                        <img data-src="img/09/platicostransformables2.jpg" alt="Tipos de plásticos transformables" style="max-width: 100%; height: auto; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid rgba(0,0,0,0.08);" class="lazy-loading">
                     </div>
                     
                     <div style="margin-bottom: 20px;">
@@ -491,7 +450,7 @@
                     <div style="background: #fff; border-radius: 10px; padding: 40px; box-shadow: 0 5px 25px rgba(0,0,0,0.05);">
                         <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin-bottom: 30px;">
                             <div style="flex: 1; min-width: 300px;">
-                                <img src="img/05/historiaimg1.png" alt="Proceso de transformación de plástico" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                <img data-src="img/05/historiaimg1.png" alt="Proceso de transformación de plástico" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);" class="lazy-loading">
                             </div>
                             <div style="flex: 1; min-width: 300px; text-align: left;">
                                 <p style="font-size: 1.2rem; line-height: 1.8; color: #555; margin-bottom: 25px;" data-translate="energy.pyrolysis.description">
@@ -522,7 +481,7 @@
                         
                         <div style="text-align: center; margin: 40px 0 0;">
                             <a href="img/09/diagrama-neutralidad.jpg" class="lightbox-image">
-                                <img src="img/09/diagrama-neutralidad.jpg" alt="Diagrama de neutralidad" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease;">
+                                <img data-src="img/09/diagrama-neutralidad.jpg" alt="Diagrama de neutralidad" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease;" class="lazy-loading">
                             </a>
                             <p style="margin-top: 15px; color: #777; font-size: 0.9rem;" data-translate="energy.image_caption">Haz clic en la imagen para ampliar</p>
                         </div>
@@ -545,8 +504,8 @@
                         <div class="tortuga-container" style="position: relative; display: inline-block; border-radius: 16px; overflow: hidden; box-shadow: 0 15px 35px rgba(0,0,0,0.3); transition: all 0.4s ease; background: #000; padding: 20px;">
                             <div style="position: relative; display: inline-block; border-radius: 8px; overflow: hidden;">
                                 <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #000; z-index: 1;"></div>
-                                <img src="img/iconos/tortumicrop2.png" alt="Tortuga marina afectada por la contaminación plástica" 
-                                     style="max-width: 100%; height: auto; display: block; position: relative; z-index: 2; transition: all 0.5s ease; transform: scale(1); filter: brightness(1.1);">
+                                <img data-src="img/iconos/tortumicrop2.png" alt="Tortuga marina afectada por la contaminación plástica"
+                                     style="max-width: 100%; height: auto; display: block; position: relative; z-index: 2; transition: all 0.5s ease; transform: scale(1); filter: brightness(1.1);" class="lazy-loading">
                                 <div class="tortuga-glow" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at center, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%); opacity: 0; transition: all 0.6s ease; z-index: 3; pointer-events: none; mix-blend-mode: overlay;"></div>
                             </div>
                         </div>
@@ -731,7 +690,7 @@
                 <!-- Tarjeta 1 -->
                 <div class="card-hover-effect" style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: all 0.3s ease; height: 100%;">
                     <div style="height: 200px; overflow: hidden;">
-                        <img src="img/03/tortugaplastico1.jpg" alt="Beneficio 1" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        <img data-src="img/03/tortugaplastico1.jpg" alt="Beneficio 1" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0; font-weight: 700;" data-translate="benefits.card1.title">Sostenibilidad Ambiental</h3>
@@ -744,7 +703,7 @@
                 <!-- Tarjeta 2 -->
                 <div class="card-hover-effect" style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: all 0.3s ease; height: 100%;">
                     <div style="height: 200px; overflow: hidden;">
-                        <img src="img/11/islaplastic1v2.jpg" alt="Beneficio 2" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        <img data-src="img/11/islaplastic1v2.jpg" alt="Beneficio 2" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0; font-weight: 700;" data-translate="benefits.card2.title">Eficiencia Energética</h3>
@@ -757,7 +716,7 @@
                 <!-- Tarjeta 3 -->
                 <div class="card-hover-effect" style="background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 25px rgba(0,0,0,0.08); transition: all 0.3s ease; height: 100%;">
                     <div style="height: 200px; overflow: hidden;">
-                        <img src="img/03/microplastics1.jpg" alt="Beneficio 3" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;">
+                        <img data-src="img/03/microplastics1.jpg" alt="Beneficio 3" style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0; font-weight: 700;" data-translate="benefits.card3.title">Impacto Social Positivo</h3>
@@ -1124,7 +1083,7 @@
                     <div style="flex: 1; padding: 0 0 0 40px;">
                         <div style="width: 100%; height: 100%; display: flex; align-items: center;">
                             <div class="process-image" style="width: 100%; height: 250px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                                <img src="img/recoleccion.png" alt="Recolección de residuos" style="width: 100%; height: 100%; object-fit: cover;">
+                                <img data-src="img/recoleccion.png" alt="Recolección de residuos" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                             </div>
                         </div>
                     </div>
@@ -1148,7 +1107,7 @@
                     </div>
                     <div style="flex: 1; padding: 0 40px 0 0;">
                         <div style="width: 100%; height: 250px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                            <img src="img/separacion.png" alt="Separación de plásticos" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img data-src="img/separacion.png" alt="Separación de plásticos" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                         </div>
                     </div>
                 </div>
@@ -1171,7 +1130,7 @@
                     </div>
                     <div style="flex: 1; padding: 0 0 0 40px;">
                         <div style="width: 100%; height: 250px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                            <img src="img/4k-1R.jpeg" alt="Transformación térmica" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img data-src="img/4k-1R.jpeg" alt="Transformación térmica" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                         </div>
                     </div>
                 </div>
@@ -1194,7 +1153,7 @@
                     </div>
                     <div style="flex: 1; padding: 0 40px 0 0;">
                         <div style="width: 100%; height: 250px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                            <img src="img/combustibles_2.jpg" alt="Generación de energía" style="width: 100%; height: 100%; object-fit: cover;">
+                            <img data-src="img/combustibles_2.jpg" alt="Generación de energía" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                         </div>
                     </div>
                 </div>
@@ -1222,7 +1181,7 @@
                 <!-- Equipo 1 -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/p01.jpeg" alt="PETGAS P-90" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/p01.jpeg" alt="PETGAS P-90" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;" data-translate="machines.equipment.p90">PETGAS P-90</h3>
@@ -1236,7 +1195,7 @@
                 <!-- Equipo 2 -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/4k-1R.jpeg" alt="PETGAS 4K-1R" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/4k-1R.jpeg" alt="PETGAS 4K-1R" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;">PETGAS 4K-1R</h3>
@@ -1250,7 +1209,7 @@
                 <!-- Equipo 3 -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); overflow: hidden; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/Planta4k-2r.jpeg" alt="PETGAS 4K-2R" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/Planta4k-2r.jpeg" alt="PETGAS 4K-2R" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;">PETGAS 4K-2R</h3>
@@ -1276,7 +1235,7 @@
                 <!-- PETGAS ULTRA -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/combustibles/petgas-ultra.png" alt="PETGAS ULTRA" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/combustibles/petgas-ultra.png" alt="PETGAS ULTRA" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;" data-translate="page.combustibles.petgas_ultra_title">PETGAS ULTRA</h3>
@@ -1310,7 +1269,7 @@
                 <!-- Heavy PetDiesel -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/combustibles/avion.png" alt="Heavy PetDiesel" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/combustibles/avion.png" alt="Heavy PetDiesel" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;" data-translate="page.combustibles.heavy_petdiesel_title">Heavy PetDiesel</h3>
@@ -1345,7 +1304,7 @@
                 <!-- PETSOLEO -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/combustibles/petdiesel.jpg" alt="PETSOLEO" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/combustibles/petdiesel.jpg" alt="PETSOLEO" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;" data-translate="page.combustibles.petsoleo_title">PETSOLEO</h3>
@@ -1361,7 +1320,7 @@
                 <!-- COQUE -->
                 <div style="background: white; border-radius: 12px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #e0f0e6;">
                     <div style="height: 220px; overflow: hidden;">
-                        <img src="img/coque.jpeg" alt="COQUE" style="width: 100%; height: 100%; object-fit: cover;">
+                        <img data-src="img/coque.jpeg" alt="COQUE" style="width: 100%; height: 100%; object-fit: cover;" class="lazy-loading">
                     </div>
                     <div style="padding: 25px;">
                         <h3 style="color: #0a4b2a; font-size: 1.5rem; margin: 0 0 15px 0;" data-translate="page.combustibles.coque_title">COQUE</h3>
@@ -1766,382 +1725,6 @@
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     
-    <!-- Main JavaScript Initialization -->
-    <script>
-        // Mobile Menu Functionality
-        class MobileMenuController {
-            constructor() {
-                this.menuToggle = document.querySelector('.mobile-menu-toggle');
-                this.menu = document.querySelector('.mobile-menu');
-                this.closeButton = this.menu ? this.menu.querySelector('.close-menu') : null;
-                this.isOpen = false;
-                
-                if (this.menuToggle && this.menu) {
-                    this.init();
-                } else {
-                    console.error('Mobile menu elements not found');
-                }
-            }
-            
-            init() {
-                // Toggle menu on button click
-                this.menuToggle.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    this.toggleMenu();
-                });
-                
-                // Close menu on close button click
-                if (this.closeButton) {
-                    this.closeButton.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        this.closeMenu();
-                    });
-                }
-                
-                // Close menu when clicking on a link
-                this.menu.querySelectorAll('a').forEach(link => {
-                    link.addEventListener('click', (e) => {
-                        e.stopPropagation();
-                        this.closeMenu();
-                    });
-                });
-                
-                // Close menu when clicking outside
-                document.addEventListener('click', (e) => {
-                    if (this.isOpen && !this.menu.contains(e.target) && e.target !== this.menuToggle) {
-                        this.closeMenu();
-                    }
-                });
-                
-                // Handle keyboard navigation
-                document.addEventListener('keydown', (e) => {
-                    if (e.key === 'Escape' && this.isOpen) {
-                        this.closeMenu();
-                    }
-                });
-                
-                // Initialize language buttons
-                this.initLanguageButtons();
-            }
-            
-            toggleMenu() {
-                if (this.isOpen) {
-                    this.closeMenu();
-                } else {
-                    this.openMenu();
-                }
-            }
-            
-            openMenu() {
-                this.menu.classList.add('active');
-                this.menuToggle.setAttribute('aria-expanded', 'true');
-                document.body.style.overflow = 'hidden';
-                this.isOpen = true;
-            }
-            
-            closeMenu() {
-                this.menu.classList.remove('active');
-                this.menuToggle.setAttribute('aria-expanded', 'false');
-                document.body.style.overflow = '';
-                this.isOpen = false;
-            }
-            
-            initLanguageButtons() {
-                const buttons = this.menu.querySelectorAll('.lang-btn');
-                buttons.forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        buttons.forEach(b => b.classList.remove('active'));
-                        btn.classList.add('active');
-                        // Add language change logic here
-                    });
-                });
-            }
-        }
-        
-        // Initialize everything when DOM is fully loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('DOM fully loaded, initializing...');
-            
-            // Initialize mobile menu
-            const mobileMenu = new MobileMenuController();
-            
-            // Initialize Back to Top Button
-            if (typeof initializeBackToTopButton === 'function') {
-                initializeBackToTopButton();
-            } else {
-                console.warn('initializeBackToTopButton function not found, loading fallback');
-                // Fallback initialization
-                const backToTopBtn = document.getElementById('backToTopBtn');
-                if (backToTopBtn) {
-                    let isVisible = false;
-                    
-                    window.addEventListener('scroll', function() {
-                        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                        const shouldShow = scrollTop > 300;
-                        
-                        if (shouldShow && !isVisible) {
-                            backToTopBtn.classList.add('visible');
-                            backToTopBtn.setAttribute('aria-hidden', 'false');
-                            isVisible = true;
-                        } else if (!shouldShow && isVisible) {
-                            backToTopBtn.classList.remove('visible');
-                            backToTopBtn.setAttribute('aria-hidden', 'true');
-                            isVisible = false;
-                        }
-                    });
-                    
-                    backToTopBtn.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                    });
-                }
-            }
-
-            // WhatsApp Button Tooltip
-            const whatsappBtn = document.querySelector('.whatsapp-btn');
-            if (whatsappBtn) {
-                whatsappBtn.addEventListener('mouseenter', function() {
-                    const tooltip = this.querySelector('.tooltip');
-                    if (tooltip) {
-                        tooltip.style.opacity = '1';
-                        tooltip.style.visibility = 'visible';
-                    }
-                });
-
-                whatsappBtn.addEventListener('mouseleave', function() {
-                    const tooltip = this.querySelector('.tooltip');
-                    if (tooltip) {
-                        tooltip.style.opacity = '0';
-                        tooltip.style.visibility = 'hidden';
-                    }
-                });
-            }
-
-            // Update footer year
-            const yearElement = document.getElementById('current-year');
-            if (yearElement) {
-                yearElement.textContent = new Date().getFullYear();
-            }
-
-            // Mobile detection is intentionally disabled, so we'll suppress the warning
-            if (window.console && console.debug) {
-                console.debug('Mobile detection is intentionally disabled');
-            }
-
-            // Initialize form functionality
-            const contactForm = document.getElementById('contactForm');
-            if (contactForm) {
-                const formInputs = contactForm.querySelectorAll('input, textarea');
-                
-                // Add focus/blur effects
-                formInputs.forEach(input => {
-                    input.addEventListener('focus', function() {
-                        this.style.borderColor = '#11914B';
-                        this.style.backgroundColor = 'white';
-                        const label = this.previousElementSibling;
-                        if (label && label.tagName === 'LABEL') {
-                            label.style.top = '0';
-                            label.style.transform = 'translateY(-50%) scale(0.85)';
-                            label.style.fontSize = '0.9rem';
-                            label.style.color = '#11914B';
-                            label.style.marginLeft = '0';
-                        }
-                    });
-
-                    input.addEventListener('blur', function() {
-                        this.style.borderColor = this.value ? '#11914B' : '#e2e8f0';
-                        this.style.backgroundColor = this.value ? 'white' : '#f8fafc';
-                        const label = this.previousElementSibling;
-                        if (label && label.tagName === 'LABEL') {
-                            if (!this.value) {
-                                label.style.top = '50%';
-                                label.style.transform = 'translateY(-50%)';
-                                label.style.fontSize = '1rem';
-                                label.style.color = '#94a3b8';
-                                label.style.marginLeft = '0';
-                            }
-                        }
-                    });
-
-                    // Initialize labels for pre-filled fields
-                    if (input.value) {
-                        input.dispatchEvent(new Event('focus'));
-                        input.dispatchEvent(new Event('blur'));
-                    }
-                });
-
-                // Privacy checkbox styling
-                const privacyCheckbox = document.getElementById('privacy');
-                const privacyCheckmark = privacyCheckbox ? privacyCheckbox.nextElementSibling : null;
-                
-                if (privacyCheckbox && privacyCheckmark) {
-                    privacyCheckbox.addEventListener('change', function() {
-                        if (this.checked) {
-                            privacyCheckmark.style.backgroundColor = '#11914B';
-                            privacyCheckmark.style.borderColor = '#11914B';
-                            privacyCheckmark.querySelector('i').style.opacity = '1';
-                        } else {
-                            privacyCheckmark.style.backgroundColor = 'white';
-                            privacyCheckmark.style.borderColor = '#e2e8f0';
-                            privacyCheckmark.querySelector('i').style.opacity = '0';
-                        }
-                    });
-
-                    // Initialize state
-                    privacyCheckbox.dispatchEvent(new Event('change'));
-                }
-                
-                // Form submission
-                contactForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    
-                    // Simple validation
-                    let isValid = true;
-                    const requiredFields = this.querySelectorAll('[required]');
-                    
-                    requiredFields.forEach(field => {
-                        if (!field.value.trim()) {
-                            isValid = false;
-                            field.style.borderColor = '#e53e3e';
-                        } else {
-                            field.style.borderColor = '#e2e8f0';
-                            const fieldLabel = field.previousElementSibling;
-                            if (fieldLabel && fieldLabel.tagName === 'LABEL') {
-                                fieldLabel.style.top = field.tagName === 'TEXTAREA' ? '16px' : '50%';
-                                fieldLabel.style.transform = field.tagName === 'TEXTAREA' ? 'none' : 'translateY(-50%)';
-                            }
-                        }
-                    });
-                    
-                    if (!isValid) {
-                        alert('Por favor complete todos los campos requeridos.');
-                        return;
-                    }
-                    
-                    // Show loading state
-                    const submitBtn = this.querySelector('button[type="submit"]');
-                    const originalBtnText = submitBtn.innerHTML;
-                    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
-                    submitBtn.disabled = true;
-                    
-                    // Simulate form submission (replace with actual AJAX call)
-                    setTimeout(() => {
-                        // Show success message
-                        alert('¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.');
-                        
-                        // Reset form
-                        this.reset();
-                        
-                        // Reset button
-                        submitBtn.innerHTML = originalBtnText;
-                        submitBtn.disabled = false;
-                    }, 1500);
-                });
-            }
-            
-            // Initialize tooltips only if elements exist and jQuery is loaded
-            if (typeof $ !== 'undefined') {
-                const tooltipElements = $('[data-toggle="tooltip"]');
-                if (tooltipElements.length > 0) {
-                    tooltipElements.tooltip();
-                }
-                
-                // Initialize popovers
-                if (typeof bootstrap !== 'undefined') {
-                    const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
-                    popoverTriggerList.map(function (popoverTriggerEl) {
-                        return new bootstrap.Popover(popoverTriggerEl);
-                    });
-                }
-                
-                // Initialize AOS (Animate On Scroll)
-                if (typeof AOS !== 'undefined') {
-                    AOS.init({
-                        duration: 800,
-                        easing: 'ease-in-out',
-                        once: true
-                    });
-                }
-                
-                // Initialize smooth scroll for anchor links
-                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-                    anchor.addEventListener('click', function (e) {
-                        // Don't prevent default for links with data-bs-toggle
-                        if (this.getAttribute('data-bs-toggle')) return;
-                        
-                        e.preventDefault();
-                        const target = document.querySelector(this.getAttribute('href'));
-                        if (target) {
-                            target.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }
-                    });
-                });
-                
-                // Initialize form validation
-                const forms = document.querySelectorAll('.needs-validation');
-                Array.from(forms).forEach(form => {
-                    form.addEventListener('submit', event => {
-                        if (!form.checkValidity()) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }
-                        form.classList.add('was-validated');
-                    }, false);
-                });
-                
-                // Enhanced hover effect for cards
-                document.querySelectorAll('.plastic-card').forEach(card => {
-                    const hoverBg = card.querySelector('.card-hover-bg');
-                    const img = card.querySelector('img');
-                    
-                    if (card) {
-                        card.addEventListener('mouseenter', function() {
-                            this.style.transform = 'translateY(-15px)';
-                            this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
-                            
-                            if (hoverBg) hoverBg.style.opacity = '1';
-                            if (img) img.style.transform = 'scale(1.05)';
-                        });
-                        
-                        card.addEventListener('mouseleave', function() {
-                            this.style.transform = 'translateY(0)';
-                            this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.1)';
-                            
-                            if (hoverBg) hoverBg.style.opacity = '0';
-                            if (img) img.style.transform = 'scale(1)';
-                        });
-                    }
-                });
-                
-                // WhatsApp button tooltip
-                const whatsappBtn = document.querySelector('.whatsapp-btn');
-                if (whatsappBtn) {
-                    whatsappBtn.addEventListener('mouseenter', function() {
-                        const tooltip = this.querySelector('.tooltip');
-                        if (tooltip) {
-                            tooltip.style.opacity = '1';
-                            tooltip.style.visibility = 'visible';
-                            tooltip.style.left = 'calc(100% + 10px)';
-                        }
-                    });
-                    
-                    whatsappBtn.addEventListener('mouseleave', function() {
-                        const tooltip = this.querySelector('.tooltip');
-                        if (tooltip) {
-                            tooltip.style.opacity = '0';
-                            tooltip.style.visibility = 'hidden';
-                            tooltip.style.left = '70px';
-                        }
-                    });
-                }
-            }
-        });
-    </script>
     
     <style>
         /* Animation for back-to-top button pulse effect */
@@ -2400,14 +1983,8 @@
     <!-- Slider JavaScript -->
     <script src="js/slider.js"></script>
     
-    <!-- Fix for Desktop Navigation and Back-to-Top Button -->
-    <script src="fix-desktop-nav-and-back-to-top.js"></script>
-    
     <!-- Back-to-Top Button - Responsive Implementation -->
     <script src="js/back-to-top-responsive.js"></script>
-    
-    <!-- Test Script for Navigation Functionality -->
-    <script src="test-nav-functionality.js"></script>
     
     <!-- Initialize Slider -->
     <script>
@@ -2438,10 +2015,10 @@
         });
     </script>
     
-    <!-- Smart Header JavaScript -->
-    <script src="js/smart-header.js"></script>
-    
     <!-- Mobile Menu JavaScript -->
     <script src="js/mobile-menu.js"></script>
+
+    <!-- Smart Header JavaScript -->
+    <script src="js/smart-header.js"></script>
 </body>
 </html>
